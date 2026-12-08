@@ -1,0 +1,236 @@
+/* Lac Nhi's Advent Calendar: lavender + silver star */
+:root {
+  --plum: #2b1d45;        /* text: AAA on every lavender used here */
+  --plum-soft: #4a3a6b;   /* secondary text: 7.9:1 on #f6f2fb */
+  --lav-door: #e2d6f6;
+  --lav-door-2: #d3c3ef;
+  --cavity: #33244f;
+  --silver: linear-gradient(135deg, #fbfbfd 0%, #c3c3cf 35%, #f2f2f6 55%, #8f8f9e 80%, #e6e6ee 100%);
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  color: var(--plum);
+  background: radial-gradient(120% 80% at 50% 0%, #fbf9fe 0%, #f1ebf9 55%, #e6ddf3 100%);
+  overflow-x: hidden;
+}
+
+/* soft out-of-focus lights in the background */
+.bokeh {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(255,255,255,.9) 0 1.2rem, transparent 1.3rem),
+    radial-gradient(circle at 14% 62%, rgba(203,186,236,.45) 0 2.6rem, transparent 2.7rem),
+    radial-gradient(circle at 90% 22%, rgba(255,255,255,.85) 0 1.6rem, transparent 1.7rem),
+    radial-gradient(circle at 84% 70%, rgba(203,186,236,.4) 0 3rem, transparent 3.1rem),
+    radial-gradient(circle at 70% 90%, rgba(220,220,232,.6) 0 1rem, transparent 1.1rem),
+    radial-gradient(circle at 26% 88%, rgba(255,255,255,.8) 0 .8rem, transparent .9rem);
+  filter: blur(6px);
+}
+
+.advent {
+  position: relative; z-index: 1;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem 3rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.advent-intro { text-align: center; margin-bottom: clamp(1rem, 3vw, 2rem); }
+.advent-eyebrow {
+  display: inline-block; margin: 0 0 .75rem;
+  padding: .3rem .9rem; border-radius: 999px;
+  background: #fff; box-shadow: 0 0 0 1.5px #c9c9d4;
+  font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.advent-intro h1 {
+  margin: 0;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.05;
+  text-wrap: balance;
+}
+.advent-intro h1 em { font-weight: 500; }
+.advent-hint { margin: .6rem 0 0; color: var(--plum-soft); }
+
+/* ---------- the star ---------- */
+.stage {
+  width: min(100% + 1.5rem, 52rem);
+  margin-inline: -.75rem;
+  perspective: 1600px;
+}
+.star {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 96;
+  container-type: inline-size;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.star-body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.star-floor { fill: #2b1d45; opacity: .16; filter: blur(1.2px); }
+.star-edge { fill: #9c86c8; stroke: #9c86c8; stroke-width: 3; stroke-linejoin: round; }
+.star-rim  { fill: url(#silver); stroke: url(#silver); stroke-width: 3.6; stroke-linejoin: round; }
+.star-face { fill: url(#lavender); stroke: url(#lavender); stroke-width: 2.3; stroke-linejoin: round; }
+.star-sheen { fill: url(#sheen); }
+.star-pearls { fill: none; stroke: #fff; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1.5; filter: drop-shadow(0 .12px .12px rgba(80,70,110,.5)); }
+.star-ornaments { fill: url(#silver); filter: drop-shadow(0 .1px .15px rgba(60,50,90,.6)); }
+
+/* center window */
+.window {
+  position: absolute;
+  left: 39.5%; width: 21%;
+  top: 52.08%; height: 21.875%;
+  border-radius: 50%;
+  padding: .9cqw;
+  background: var(--silver);
+  box-shadow: 0 .4cqw .9cqw rgba(43,29,69,.35), inset 0 0 0 .2cqw rgba(255,255,255,.7);
+  overflow: hidden;
+}
+.window svg { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 1.2cqw rgba(0,0,0,.6); }
+.window-mark { font-family: var(--serif); font-size: 9px; font-weight: 600; letter-spacing: 2px; fill: #6b569a; }
+.window-snow {
+  position: absolute; inset: .9cqw; border-radius: 50%; pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff 0 .18cqw, transparent .22cqw),
+    radial-gradient(circle, #fff 0 .13cqw, transparent .17cqw);
+  background-size: 3.2cqw 3.2cqw, 2.1cqw 2.1cqw;
+  background-position: 0 0, 1cqw 1.4cqw;
+  animation: snow 9s linear infinite;
+  opacity: .85;
+}
+@keyframes snow { to { background-position: 1.2cqw 9.6cqw, 2cqw 7.7cqw; } }
+
+/* ---------- doors ---------- */
+.door {
+  position: absolute;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  perspective: 40cqw;
+  font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the recess behind the door */
+.door-cavity {
+  position: absolute; inset: 0;
+  border-radius: .5cqw;
+  background: radial-gradient(circle at 50% 45%, #5a4682 0%, var(--cavity) 75%);
+  box-shadow: inset 0 .3cqw .7cqw rgba(0,0,0,.55), 0 0 0 .18cqw #b9b9c6;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.door-cavity svg { width: 62%; max-height: 72%; fill: url(#silver); opacity: 0; transform: scale(.6); transition: opacity .4s .25s, transform .5s .25s cubic-bezier(.3,1.5,.5,1); }
+
+.door-panel {
+  position: absolute; inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.25,.8,.25,1);
+}
+.door-front, .door-back {
+  position: absolute; inset: 0;
+  border-radius: .5cqw;
+  backface-visibility: hidden;
+}
+.door-front {
+  background: linear-gradient(160deg, #efe8fb 0%, var(--lav-door) 45%, var(--lav-door-2) 100%);
+  box-shadow:
+    0 0 0 .2cqw #b7b7c4,
+    inset 0 0 0 .45cqw #efe8fb,
+    inset 0 0 0 .58cqw #a9a9b8,
+    0 .25cqw .5cqw rgba(43,29,69,.22);
+  display: grid; place-items: center;
+}
+.door-num {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(.8rem, 3.3cqw, 1.9rem);
+  line-height: 1; color: var(--plum);
+  font-variant-numeric: lining-nums;
+  margin-right: .4cqw;
+}
+/* little silver knob */
+.door-front::after {
+  content: ""; position: absolute;
+  right: .7cqw; top: 50%; width: .75cqw; height: .75cqw; margin-top: -.375cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 20%, #cfcfda 45%, #7f7f8f 100%);
+  box-shadow: 0 .1cqw .2cqw rgba(0,0,0,.35);
+}
+.door-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(200deg, #f3f3f7, #c9c9d4);
+  box-shadow: inset 0 0 0 .2cqw #a9a9b8;
+}
+
+.door:hover .door-panel { transform: rotateY(-8deg); }
+.door:active .door-panel { transform: rotateY(-14deg); }
+.door.is-open { z-index: 2; }
+.door.is-open .door-panel { transform: rotateY(-112deg); }
+.door.is-open .door-cavity svg { opacity: 1; transform: scale(1); }
+
+.door:focus-visible { outline: none; }
+.door:focus-visible .door-cavity,
+.door:focus-visible .door-front {
+  box-shadow: 0 0 0 .35cqw #fff, 0 0 0 .7cqw var(--plum);
+}
+
+/* ---------- controls ---------- */
+.advent-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .75rem 1.5rem; margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+.advent-count { margin: 0; font-weight: 500; }
+.advent-reset {
+  font: inherit; font-weight: 600; color: var(--plum);
+  background: #fff; border: 0; border-radius: 999px;
+  padding: .6rem 1.2rem; min-height: 44px; cursor: pointer;
+  box-shadow: 0 0 0 1.5px #a9a9b8;
+}
+.advent-reset:hover { box-shadow: 0 0 0 2px var(--plum); }
+.advent-reset:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+
+/* ---------- gift card ---------- */
+.gift {
+  border: 0; padding: 0; background: none;
+  width: min(92vw, 26rem);
+  color: var(--plum);
+}
+.gift::backdrop { background: rgba(43,29,69,.45); backdrop-filter: blur(4px); }
+.gift-card {
+  position: relative;
+  background: linear-gradient(170deg, #fdfcff, #efe8fb);
+  border-radius: 20px;
+  padding: 2rem 1.75rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 0 0 2px #c3c3cf, inset 0 0 0 6px #fdfcff, inset 0 0 0 7px #c9c9d4, 0 24px 60px rgba(43,29,69,.35);
+}
+.gift[open] .gift-card { animation: rise .55s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+.gift-date { margin: 0; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--plum-soft); }
+.gift h2 { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.1; margin: .35rem 0 1rem; }
+.gift-visual {
+  aspect-ratio: 4 / 3; border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, #5a4682, var(--cavity));
+  display: grid; place-items: center;
+  box-shadow: inset 0 4px 14px rgba(0,0,0,.45);
+}
+.gift-visual svg { width: 34%; fill: url(#silver); }
+.gift-text { margin: 1rem 0 1.25rem; line-height: 1.55; color: var(--plum); }
+.gift-close {
+  font: inherit; font-weight: 600; color: #fff;
+  background: var(--plum); border: 0; border-radius: 999px;
+  padding: .65rem 1.6rem; min-height: 44px; cursor: pointer;
+}
+.gift-close:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .door-panel, .door-cavity svg { transition: none; }
+  .window-snow, .gift[open] .gift-card { animation: none; }
+  .door:hover .door-panel, .door:active .door-panel { transform: none; }
+  .door.is-open .door-panel { transform: rotateY(-112deg); }
+}

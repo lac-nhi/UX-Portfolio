@@ -4,12 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Digital Advent Calendar</title>
+  <title>Lac Nhi's Advent Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="advent.css">
 </head>
 <body>
-  <main>
-    <h1>Digital Advent Calendar</h1>
-    <p>Work in progress. The design starts here.</p>
+  <div class="bokeh" aria-hidden="true"></div>
+
+  <main class="advent">
+    <header class="advent-intro">
+      <p class="advent-eyebrow">Advent 2026</p>
+      <h1>Twenty-five days of <em>little joys</em></h1>
+      <p class="advent-hint">Tap a door to open it.</p>
+    </header>
+
+    <div class="stage">
+      <div class="star" id="star">
+        <svg class="star-body" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbfbfd"/>
+              <stop offset=".35" stop-color="#c3c3cf"/>
+              <stop offset=".55" stop-color="#f2f2f6"/>
+              <stop offset=".8" stop-color="#8f8f9e"/>
+              <stop offset="1" stop-color="#e6e6ee"/>
+            </linearGradient>
+            <linearGradient id="lavender" x1="0" y1="0" x2=".6" y2="1">
+              <stop offset="0" stop-color="#e6dbf8"/>
+              <stop offset=".45" stop-color="#cdbbec"/>
+              <stop offset="1" stop-color="#b7a0de"/>
+            </linearGradient>
+            <radialGradient id="sheen" cx=".32" cy=".22" r=".7">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+              <stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+            <symbol id="sparkle" viewBox="-1 -1 2 2">
+              <path d="M0-1C.08-.25.25-.08 1 0 .25.08.08.25 0 1-.08.25-.25.08-1 0-.25-.08-.08-.25 0-1Z"/>
+            </symbol>
+          </defs>
+          <ellipse class="star-floor" cx="50" cy="94" rx="36" ry="1.8"/>
+          <!-- side thickness -->
+          <polygon class="star-edge" transform="translate(0 1.6)" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <!-- silver piping + face -->
+          <polygon class="star-rim" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <polygon class="star-face" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <polygon class="star-sheen" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <!-- pearl beading -->
+          <polygon class="star-pearls" transform="translate(50 53) scale(.935) translate(-50 -53)" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <!-- silver ornaments in the empty spaces -->
+          <g class="star-ornaments">
+            <use href="#sparkle" x="48.4" y="7.6" width="3.2" height="3.2"/>
+            <use href="#sparkle" x="8.6" y="36.6" width="3" height="3"/>
+            <use href="#sparkle" x="88.4" y="36.6" width="3" height="3"/>
+            <use href="#sparkle" x="23.4" y="35.6" width="1.8" height="1.8"/>
+            <use href="#sparkle" x="74.8" y="35.6" width="1.8" height="1.8"/>
+            <use href="#sparkle" x="17.6" y="52.4" width="1.6" height="1.6"/>
+            <use href="#sparkle" x="80.8" y="52.4" width="1.6" height="1.6"/>
+          </g>
+        </svg>
+
+        <div class="window" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false">
+            <defs>
+              <radialGradient id="night" cx=".5" cy=".3" r=".8">
+                <stop offset="0" stop-color="#6b569a"/>
+                <stop offset="1" stop-color="#2b1d45"/>
+              </radialGradient>
+              <clipPath id="round"><circle cx="50" cy="50" r="50"/></clipPath>
+            </defs>
+            <g clip-path="url(#round)">
+              <rect width="100" height="100" fill="url(#night)"/>
+              <circle cx="72" cy="24" r="7" fill="#f4f1fa"/>
+              <circle cx="75" cy="22" r="6.4" fill="#4f3e7a"/>
+              <g fill="url(#silver)">
+                <path d="M30 78 18 78 24 66 20 66 30 46 40 66 36 66 42 78Z"/>
+                <path d="M58 80 42 80 50 62 45 62 58 34 71 62 66 62 74 80Z"/>
+                <path d="M80 80 72 80 76 70 74 70 80 58 86 70 84 70 88 80Z"/>
+              </g>
+              <path d="M0 78C20 72 40 76 55 79S85 74 100 77V100H0Z" fill="#f4f1fa"/>
+              <text x="50" y="93" text-anchor="middle" class="window-mark">LN</text>
+            </g>
+          </svg>
+          <div class="window-snow"></div>
+        </div>
+
+        <!-- doors are added by advent.js -->
+      </div>
+    </div>
+
+    <div class="advent-controls">
+      <p class="advent-count" id="count" aria-live="polite">0 of 25 opened</p>
+      <button type="button" class="advent-reset" id="reset">Close all doors</button>
+    </div>
   </main>
+
+  <dialog class="gift" id="gift" aria-labelledby="gift-title">
+    <div class="gift-card">
+      <p class="gift-date" id="gift-date">December 1</p>
+      <h2 id="gift-title">A little something</h2>
+      <div class="gift-visual" id="gift-visual" aria-hidden="true"></div>
+      <p class="gift-text" id="gift-text"></p>
+      <form method="dialog">
+        <button class="gift-close" type="submit">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="advent.js"></script>
 </body>
 </html>
