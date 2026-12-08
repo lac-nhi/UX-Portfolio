@@ -4,3 +4,6 @@
 
 # Thumbnails
 ._*
+
+# Private experiments: never committed or published
+playground-dev/
