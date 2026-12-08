@@ -1,0 +1,77 @@
+<svg width="150" height="330" viewBox="0 0 150 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="lavender-bud-1" d="M92.5007 24.9405C93.1153 21.4723 95.1791 13.5435 96.4081 10.0454C97.58 6.71013 99.2686 4.34829 101.922 4.83639C104.492 5.30821 105.523 8.19882 105.737 11.8406C105.977 15.9107 105.531 25.5696 102.752 33.5472L92.5007 24.9405Z"></path>
+<clipPath id="lavender-bud-1-clip"><use href="#lavender-bud-1"></use></clipPath>
+<path id="lavender-bud-2" d="M87.2148 34.678C86.9783 33.4171 84.7241 16.5344 84.8519 13.6032C85.0695 8.55138 85.1592 1.20283 89.8361 0.538479C94.5129 -0.128585 96.9737 8.05786 97.3925 11.0922C97.8112 14.1238 100.745 24.504 97.7541 34.0245L87.2148 34.678Z"></path>
+<clipPath id="lavender-bud-2-clip"><use href="#lavender-bud-2"></use></clipPath>
+<path id="lavender-bud-3" d="M81.6869 40.2152C81.1078 37.7584 66.604 18.0394 72.0722 12.3395C75.8979 8.35342 89.3331 19.162 92.7619 30.616L81.6869 40.2152Z"></path>
+<clipPath id="lavender-bud-3-clip"><use href="#lavender-bud-3"></use></clipPath>
+<path id="lavender-bud-4" d="M88.2427 61.8704C88.3188 60.2923 96.5414 35.253 97.2321 32.5468C101.92 14.2161 116.728 11.5912 111.937 31.9231C107.864 49.2098 104.731 55.8479 104.098 60.0672L88.2427 61.8704Z"></path>
+<clipPath id="lavender-bud-4-clip"><use href="#lavender-bud-4"></use></clipPath>
+<path id="lavender-bud-5" d="M89.5913 55.8073C88.0931 50.1102 83.2558 42.645 83.6582 38.5965C83.9247 35.9201 87.0816 19.333 93.6917 19.954C100.302 20.575 104.658 40.9014 98.9206 60.6747L89.5913 55.8073Z"></path>
+<clipPath id="lavender-bud-5-clip"><use href="#lavender-bud-5"></use></clipPath>
+<path id="lavender-bud-6" d="M76.1616 56.7452C71.5772 48.9764 69.4427 38.6369 70.1741 33.8373C70.911 28.9916 73.5975 25.9383 76.2975 26.7979C81.2925 28.3869 90.8665 35.6351 93.3518 66.5424L76.1616 56.7452Z"></path>
+<clipPath id="lavender-bud-6-clip"><use href="#lavender-bud-6"></use></clipPath>
+<path id="lavender-bud-7" d="M94.1812 82.7041C94.6298 81.6737 101.202 68.1073 102.523 65.477C104.824 60.8998 108.601 56.1273 114.411 58.9122C118.02 60.6422 117.503 65.3577 116.114 69.7126C115.132 72.7876 106.841 91.5006 106.134 93.0354L94.1812 82.7041Z"></path>
+<clipPath id="lavender-bud-7-clip"><use href="#lavender-bud-7"></use></clipPath>
+<path id="lavender-bud-8" d="M87.1442 98.3011C86.0348 97.1107 74.6445 74.8101 72.6894 71.0708C69.5978 65.1648 67.5422 57.7973 73.1381 54.3996C76.1046 52.5991 79.0385 54.2966 81.3634 57.4041C83.3483 60.0642 93.1018 71.8788 92.3432 83.8101L87.1442 98.3011Z"></path>
+<clipPath id="lavender-bud-8-clip"><use href="#lavender-bud-8"></use></clipPath>
+<path id="lavender-bud-9" d="M85.3088 76.719C84.9961 74.9809 81.5728 61.222 81.0725 55.8774C80.5749 50.5327 81.1676 39.6563 86.0212 39.3418C89.9531 39.0869 93.0855 45.1501 94.5266 48.659C96.0439 52.3522 98.4585 66.5477 98.7032 70.9161L85.3088 76.719Z"></path>
+<clipPath id="lavender-bud-9-clip"><use href="#lavender-bud-9"></use></clipPath>
+<path id="lavender-bud-10" d="M92.4763 73.6906C92.7238 72.2046 95.8263 59.1237 97.1559 55.9077C99.7255 49.7035 103.105 41.9943 109.063 43.6836C113.65 44.9825 112.116 52.8679 111.641 55.905C111.162 58.9393 107.094 75.6511 101.629 83.6912L92.4763 73.6906Z"></path>
+<clipPath id="lavender-bud-10-clip"><use href="#lavender-bud-10"></use></clipPath>
+<path id="lavender-bud-11" d="M91.7368 109.53C91.9544 108.144 100.041 87.075 101.066 84.667C103.152 79.7671 107.062 74.7099 113.422 77.4757C118.123 79.5203 116.522 86.6519 114.373 92.4955C113.245 95.5732 106.216 113.223 105.621 114.655L91.7368 109.53Z"></path>
+<clipPath id="lavender-bud-11-clip"><use href="#lavender-bud-11"></use></clipPath>
+<path id="lavender-bud-12" d="M82.2199 118.153C81.1024 116.412 70.5631 94.6891 69.2824 90.9009C67.8331 86.6138 67.3383 81.9633 70.1906 79.0727C73.2197 76.0059 76.8769 77.763 79.9305 80.7919C82.2961 83.1375 98.9588 109.503 100.025 111.729L82.2199 118.153Z"></path>
+<clipPath id="lavender-bud-12-clip"><use href="#lavender-bud-12"></use></clipPath>
+<path id="lavender-bud-13" d="M87.2529 100.584C86.6792 97.2546 84.2918 78.6581 84.4169 74.0917C84.5773 68.2454 86.342 63.0499 92.3539 62.7598C95.935 62.589 98.1429 65.87 99.4263 70.3334C100.674 74.6775 104.813 91.0693 99.6466 100.709L87.2529 100.584Z"></path>
+<clipPath id="lavender-bud-13-clip"><use href="#lavender-bud-13"></use></clipPath>
+<path id="lavender-bud-14" d="M84.8112 136.554C81.067 134.192 69.3014 113.871 68.2845 109.872C67.3845 106.328 67.6428 102.792 71.0634 100.763C73.5242 99.3044 76.1835 100.169 78.6171 101.967C81.3226 103.968 89.2434 117.375 91.057 126.112L84.8112 136.554Z"></path>
+<clipPath id="lavender-bud-14-clip"><use href="#lavender-bud-14"></use></clipPath>
+<path id="lavender-bud-15" d="M95.3694 122.329C96.9764 112.29 103.559 97.6232 111.162 100.609C114.452 101.899 113.12 110.588 110.643 118.047C109.302 122.082 100.77 138.645 99.3067 140.595L95.3694 122.329Z"></path>
+<clipPath id="lavender-bud-15-clip"><use href="#lavender-bud-15"></use></clipPath>
+<path id="lavender-bud-16" d="M87.9926 123.308C87.7152 121.242 87.4053 109.083 86.9974 102.19C86.5895 95.2942 89.3168 83.485 95.8318 84.2144C104.424 85.1797 103.821 92.973 102.341 100.53C100.283 111.043 93.2758 122.769 93.1698 124.333L87.9926 123.308Z"></path>
+<clipPath id="lavender-bud-16-clip"><use href="#lavender-bud-16"></use></clipPath>
+<path id="lavender-bud-17" d="M95.8017 141.747C104.59 125.369 112.598 116.171 116.807 121.689C119.061 124.642 116.111 132.153 110.286 140.025C105.229 146.858 97.5147 154.12 95.2742 156.989L95.8017 141.747Z"></path>
+<clipPath id="lavender-bud-17-clip"><use href="#lavender-bud-17"></use></clipPath>
+<path id="lavender-bud-18" d="M88.3787 156.16C85.4557 153.722 71.3816 137.677 69.1873 134.274C66.2996 129.8 65.1331 125.041 68.5727 121.456C71.4903 118.416 78.3914 122.278 82.6333 127.584C84.572 130.011 92.7674 147.721 92.9632 150.227L88.3787 156.16Z"></path>
+<clipPath id="lavender-bud-18-clip"><use href="#lavender-bud-18"></use></clipPath>
+<path id="lavender-bud-19" d="M87.4187 139.83C86.1326 137.048 78.742 110.875 88.0468 108.435C95.1845 106.564 100.538 121.952 98.7873 140.278L87.4187 139.83Z"></path>
+<clipPath id="lavender-bud-19-clip"><use href="#lavender-bud-19"></use></clipPath>
+<path id="lavender-bud-20" d="M92.7021 163.603C92.2616 152.089 112.097 133.466 116.644 142.173C118.577 145.877 108.413 162.497 93.1045 164.167L92.7021 163.603Z"></path>
+<clipPath id="lavender-bud-20-clip"><use href="#lavender-bud-20"></use></clipPath>
+<path id="lavender-bud-21" d="M92.6204 163.183C83.5277 144.093 71.2836 136.826 66.9684 143.8C65.6523 145.923 65.568 149.202 67.4252 153.152C70.1742 159.001 82.1002 166.241 93.2676 164.124L92.6204 163.183Z"></path>
+<clipPath id="lavender-bud-21-clip"><use href="#lavender-bud-21"></use></clipPath>
+<path id="lavender-bud-22" d="M93.2539 164.145C84.0089 150.476 81.1539 133.203 92.1472 132.121C101.642 131.185 98.238 141.083 95.9458 153.54L93.2539 164.145Z"></path>
+<clipPath id="lavender-bud-22-clip"><use href="#lavender-bud-22"></use></clipPath>
+</defs>
+<g id="lavender" transform="translate(3.5 16.34)" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:95.5px 313.7px">
+<g id="leaflets"><path id="leaflet-left" d="M92.4 248C84.5 245 79.6 236 79.2 222C86.4 226.5 91.4 234 92.6 240Z" fill="#7D965F" stroke="#516643" stroke-width="1.25" style="transform-origin:92px 244px"></path><path id="leaflet-right" d="M93.4 268C101.4 264.6 106.4 255.6 106.8 241.6C99.6 246.2 94.6 253.6 93.3 260Z" fill="#7D965F" stroke="#516643" stroke-width="1.25" style="transform-origin:93px 264px"></path></g>
+<path id="stem" d="M91.6 158C90.6 200 89.8 252 92.1 318H98.7C96.3 262 95.2 208 94.9 158Z" fill="#7D965F" stroke="#516643" stroke-width="1.5" style="transform-origin:95px 314px"></path>
+<path id="stem-highlight" d="M92.6 175C92 215 92 260 93.6 300" stroke="#9DB57E" stroke-width="1"></path>
+<g id="bloom" style="transform-origin:93px 160px">
+<g id="bud-1" style="transform-origin:99.1px 33.4px"><g clip-path="url(#lavender-bud-1-clip)"><use href="#lavender-bud-1" fill="#A19EED"></use><use href="#lavender-bud-1" fill="#AEABED" transform="translate(-1 -1.25)"></use><ellipse cx="100.0" cy="11.8" rx="1.3" ry="2.6" transform="rotate(25 100.0 11.8)" fill="#D0CEF5"></ellipse></g><use href="#lavender-bud-1" stroke="#837EEE" stroke-width="1.25"></use></g>
+<g id="bud-2" style="transform-origin:92.0px 34.7px"><g clip-path="url(#lavender-bud-2-clip)"><use href="#lavender-bud-2" fill="#8782E6"></use><use href="#lavender-bud-2" fill="#8E89E6" transform="translate(-1.2 -1.5)"></use></g><use href="#lavender-bud-2" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-3" style="transform-origin:81.8px 40.2px"><g clip-path="url(#lavender-bud-3-clip)"><use href="#lavender-bud-3" fill="#C2C0F2"></use><use href="#lavender-bud-3" fill="#D2D0F5" transform="translate(-1.01 -1.26)"></use></g><use href="#lavender-bud-3" stroke="#9D99EC" stroke-width="1.25"></use></g>
+<g id="bud-4" style="transform-origin:100.6px 61.9px"><g clip-path="url(#lavender-bud-4-clip)"><use href="#lavender-bud-4" fill="#8782E6"></use><use href="#lavender-bud-4" fill="#8E89E6" transform="translate(-1.55 -1.94)"></use></g><use href="#lavender-bud-4" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-5" style="transform-origin:92.6px 60.6px"><g clip-path="url(#lavender-bud-5-clip)"><use href="#lavender-bud-5" fill="#A19EED"></use><use href="#lavender-bud-5" fill="#AEABED" transform="translate(-1.42 -1.77)"></use><ellipse cx="91.4" cy="28.9" rx="1.83" ry="3.66" transform="rotate(25 91.4 28.9)" fill="#D0CEF5"></ellipse></g><use href="#lavender-bud-5" stroke="#837EEE" stroke-width="1.5"></use></g>
+<g id="bud-6" style="transform-origin:81.7px 66.4px"><g clip-path="url(#lavender-bud-6-clip)"><use href="#lavender-bud-6" fill="#8782E6"></use><use href="#lavender-bud-6" fill="#8E89E6" transform="translate(-1.39 -1.74)"></use></g><use href="#lavender-bud-6" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-7" style="transform-origin:105.7px 92.9px"><g clip-path="url(#lavender-bud-7-clip)"><use href="#lavender-bud-7" fill="#8782E6"></use><use href="#lavender-bud-7" fill="#8E89E6" transform="translate(-1.22 -1.52)"></use></g><use href="#lavender-bud-7" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-8" style="transform-origin:81.0px 98.3px"><g clip-path="url(#lavender-bud-8-clip)"><use href="#lavender-bud-8" fill="#C2C0F2"></use><use href="#lavender-bud-8" fill="#D2D0F5" transform="translate(-1.56 -1.95)"></use></g><use href="#lavender-bud-8" stroke="#9D99EC" stroke-width="1.5"></use></g>
+<g id="bud-9" style="transform-origin:89.8px 76.7px"><g clip-path="url(#lavender-bud-9-clip)"><use href="#lavender-bud-9" fill="#C2C0F2"></use><use href="#lavender-bud-9" fill="#D2D0F5" transform="translate(-1.31 -1.64)"></use></g><use href="#lavender-bud-9" stroke="#9D99EC" stroke-width="1.5"></use></g>
+<g id="bud-10" style="transform-origin:102.4px 83.6px"><g clip-path="url(#lavender-bud-10-clip)"><use href="#lavender-bud-10" fill="#A19EED"></use><use href="#lavender-bud-10" fill="#AEABED" transform="translate(-1.4 -1.75)"></use><ellipse cx="101.7" cy="58.0" rx="1.81" ry="3.62" transform="rotate(25 101.7 58.0)" fill="#D0CEF5"></ellipse></g><use href="#lavender-bud-10" stroke="#837EEE" stroke-width="1.5"></use></g>
+<g id="bud-11" style="transform-origin:104.1px 114.5px"><g clip-path="url(#lavender-bud-11-clip)"><use href="#lavender-bud-11" fill="#C2C0F2"></use><use href="#lavender-bud-11" fill="#D2D0F5" transform="translate(-1.32 -1.65)"></use></g><use href="#lavender-bud-11" stroke="#9D99EC" stroke-width="1.5"></use></g>
+<g id="bud-12" style="transform-origin:84.0px 118.2px"><g clip-path="url(#lavender-bud-12-clip)"><use href="#lavender-bud-12" fill="#8782E6"></use><use href="#lavender-bud-12" fill="#8E89E6" transform="translate(-1.42 -1.77)"></use></g><use href="#lavender-bud-12" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-13" style="transform-origin:93.3px 100.7px"><g clip-path="url(#lavender-bud-13-clip)"><use href="#lavender-bud-13" fill="#8782E6"></use><use href="#lavender-bud-13" fill="#8E89E6" transform="translate(-1.33 -1.66)"></use></g><use href="#lavender-bud-13" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-14" style="transform-origin:79.4px 136.6px"><g clip-path="url(#lavender-bud-14-clip)"><use href="#lavender-bud-14" fill="#A19EED"></use><use href="#lavender-bud-14" fill="#AEABED" transform="translate(-1.28 -1.6)"></use><ellipse cx="73.3" cy="105.4" rx="1.64" ry="3.28" transform="rotate(25 73.3 105.4)" fill="#D0CEF5"></ellipse></g><use href="#lavender-bud-14" stroke="#837EEE" stroke-width="1.5"></use></g>
+<g id="bud-15" style="transform-origin:104.2px 140.4px"><g clip-path="url(#lavender-bud-15-clip)"><use href="#lavender-bud-15" fill="#8782E6"></use><use href="#lavender-bud-15" fill="#8E89E6" transform="translate(-1.41 -1.76)"></use></g><use href="#lavender-bud-15" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-16" style="transform-origin:95.1px 124.3px"><g clip-path="url(#lavender-bud-16-clip)"><use href="#lavender-bud-16" fill="#A19EED"></use><use href="#lavender-bud-16" fill="#AEABED" transform="translate(-1.4 -1.75)"></use><ellipse cx="93.5" cy="92.3" rx="1.8" ry="3.6" transform="rotate(25 93.5 92.3)" fill="#D0CEF5"></ellipse></g><use href="#lavender-bud-16" stroke="#837EEE" stroke-width="1.5"></use></g>
+<g id="bud-17" style="transform-origin:106.4px 156.9px"><g clip-path="url(#lavender-bud-17-clip)"><use href="#lavender-bud-17" fill="#C2C0F2"></use><use href="#lavender-bud-17" fill="#D2D0F5" transform="translate(-1.29 -1.61)"></use></g><use href="#lavender-bud-17" stroke="#9D99EC" stroke-width="1.5"></use></g>
+<g id="bud-18" style="transform-origin:79.7px 156.2px"><g clip-path="url(#lavender-bud-18-clip)"><use href="#lavender-bud-18" fill="#8782E6"></use><use href="#lavender-bud-18" fill="#8E89E6" transform="translate(-1.25 -1.56)"></use></g><use href="#lavender-bud-18" stroke="#7772E7" stroke-width="1.5"></use></g>
+<g id="bud-19" style="transform-origin:91.3px 140.3px"><g clip-path="url(#lavender-bud-19-clip)"><use href="#lavender-bud-19" fill="#C2C0F2"></use><use href="#lavender-bud-19" fill="#D2D0F5" transform="translate(-1.12 -1.4)"></use></g><use href="#lavender-bud-19" stroke="#9D99EC" stroke-width="1.5"></use></g>
+<g id="bud-20" style="transform-origin:104.8px 164.1px"><g clip-path="url(#lavender-bud-20-clip)"><use href="#lavender-bud-20" fill="#8782E6"></use><use href="#lavender-bud-20" fill="#8E89E6" transform="translate(-1 -1.25)"></use></g><use href="#lavender-bud-20" stroke="#7772E7" stroke-width="1.25"></use></g>
+<g id="bud-21" style="transform-origin:79.6px 164.5px"><g clip-path="url(#lavender-bud-21-clip)"><use href="#lavender-bud-21" fill="#C2C0F2"></use><use href="#lavender-bud-21" fill="#D2D0F5" transform="translate(-1 -1.25)"></use></g><use href="#lavender-bud-21" stroke="#9D99EC" stroke-width="1.25"></use></g>
+<g id="bud-22" style="transform-origin:91.8px 164.1px"><g clip-path="url(#lavender-bud-22-clip)"><use href="#lavender-bud-22" fill="#A19EED"></use><use href="#lavender-bud-22" fill="#AEABED" transform="translate(-1.12 -1.4)"></use><ellipse cx="90.0" cy="138.1" rx="1.44" ry="2.88" transform="rotate(25 90.0 138.1)" fill="#D0CEF5"></ellipse></g><use href="#lavender-bud-22" stroke="#837EEE" stroke-width="1.5"></use></g>
+</g>
+</g>
+</svg>

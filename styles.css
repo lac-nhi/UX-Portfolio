@@ -527,7 +527,8 @@ a {
 
 .project-card-1 .project-card-topbox--gg-thumb,
 .project-card-2 .project-card-topbox--gg-thumb,
-.project-card-4 .project-card-topbox--gg-thumb {
+.project-card-4 .project-card-topbox--gg-thumb,
+.project-card-5 .project-card-topbox--gg-thumb {
   position: relative;
   display: flex;
   align-items: center;
@@ -541,7 +542,8 @@ a {
 
 .project-card-1 .project-card-gg-hero-img,
 .project-card-2 .project-card-gg-hero-img,
-.project-card-4 .project-card-gg-hero-img {
+.project-card-4 .project-card-gg-hero-img,
+.project-card-5 .project-card-gg-hero-img {
   display: block;
   width: 100%;
   height: auto;
@@ -575,13 +577,15 @@ a {
 
   .project-card-1 .project-card-topbox--gg-thumb,
   .project-card-2 .project-card-topbox--gg-thumb,
-  .project-card-4 .project-card-topbox--gg-thumb {
+  .project-card-4 .project-card-topbox--gg-thumb,
+  .project-card-5 .project-card-topbox--gg-thumb {
     min-height: clamp(15rem, 78vw, 24rem);
     padding: 0.65rem 0.75rem;
   }
 
   .project-card-1 .project-card-gg-hero-img,
-  .project-card-4 .project-card-gg-hero-img {
+  .project-card-4 .project-card-gg-hero-img,
+  .project-card-5 .project-card-gg-hero-img {
     max-height: min(22rem, 70vw);
   }
 
@@ -620,7 +624,9 @@ a {
 .project-card-2 a:hover .project-card-thumb-overlay,
 .project-card-2 a:focus-visible .project-card-thumb-overlay,
 .project-card-4 a:hover .project-card-thumb-overlay,
-.project-card-4 a:focus-visible .project-card-thumb-overlay {
+.project-card-4 a:focus-visible .project-card-thumb-overlay,
+.project-card-5 a:hover .project-card-thumb-overlay,
+.project-card-5 a:focus-visible .project-card-thumb-overlay {
   opacity: 1;
 }
 
@@ -883,6 +889,12 @@ a {
 
 .contact-heading-letters {
   display: inline-block;
+}
+
+/* Letters are grouped per word so the heading only ever wraps between words, never mid-word */
+.contact-heading-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .contact-social-links {
@@ -1521,6 +1533,1813 @@ a {
 .case-study-view-site--prototype:focus-visible {
   background: #b89ef0;
   color: #111;
+}
+
+/* Memory Garden — hero: waving mascot beside a looping phone video */
+.case-study-hero-image--memory-garden {
+  --mg-phone-h: clamp(17rem, 72vw, 31rem);
+  align-items: center;
+  gap: calc(var(--mg-phone-h) * 0.13);
+  padding: clamp(0.5rem, 2vw, 1.5rem) 0;
+  border-radius: 0;
+}
+
+.case-study-hero-image--memory-garden .case-study-mg-hero-mascot {
+  flex: 0 0 auto;
+  width: calc(var(--mg-phone-h) * 0.36);
+  max-width: none;
+  height: auto;
+}
+
+.case-study-mg-hero-video {
+  display: block;
+  flex: 0 0 auto;
+  height: var(--mg-phone-h);
+  width: auto;
+  aspect-ratio: 716 / 1472;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* Memory Garden — At a glance: Overview + Solution on white, then a full-width yellow band with Role / Team / Tools / Duration */
+section.case-study-overview-banner.case-study-overview-banner--memory-garden {
+  padding: 0;
+  background: #fff;
+  color: #111;
+}
+
+.case-study-overview-banner--memory-garden .case-study-overview-cell .case-study-overview-title,
+.case-study-overview-banner--memory-garden .case-study-overview-cell p,
+.case-study-overview-banner--memory-garden .case-study-overview-cell strong,
+.case-study-overview-banner--memory-garden .case-study-overview-cell .case-study-overview-list li {
+  color: #111;
+}
+
+/* Content lines up with the rest of the article column */
+.case-study-overview-banner--memory-garden .case-study-overview-banner-content {
+  max-width: calc(var(--container-max) + 2 * var(--case-pad));
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--case-pad);
+  padding-right: var(--case-pad);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.case-study-overview-banner--memory-garden > .case-study-overview-banner-content {
+  padding-top: 1rem;
+  padding-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.case-study-overview-banner--memory-garden .case-study-overview-banner-content > .case-study-phase-label {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.case-study-mg-glance-summary {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Same heading-to-content gap in every cell so everything lines up */
+.case-study-overview-banner--memory-garden .case-study-overview-cell .case-study-overview-title {
+  margin: 0 0 1rem;
+}
+
+.case-study-mg-glance-band {
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+  background: #ffc2dc;
+}
+
+.case-study-mg-glance-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  align-items: start;
+}
+
+/* Columns hug their content and space-between keeps the visible gaps between them equal */
+@media (min-width: 48em) {
+  .case-study-mg-glance-details {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+/* Undo the shared 3-column overview placement for these cells */
+.case-study-mg-glance-summary .case-study-overview-cell,
+.case-study-mg-glance-details .case-study-overview-cell {
+  order: 0;
+  grid-column: auto;
+  grid-row: auto;
+  margin-left: 0;
+  min-width: 0;
+}
+
+.case-study-phase-label--on-butter {
+  background: rgba(255, 255, 255, 0.6);
+  color: #111;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Memory Garden — one spacing value between sections: 56px on phones up to 88px on desktop (8px grid; matches Resonance) */
+:root {
+  --mg-section-gap: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+/* Memory Garden — Challenge: prompt + mission card with Bud overlapping its right edge */
+.case-study-section--mg-challenge {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section--mg-challenge > .case-study-mg-challenge-prompt {
+  margin: 0;
+  max-width: 62rem;
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.case-study-mg-mission {
+  --mg-mascot-w: clamp(7.5rem, 22vw, 15rem);
+  position: relative;
+  max-width: calc(42rem + var(--mg-mascot-w));
+  margin: 0 auto 0;
+  /* Bud rises ~30% of its height above the card so its head covers the card's top-right corner */
+  padding-top: calc(var(--mg-mascot-w) * 0.4);
+  padding-bottom: 0;
+  /* Bud is ~1.55x as tall as wide: the block always reaches Bud's feet */
+  min-height: calc(var(--mg-mascot-w) * 1.551);
+}
+
+.case-study-mg-mission-card {
+  /* Equal side margins keep the card itself centered; Bud hangs off the right edge */
+  margin-left: calc(var(--mg-mascot-w) * 0.5);
+  margin-right: calc(var(--mg-mascot-w) * 0.5);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  padding-right: calc(var(--mg-mascot-w) * 0.5 + 1.75rem);
+  background: #ffc2dc;
+  border-radius: 1.75rem;
+}
+
+.case-study-section .case-study-mg-mission-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-mission-card p {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-mg-mission-mascot {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  width: var(--mg-mascot-w);
+  height: auto;
+  pointer-events: none;
+}
+
+/* Phones: Bud sits above the card's top-right corner so the text keeps full width */
+@media (max-width: 35.99em) {
+  .case-study-mg-mission {
+    --mg-mascot-w: 6.5rem;
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 1rem;
+    padding-block: 0;
+    min-height: 0;
+  }
+
+  .case-study-mg-mission-card {
+    margin-left: 0;
+    margin-right: 0;
+    padding-right: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .case-study-mg-mission-mascot {
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: flex-end;
+    margin: 0 1rem -1.75rem 0;
+    transform: none;
+  }
+}
+
+/* Memory Garden — Empathize: full-width yellow band with stat + insight cards */
+.case-study-section.case-study-mg-research {
+  width: 100vw;
+  max-width: 100vw;
+  /* Bottom margin + padding + the question's 1rem buffer add up to exactly one section gap */
+  margin: var(--mg-section-gap) calc(50% - 50vw) calc(var(--mg-section-gap) - clamp(1rem, 3vw, 2rem) - 1rem);
+  padding: 0 max(1.5rem, calc(50vw - var(--container-max) / 2)) clamp(1rem, 3vw, 2rem);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+@media (max-width: 47.9375em) {
+  .case-study-section.case-study-mg-research {
+    padding-left: var(--case-pad);
+    padding-right: var(--case-pad);
+  }
+}
+
+.case-study-section.case-study-mg-research > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-research-intro {
+  max-width: 54rem;
+  margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.05rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-mg-research-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 48em) {
+  .case-study-mg-research-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Equal rows: the stat cards set the height; the tighter insight cards match it */
+    grid-auto-rows: 1fr;
+    /* Cap at the 1440px value so wider screens don't narrow the cards and add a text line */
+    column-gap: clamp(1.25rem, 3.5vw, 3.15rem);
+    row-gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+}
+
+.case-study-mg-research-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-mg-research-card--stat {
+  background: #a7cd6a;
+  background: color(display-p3 0.655 0.804 0.416);
+}
+
+/* Insight cards: pale yellow with dark copy */
+.case-study-mg-research-card--insight {
+  background: #ffc2dc;
+}
+
+.case-study-section .case-study-mg-research-card--insight .case-study-mg-research-num {
+  color: #111;
+}
+
+.case-study-section .case-study-mg-research-card--insight .case-study-mg-research-title,
+.case-study-section .case-study-mg-research-card--insight .case-study-mg-research-text {
+  color: #111;
+}
+
+/* Insight cards carry a title + longer copy; tighten them so they sit at (or under) the stat cards' height */
+.case-study-mg-research-card--insight {
+  /* Top padding matches the stat cards so the big numbers sit at the same spot in every card */
+  padding-bottom: clamp(0.75rem, 1.5vw, 1.6rem);
+}
+
+.case-study-section .case-study-mg-research-card--insight .case-study-mg-research-num {
+  margin-bottom: 0.65rem;
+}
+
+.case-study-section .case-study-mg-research-card--insight .case-study-mg-research-title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+}
+
+.case-study-section .case-study-mg-research-card--insight .case-study-mg-research-text {
+  line-height: 1.45;
+}
+
+.case-study-section .case-study-mg-research-num {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #111;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.case-study-section .case-study-mg-research-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-research-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+/* Sources sit in a same-height slot at the bottom of each stat card, text starting at the slot's top,
+   so their first lines align across the row whether a citation runs one line or two */
+.case-study-section .case-study-mg-research-source {
+  --mg-source-lines: 2;
+  box-sizing: content-box;
+  min-height: calc(var(--mg-source-lines) * 1.45em);
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Narrow three-column cards: the longest citation can wrap to three lines */
+@media (min-width: 48em) and (max-width: 63.9375em) {
+  .case-study-section .case-study-mg-research-source {
+    --mg-source-lines: 3;
+  }
+}
+
+/* Stacked cards don't sit side by side, so no reserved space is needed */
+@media (max-width: 47.9375em) {
+  .case-study-section .case-study-mg-research-source {
+    min-height: 0;
+  }
+}
+
+.case-study-mg-research-source a,
+.case-study-mg-decision-source a {
+  /* 7.3:1 on the green card (WCAG AAA) */
+  color: #303030;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.case-study-mg-research-source a:hover,
+.case-study-mg-research-source a:focus-visible,
+.case-study-mg-decision-source a:hover,
+.case-study-mg-decision-source a:focus-visible {
+  color: #111;
+  text-decoration-color: currentColor;
+}
+
+.case-study-mg-research-source a:focus-visible,
+.case-study-mg-decision-source a:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.case-study-mg-research-arrow {
+  display: inline-block;
+  margin-left: 0.2em;
+  text-decoration: none;
+}
+
+/* Memory Garden — "We began to ask" question card closing the Empathize section */
+.case-study-mg-question {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  /* No background, so the bottom only needs a small buffer before the next section gap */
+  padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1.25rem, 5vw, 4rem) 1rem;
+  text-align: center;
+}
+
+.case-study-section .case-study-mg-question-label {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-question-text {
+  max-width: 46rem;
+  margin: 0 auto;
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: #1a1a1a;
+  text-wrap: pretty;
+}
+
+.case-study-mg-question-text em {
+  font-style: italic;
+  color: #1f4a36;
+}
+
+/* Memory Garden — Anna's garden intro: same heading and intro styles as Empathize */
+.case-study-section.case-study-mg-family {
+  /* Empathize's bottom margin + padding already make the standard section gap */
+  margin-top: 0;
+}
+
+.case-study-section.case-study-mg-family > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-family-intro {
+  max-width: 54rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: pretty;
+}
+
+/* Family cards: photo beside the role + name, short description below */
+.case-study-section.case-study-mg-family > .case-study-mg-family-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section.case-study-mg-family > .case-study-mg-family-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-person {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-mg-person-head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 0.875rem;
+}
+
+.case-study-mg-person-photo {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Light grey ring so light photo backgrounds don't melt into the white cards */
+  box-shadow: 0 0 0 2px #e4e4e4;
+}
+
+.case-study-section .case-study-mg-person-role {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f4a36;
+}
+
+.case-study-section .case-study-mg-person-name {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-person-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+/* Meet Bud: full-width card under the family, illustration beside the copy */
+.case-study-mg-bud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+@media (min-width: 48em) {
+  .case-study-mg-bud {
+    flex-direction: row;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-inline: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+.case-study-mg-bud-art {
+  flex: none;
+  width: clamp(7.5rem, 12vw, 9.125rem);
+  height: auto;
+}
+
+.case-study-mg-bud-copy {
+  min-width: 0;
+  max-width: 40rem;
+}
+
+.case-study-section .case-study-mg-bud-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-bud-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: pretty;
+}
+
+/* Memory Garden — Solution: product walkthrough video with a pause/play control */
+.case-study-section.case-study-mg-solution {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section.case-study-mg-solution > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-solution-intro {
+  max-width: 54rem;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.05rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-section .case-study-mg-walkthrough {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #fef2d4;
+  aspect-ratio: 16 / 9;
+}
+
+.case-study-mg-walkthrough-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study-mg-walkthrough-toggle {
+  position: absolute;
+  right: clamp(0.75rem, 2vw, 1.25rem);
+  bottom: clamp(0.75rem, 2vw, 1.25rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.8);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.case-study-mg-walkthrough-toggle:hover {
+  background: #111;
+  transform: scale(1.05);
+}
+
+.case-study-mg-walkthrough-toggle:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #fff inset;
+}
+
+.case-study-mg-walkthrough-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.case-study-mg-walkthrough-toggle[data-state="playing"] .case-study-mg-walkthrough-icon--play,
+.case-study-mg-walkthrough-toggle[data-state="paused"] .case-study-mg-walkthrough-icon--pause {
+  display: none;
+}
+
+/* Memory Garden — Flow 1: decision cards above four looping screen recordings */
+/* Extra class beats the shared kicker rule further down (which resets margin-top to 0) */
+.case-study-section .case-study-mg-kicker.case-study-mg-flow-kicker {
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.case-study-section .case-study-mg-flow-heading {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section.case-study-mg-solution > .case-study-mg-decisions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 36em) {
+  .case-study-section.case-study-mg-solution > .case-study-mg-decisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .case-study-section.case-study-mg-solution > .case-study-mg-decisions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Flows with three cards: one row of three on wide screens, stacked below that */
+@media (min-width: 48em) {
+  .case-study-section.case-study-mg-solution > .case-study-mg-decisions--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-decision {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 2.2vw, 1.5rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-section .case-study-mg-decision--research {
+  border-color: transparent;
+  background: #ffc2dc;
+}
+
+.case-study-section .case-study-mg-decision-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f4a36;
+}
+
+/* Dark green is under AAA on pink, so the research label uses near-black */
+.case-study-section .case-study-mg-decision--research .case-study-mg-decision-label {
+  color: #111;
+}
+
+.case-study-section .case-study-mg-decision-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-section .case-study-mg-decision-source {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #303030;
+}
+
+.case-study-mg-flow-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 48em) {
+  .case-study-mg-flow-screens {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-flow-screen {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Recordings are cropped to the phone frame; round the corners to match its outline */
+.case-study-mg-flow-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 422 / 906;
+  /* Trim the recording's yellow backdrop that peeks past the phone's rounded corners and bottom edge */
+  clip-path: inset(0 0 0.5% 0 round 14.2% / 6.6%);
+  background: transparent;
+}
+
+/* Clips that aren't playing step back so the eye follows the one that is */
+.case-study-mg-flow-video {
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.case-study-mg-flow-screen.is-active .case-study-mg-flow-video {
+  opacity: 1;
+}
+
+/* Video on top; the pause/play button and caption share the row beneath it */
+/* Phone on top; the pause/play button and caption always share the row beneath it.
+   A long caption wraps within its own column instead of dropping below the button. */
+.case-study-section .case-study-mg-flow-screen {
+  display: grid;
+  /* Outer flexible columns centre the button + caption pair under the phone */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, max-content) minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  row-gap: 0.85rem;
+}
+
+.case-study-mg-flow-screen > .case-study-mg-flow-video {
+  grid-column: 1 / -1;
+}
+
+.case-study-mg-flow-screen > .case-study-mg-clip-toggle {
+  grid-column: 2;
+  margin-right: 0.5rem;
+}
+
+.case-study-mg-flow-screen > figcaption {
+  grid-column: 3;
+}
+
+.case-study-section .case-study-mg-flow-screen figcaption {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: left;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-mg-clip-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.case-study-mg-clip-toggle:hover {
+  border-color: #111;
+}
+
+.case-study-mg-flow-screen.is-active .case-study-mg-clip-toggle {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.case-study-mg-clip-toggle:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+.case-study-mg-clip-toggle .case-study-mg-walkthrough-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.case-study-mg-clip-toggle[data-state="playing"] .case-study-mg-clip-icon--play,
+.case-study-mg-clip-toggle[data-state="paused"] .case-study-mg-clip-icon--pause {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-mg-flow-video {
+    transition: none;
+  }
+}
+
+/* Flow 4: three recordings, with Anna's voice note transcribed in the fourth column */
+.case-study-mg-voice-quote {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: 0;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: 1.5rem;
+  background: #ffc2dc;
+  color: #111;
+}
+
+@media (min-width: 48em) {
+  .case-study-mg-voice-quote {
+    grid-column: auto;
+  }
+}
+
+/* Two-column phones: centre Flow 4's third recording on its own row instead of leaving it flush left */
+@media (max-width: 47.9375em) {
+  .case-study-mg-flow-screens--with-quote > .case-study-mg-flow-screen:nth-of-type(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - clamp(0.5rem, 1.25vw, 1rem));
+  }
+}
+
+.case-study-section .case-study-mg-voice-quote-label {
+  margin: 0 0 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.case-study-mg-voice-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.case-study-section .case-study-mg-voice-quote blockquote p {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+  line-height: 1.3;
+  color: #111;
+  text-wrap: pretty;
+}
+
+/* A day in Anna's garden: yellow card with the four times of day */
+.case-study-mg-day {
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  /* Same butter yellow as the walkthrough video's backdrop */
+  background: #fff3d3;
+}
+
+.case-study-mg-day-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 48em) {
+  .case-study-mg-day-screens {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-day-screen {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study-mg-day-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-study-section .case-study-mg-day-screen figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #111;
+}
+
+/* Memory Garden — Key Decisions: three numbered choices, then the accessibility panel */
+.case-study-section.case-study-mg-decisions-section {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section.case-study-mg-decisions-section > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section.case-study-mg-decisions-section > .case-study-mg-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section.case-study-mg-decisions-section > .case-study-mg-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-choice {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+/* Same numeral style as the Empathize insight cards (01–03) */
+.case-study-mg-choice-num {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-choice-title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-choice-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-mg-a11y {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  background: #ffc2dc;
+}
+
+/* Dark green is under AAA on pink, so the kicker uses near-black here */
+.case-study-section .case-study-mg-kicker.case-study-mg-a11y-kicker {
+  color: #111;
+}
+
+.case-study-section .case-study-mg-a11y-heading {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-a11y-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Every tile matches the tallest one, so rows stay uniform when a line wraps */
+  grid-auto-rows: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 36em) {
+  .case-study-section .case-study-mg-a11y-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .case-study-section .case-study-mg-a11y-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-a11y-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #111;
+  text-wrap: balance;
+}
+
+.case-study-mg-a11y-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #1f4a36;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Memory Garden — Constraints: one statement card in the serif voice used for key quotes */
+.case-study-section.case-study-mg-constraints {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section.case-study-mg-constraints > h2 {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-mg-constraint {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-section .case-study-mg-constraint-text {
+  margin: 0 0 1rem;
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.3;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-section .case-study-mg-constraint-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #303030;
+}
+
+.case-study-mg-constraint-credit {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.case-study-mg-constraint-note strong {
+  font-weight: 700;
+  color: #111;
+}
+
+/* Memory Garden — Reflection: three takeaway cards */
+.case-study-section.case-study-mg-reflection {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section.case-study-mg-reflection > h2 {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section.case-study-mg-reflection > .case-study-mg-takeaways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section.case-study-mg-reflection > .case-study-mg-takeaways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .case-study-mg-takeaway {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-section .case-study-mg-takeaway-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-takeaway-text,
+.case-study-section .case-study-mg-takeaway-list li {
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-section .case-study-mg-takeaway-text {
+  margin: 0;
+}
+
+.case-study-section .case-study-mg-takeaway-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.case-study-section .case-study-mg-takeaway-list li {
+  margin: 0 0 0.5rem;
+  padding-left: 0.15rem;
+}
+
+.case-study-nowrap {
+  white-space: nowrap;
+}
+
+.case-study-section .case-study-mg-takeaway-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Memory Garden — Closing: the full garden, then the closing line */
+.case-study-section.case-study-mg-closing {
+  margin-top: var(--mg-section-gap);
+  text-align: center;
+}
+
+.case-study-section .case-study-mg-closing-art {
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.case-study-section .case-study-mg-closing-art {
+  position: relative;
+}
+
+.case-study-mg-closing-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 946;
+  background: #fbd6b0;
+}
+
+.case-study-section .case-study-mg-closing-lead {
+  max-width: 42rem;
+  margin: 0 auto clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(1.05rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: balance;
+}
+
+.case-study-section.case-study-mg-closing > .case-study-mg-closing-heading {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #111;
+  text-wrap: balance;
+}
+
+/* Same serif italic + green as the "one / alone?" emphasis in the Empathize question */
+.case-study-mg-closing-heading em {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #1f4a36;
+}
+
+/* Memory Garden — Ideate: kicker + heading + intro, then the first user flow rebuilt as real steps */
+.case-study-section.case-study-mg-ideate {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section .case-study-mg-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f4a36;
+}
+
+.case-study-section.case-study-mg-ideate > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-ideate-intro {
+  max-width: 54rem;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.05rem, 2.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-mg-flow {
+  --mg-flow-gap: 1.75rem;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-section .case-study-mg-flow-lane-title {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f4a36;
+}
+
+.case-study-section .case-study-mg-flow-steps + .case-study-mg-flow-lane-title {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+
+/* Ideation — "Where we landed": Bud's five flower categories on a sunset hillside */
+.case-study-mg-landed {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #fbcd9c 0%, #fde2c2 55%, #fdebd6 100%);
+  width: 100%;
+  height: clamp(15rem, 23vw, 20.625rem);
+}
+
+.case-study-mg-landed-hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case-study-section .case-study-mg-landed-list {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 clamp(0.5rem, 3vw, 3rem) clamp(0.75rem, 2.2vw, 1.75rem);
+  list-style: none;
+}
+
+.case-study-section .case-study-mg-landed-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.35rem, 1vw, 0.75rem);
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.case-study-mg-landed-list img {
+  display: block;
+  width: auto;
+  height: clamp(5.5rem, 15vw, 11rem);
+}
+
+.case-study-mg-landed-list span {
+  font-size: clamp(0.75rem, 1.2vw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111;
+  text-wrap: balance;
+}
+
+/* Phones: let the scene grow to fit two-line labels instead of clipping them */
+@media (max-width: 47.9375em) {
+  .case-study-mg-landed {
+    height: auto;
+  }
+
+  .case-study-section .case-study-mg-landed-list {
+    position: relative;
+    column-gap: 0.25rem;
+    padding: 5.5rem 0.5rem 1rem;
+  }
+}
+
+/* Ideation — Designing Bud: five stages in one card, arrows between them on wide screens */
+.case-study-section.case-study-mg-ideate > .case-study-mg-evo {
+  --evo-max: clamp(6.5rem, 11vw, 9.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  margin: 0;
+  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+  list-style: none;
+}
+
+@media (min-width: 36em) {
+  .case-study-section.case-study-mg-ideate > .case-study-mg-evo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .case-study-section.case-study-mg-ideate > .case-study-mg-evo {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+
+.case-study-section .case-study-mg-evo-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.case-study-mg-evo-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: var(--evo-max);
+  margin-bottom: 1rem;
+}
+
+.case-study-mg-evo-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--evo-max) * var(--evo-scale, 1));
+  object-fit: contain;
+}
+
+/* The pixel avatar stays crisp when scaled */
+.case-study-mg-evo-step:first-child .case-study-mg-evo-art img {
+  image-rendering: pixelated;
+}
+
+@media (min-width: 64em) {
+  .case-study-mg-evo-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--evo-max) * 0.6);
+    right: -1.85rem;
+    width: 1.2rem;
+    height: 0.75rem;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 6h17M12 1l5 5-5 5' fill='none' stroke='%231f4a36' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+.case-study-section .case-study-mg-evo-title {
+  margin: 0 0 0.3rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-evo-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #111;
+  text-wrap: balance;
+}
+
+/* Visual iteration: the seven gardens in one card */
+.case-study-section .case-study-mg-iterations {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+/* All seven phones in one row, as large as the content width allows (tight padding and gaps) */
+.case-study-section .case-study-mg-iterations {
+  padding: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+.case-study-section .case-study-mg-iterations-list {
+  --iter-gap: clamp(0.35rem, 0.9vw, 0.875rem);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--iter-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-section .case-study-mg-iterations-list li {
+  min-width: 0;
+  margin: 0;
+}
+
+.case-study-mg-iterations-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Phones: keep the single row but let it scroll sideways so each screen stays readable */
+@media (max-width: 47.9375em) {
+  .case-study-section .case-study-mg-iterations {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .case-study-section .case-study-mg-iterations-list {
+    grid-template-columns: repeat(7, 8.5rem);
+    width: max-content;
+  }
+}
+
+/* Making the garden feel alive: before → after list beside the final screen */
+.case-study-mg-alive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 48em) {
+  .case-study-mg-alive {
+    grid-template-columns: minmax(0, 1fr) clamp(12rem, 22vw, 16.5rem);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+}
+
+.case-study-section .case-study-mg-alive-heading {
+  margin: 0 0 1rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-alive-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-section .case-study-mg-alive-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.45;
+  color: #111;
+}
+
+.case-study-section .case-study-mg-alive-list li:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.case-study-mg-alive-fix {
+  font-weight: 700;
+}
+
+.case-study-mg-alive-phone {
+  display: block;
+  justify-self: center;
+  width: min(100%, 16.5rem);
+  height: auto;
+}
+
+@media (max-width: 47.9375em) {
+  .case-study-mg-alive-phone {
+    width: min(70%, 15rem);
+  }
+}
+
+/* Two-column stages on phones: centre the final Bud on its own row */
+@media (max-width: 35.9375em) {
+  .case-study-mg-evo-step:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Problem above its fix in every row, so the list reads the same way throughout */
+  .case-study-section .case-study-mg-alive-list li {
+    flex-direction: column;
+  }
+}
+
+/* Ideation — Bud's role: First / Then / Now cards, the current answer outlined in green */
+.case-study-section.case-study-mg-ideate > .case-study-mg-roles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section.case-study-mg-ideate > .case-study-mg-roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 1px border + 1px inset ring reads as 2px without shifting the text out of line with the other cards */
+.case-study-section .case-study-mg-decision.case-study-mg-role--now {
+  border-color: #1f4a36;
+  box-shadow: inset 0 0 0 1px #1f4a36;
+}
+
+/* Ideation — Two ways to wake up: sketch and the two final screens in one card */
+.case-study-mg-wake {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(1.25rem, 3.5vw, 3rem) clamp(0.75rem, 3vw, 2.5rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-section .case-study-mg-wake figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.case-study-mg-wake img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(12rem, 30vw, 24rem);
+  object-fit: contain;
+}
+
+.case-study-section .case-study-mg-wake figcaption {
+  margin-top: 0.85rem;
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+  line-height: 1.35;
+  text-align: center;
+  color: #111;
+  text-wrap: balance;
+}
+
+/* Phones and tablets: steps stack, joined by downward arrows */
+.case-study-section .case-study-mg-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mg-flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-section .case-study-mg-flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #6b6b6b;
+  border-radius: 0.75rem;
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #111;
+}
+
+.case-study-mg-flow-step strong {
+  font-weight: 700;
+}
+
+/* Connector: a short line plus arrowhead in the gap after each step */
+.case-study-mg-flow-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  top: 100%;
+  width: 1.5px;
+  height: calc(var(--mg-flow-gap) - 2px);
+  background: #6b6b6b;
+}
+
+.case-study-mg-flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.5rem - 4.25px);
+  top: calc(100% + var(--mg-flow-gap) - 7px);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #6b6b6b;
+}
+
+.case-study-section .case-study-mg-flow-step--terminal {
+  border-radius: 999px;
+  border-color: transparent;
+  background: #a7cd6a;
+  background: color(display-p3 0.655 0.804 0.416);
+}
+
+.case-study-section .case-study-mg-flow-step--decision {
+  border-style: dashed;
+}
+
+/* The three up-front choices */
+.case-study-section .case-study-mg-flow-step--friction {
+  border: 2px solid #9c1f5a;
+  background: #ffc2dc;
+}
+
+.case-study-mg-flow-badge {
+  position: absolute;
+  top: -0.7rem;
+  right: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #9c1f5a;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.case-study-mg-flow-badge--second {
+  right: 1.15rem;
+}
+
+.case-study-section .case-study-mg-flow-legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #111;
+}
+
+.case-study-mg-flow-legend-swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  border: 2px solid #9c1f5a;
+  border-radius: 0.3rem;
+  background: #ffc2dc;
+}
+
+/* Desktop: each lane reads left to right, arrows in the gaps */
+@media (min-width: 64em) {
+  .case-study-mg-flow {
+    --mg-flow-gap: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .case-study-section .case-study-mg-flow-steps {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .case-study-section .case-study-mg-flow-step {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    justify-content: center;
+    padding: 0.75rem 0.7rem;
+    text-align: center;
+    font-size: clamp(0.8rem, 0.95vw, 0.875rem);
+  }
+
+  .case-study-section .case-study-mg-flow-step--terminal {
+    border-radius: 1.5rem;
+  }
+
+  .case-study-mg-flow-step:not(:last-child)::before {
+    left: 100%;
+    top: 50%;
+    width: calc(var(--mg-flow-gap) - 2px);
+    height: 1.5px;
+  }
+
+  .case-study-mg-flow-step:not(:last-child)::after {
+    left: calc(100% + var(--mg-flow-gap) - 7px);
+    top: calc(50% - 4.25px);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 6px solid #6b6b6b;
+    border-right: 0;
+  }
+}
+
+/* Slightly smaller cap so the lead sits on two full lines at desktop; avoid lone last words elsewhere */
+.case-study-lead--memory-garden {
+  font-size: clamp(1.2rem, 2.6vw, 1.4rem);
+  text-wrap: pretty;
+}
+
+.case-study-view-site--memory-garden {
+  color: #1f3312;
+  background: #a7cd6a;
+  background: color(display-p3 0.655 0.804 0.416); /* matches Figma's Display P3 #A7CD6A */
+}
+
+.case-study-view-site--memory-garden:hover,
+.case-study-view-site--memory-garden:focus-visible {
+  background: #95bb58;
+  background: color(display-p3 0.584 0.733 0.345);
+  color: #14240a;
 }
 
 /* Guiding Guardians — overview banner (full-width green) */
@@ -3535,6 +5354,16 @@ a {
   align-items: center;
   justify-content: center;
   margin-bottom: 2rem;
+}
+
+/* Below desktop the side labels (drawn from x≈-90 to 755 in a 0–700 viewBox) ran off-screen.
+   Shrink the SVG box and offset it so the full labelled diagram fits the column. */
+@media (max-width: 63.99em) {
+  .case-study-ring-prototype .ring-stage > svg {
+    width: 82% !important;
+    margin-left: 10.8%;
+    margin-right: auto;
+  }
 }
 
 .case-study-ring-prototype .ring-glow {

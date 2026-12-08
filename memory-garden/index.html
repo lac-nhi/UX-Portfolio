@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Garden — Lac Nhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=88">
+</head>
+<body id="top">
+  <header class="site-header">
+    <a href="../index.html" class="logo" aria-label="Lac Nhi home">
+      <img src="../assets/ln-logo.png" alt="LN logo" class="brand-logo">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="../index.html#projects">Work</a></li>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../assets/LN-UX-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        <li><a href="../contact/">Contact</a></li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="case-study-main">
+    <article class="case-study">
+      <a href="../index.html#projects" class="case-study-back reveal-hidden">← Back to projects</a>
+
+      <div class="case-study-hero-image case-study-hero-image--memory-garden reveal-hidden">
+        <img
+          class="case-study-mg-hero-mascot"
+          src="../assets/memory-garden-mascot.png"
+          alt="Bud, the Memory Garden sprout mascot, waving"
+          loading="eager"
+          decoding="async"
+        />
+        <video
+          class="case-study-mg-hero-video"
+          src="../assets/memory-garden-hero-loop.mp4"
+          poster="../assets/memory-garden-hero-poster.png"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Memory Garden app walkthrough: planting a memory and adding a song"
+        ></video>
+      </div>
+
+      <header class="case-study-header">
+        <h1 class="case-study-title reveal-hidden">Memory Garden</h1>
+        <p class="case-study-meta reveal-hidden">SVSD Design Competition · Product Designer · Accessibility &amp; Health Design</p>
+        <p class="case-study-lead case-study-lead--memory-garden reveal-hidden">A shared storytelling space for people living with early-onset dementia and the people they love. Every memory grows into a flower, and family can plant memories too, so remembering isn&rsquo;t one person&rsquo;s job alone.</p>
+        <a href="#" class="case-study-view-site case-study-view-site--memory-garden reveal-hidden" target="_blank" rel="noopener noreferrer">View Prototype</a>
+      </header>
+
+      <section class="case-study-overview-banner case-study-overview-banner--memory-garden" aria-labelledby="overview-banner-heading">
+        <div class="case-study-overview-banner-content">
+          <span class="case-study-phase-label reveal-hidden" aria-hidden="true">At a glance</span>
+          <div class="case-study-mg-glance-summary">
+            <div class="case-study-overview-cell case-study-overview-cell--overview reveal-hidden">
+              <h2 id="overview-banner-heading" class="case-study-overview-title">Overview</h2>
+              <p>Early-onset dementia changes how people hold on to their own stories, often in the middle of careers, parenting and friendships. Most tools built for it are clinical: <strong>reminders, checklists and quizzes</strong> that measure what has been lost.</p>
+              <p>We focused on the people around the person, too. In Memory Garden, Anna <strong>writes, speaks or snaps a photo,</strong> and Bud, a small sprout companion, grows it into a flower. Her daughter and husband can plant memories in her garden as well, and every morning Bud brings yesterday back as a bouquet.</p>
+            </div>
+            <div class="case-study-overview-cell case-study-overview-cell--solution reveal-hidden">
+              <h3 class="case-study-overview-title">Solution</h3>
+              <p>A shared garden where every memory becomes a flower, planted by Anna and the people who love her.</p>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-mg-glance-band">
+          <div class="case-study-overview-banner-content case-study-mg-glance-details">
+            <div class="case-study-overview-cell case-study-overview-cell--role reveal-hidden">
+              <h3 class="case-study-overview-title">Role</h3>
+              <ul class="case-study-overview-list">
+                <li>Product Design</li>
+                <li>User Research</li>
+                <li>Prototyping</li>
+              </ul>
+            </div>
+            <div class="case-study-overview-cell case-study-overview-cell--team reveal-hidden">
+              <h3 class="case-study-overview-title">Team</h3>
+              <ul class="case-study-overview-list">
+                <li>Lac Nhi Nguyen</li>
+                <li>Emma Breck</li>
+                <li>Tarun Suresh</li>
+              </ul>
+            </div>
+            <div class="case-study-overview-cell case-study-overview-cell--tools reveal-hidden">
+              <h3 class="case-study-overview-title">Tools</h3>
+              <ul class="case-study-overview-list">
+                <li>Figma</li>
+                <li>FigJam</li>
+                <li>Claude</li>
+                <li>VS Code</li>
+              </ul>
+            </div>
+            <div class="case-study-overview-cell case-study-overview-cell--duration reveal-hidden">
+              <h3 class="case-study-overview-title">Timeline</h3>
+              <p>October 2026 &mdash; 1 week sprint</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-section--mg-challenge" id="challenge" aria-labelledby="challenge-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Challenge</span>
+        <h2 id="challenge-heading" class="case-study-mg-challenge-prompt reveal-hidden">Design a product for a specific group of people, one that truly meets their needs, centered on the theme of storytelling.</h2>
+        <div class="case-study-mg-mission reveal-hidden">
+          <div class="case-study-mg-mission-card">
+            <h3 class="case-study-mg-mission-title">Our Mission</h3>
+            <p>Help people with early-onset dementia keep their stories, and keep sharing them, with the people they love.</p>
+          </div>
+          <img
+            class="case-study-mg-mission-mascot"
+            src="../assets/memory-garden-mascot.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-research" id="empathize" aria-labelledby="research-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Empathize / Research</span>
+        <h2 id="research-heading" class="reveal-hidden">Understanding early-onset dementia</h2>
+        <p class="case-study-mg-research-intro reveal-hidden">Early-onset dementia is more common than most people assume, and personal stories already have a proven place in dementia care. We grounded the concept in both.</p>
+        <div class="case-study-mg-research-grid reveal-hidden">
+          <div class="case-study-mg-research-card case-study-mg-research-card--stat">
+            <p class="case-study-mg-research-num">7.76M</p>
+            <p class="case-study-mg-research-text">people aged 40&ndash;64 were living with early-onset dementia worldwide in 2021.</p>
+            <p class="case-study-mg-research-source"><a href="https://doi.org/10.1002/brh2.70014" target="_blank" rel="noopener noreferrer">Zhao et al., 2026<span class="case-study-mg-research-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <div class="case-study-mg-research-card case-study-mg-research-card--stat">
+            <p class="case-study-mg-research-num">370,000</p>
+            <p class="case-study-mg-research-text">new cases of young-onset dementia each year among people aged 30&ndash;64.</p>
+            <p class="case-study-mg-research-source"><a href="https://doi.org/10.1002/alz.12695" target="_blank" rel="noopener noreferrer">Hendriks et al., 2023<span class="case-study-mg-research-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <div class="case-study-mg-research-card case-study-mg-research-card--stat">
+            <p class="case-study-mg-research-num">6 of 7</p>
+            <p class="case-study-mg-research-text">reviews found Life Story Books improved communication with family and carers.</p>
+            <p class="case-study-mg-research-source"><a href="https://doi.org/10.1371/journal.pone.0291620" target="_blank" rel="noopener noreferrer">Subramaniam et al., 2023 &middot; Systematic review of reviews<span class="case-study-mg-research-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <div class="case-study-mg-research-card case-study-mg-research-card--insight">
+            <p class="case-study-mg-research-num">01</p>
+            <h3 class="case-study-mg-research-title">Stories connect</h3>
+            <p class="case-study-mg-research-text">Shared storytelling can improve communication and strengthen family connections.</p>
+          </div>
+          <div class="case-study-mg-research-card case-study-mg-research-card--insight">
+            <p class="case-study-mg-research-num">02</p>
+            <h3 class="case-study-mg-research-title">Cues beat recall</h3>
+            <p class="case-study-mg-research-text">Photos, music, and familiar voices can help trigger memories.</p>
+          </div>
+          <div class="case-study-mg-research-card case-study-mg-research-card--insight">
+            <p class="case-study-mg-research-num">03</p>
+            <h3 class="case-study-mg-research-title">Recent memories fade first</h3>
+            <p class="case-study-mg-research-text">Recent memories are often harder to recall than older ones in Alzheimer&rsquo;s.</p>
+          </div>
+        </div>
+        <div class="case-study-mg-question reveal-hidden">
+          <p class="case-study-mg-question-label">We began to ask:</p>
+          <p class="case-study-mg-question-text">What if preserving those stories didn&rsquo;t have to be <em>one</em> person&rsquo;s responsibility <em>alone?</em></p>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-family" aria-labelledby="mg-family-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Define</span>
+        <h2 id="mg-family-heading" class="reveal-hidden">Anna&rsquo;s personal and shared family garden</h2>
+        <p class="case-study-mg-family-intro reveal-hidden">Anna is at the centre, but she is never the only one holding the story. We designed for the whole family around her.</p>
+        <ul class="case-study-mg-family-grid reveal-hidden">
+          <li class="case-study-mg-person">
+            <div class="case-study-mg-person-head">
+              <img class="case-study-mg-person-photo" src="../assets/memory-garden-anna.png" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <p class="case-study-mg-person-role">Mom</p>
+                <h3 class="case-study-mg-person-name">Anna</h3>
+              </div>
+            </div>
+            <p class="case-study-mg-person-text">Living with early-onset dementia. She plants her days as flowers and revisits them each morning.</p>
+          </li>
+          <li class="case-study-mg-person">
+            <div class="case-study-mg-person-head">
+              <img class="case-study-mg-person-photo" src="../assets/memory-garden-misty.png" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <p class="case-study-mg-person-role">Daughter</p>
+                <h3 class="case-study-mg-person-name">Misty</h3>
+              </div>
+            </div>
+            <p class="case-study-mg-person-text">Plants the moments they share in her mom&rsquo;s garden, so remembering isn&rsquo;t Anna&rsquo;s job alone.</p>
+          </li>
+          <li class="case-study-mg-person">
+            <div class="case-study-mg-person-head">
+              <img class="case-study-mg-person-photo" src="../assets/memory-garden-tom.png" alt="" width="240" height="240" loading="lazy">
+              <div>
+                <p class="case-study-mg-person-role">Dad &middot; Anna&rsquo;s husband</p>
+                <h3 class="case-study-mg-person-name">Tom</h3>
+              </div>
+            </div>
+            <p class="case-study-mg-person-text">Part of Anna&rsquo;s Circle, adding the everyday moments he lives alongside her.</p>
+          </li>
+        </ul>
+        <div class="case-study-mg-bud reveal-hidden">
+          <img class="case-study-mg-bud-art" src="../assets/memory-garden-bud-flower.png" alt="Bud, the Memory Garden mascot, standing beside a pink flower" width="146" height="150" loading="lazy">
+          <div class="case-study-mg-bud-copy">
+            <p class="case-study-mg-person-role">Meet Bud</p>
+            <h3 class="case-study-mg-bud-title">One familiar friend for everyone</h3>
+            <p class="case-study-mg-bud-text">Bud picks the flower for each memory, carries seeds between family gardens, and brings yesterday back every morning. Instead of alerts and menus, Anna has a calm companion to follow.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-solution" aria-labelledby="mg-solution-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Solution</span>
+        <h2 id="mg-solution-heading" class="reveal-hidden">Product walkthrough</h2>
+        <p class="case-study-mg-solution-intro reveal-hidden">Four flows, one garden: planting a memory, receiving one from family, revisiting yesterday, and leaving words to keep.</p>
+        <figure class="case-study-mg-walkthrough reveal-hidden">
+          <video class="case-study-mg-walkthrough-video" src="../assets/memory-garden-walkthrough.mp4?v=2" poster="../assets/memory-garden-walkthrough-poster.jpg?v=2" width="1920" height="1080" autoplay loop muted playsinline preload="metadata" aria-describedby="mg-walkthrough-desc"></video>
+          <button type="button" class="case-study-mg-walkthrough-toggle" aria-label="Pause walkthrough video" data-state="playing">
+            <svg class="case-study-mg-walkthrough-icon case-study-mg-walkthrough-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="case-study-mg-walkthrough-icon case-study-mg-walkthrough-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+          <figcaption id="mg-walkthrough-desc" class="visually-hidden">Silent screen recording of the Memory Garden app walking through four flows: Anna plants a memory, receives one planted by her family, revisits yesterday&rsquo;s memories, and leaves words to keep.</figcaption>
+        </figure>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Flow 1 &middot; Capturing the day</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Plant a memory</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">Anna writes about her day, adds a photo of Comet in his bee costume and a song she loves, and Bud grows it into a flower.</p>
+        <ul class="case-study-mg-decisions reveal-hidden">
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">Bud suggests a few prompts, so she never starts from a blank page.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">No category menu. The flower is picked from her words.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">A photo, a song or her voice. Whatever is easiest that day.</p>
+          </li>
+          <li class="case-study-mg-decision case-study-mg-decision--research">
+            <p class="case-study-mg-decision-label">Research</p>
+            <p class="case-study-mg-decision-text">Familiar music can help bring back personal memories.</p>
+            <p class="case-study-mg-decision-source"><a href="https://doi.org/10.1002/wcs.1627" target="_blank" rel="noopener noreferrer">Kaiser &amp; Berntsen, 2023<span class="case-study-mg-research-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+        </ul>
+        <div class="case-study-mg-flow-screens reveal-hidden">
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow1-photo.mp4?v=2" poster="../assets/memory-garden-flow1-photo.jpg?v=2" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: She adds a photo from today">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>She adds a photo from today</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow1-song.mp4?v=2" poster="../assets/memory-garden-flow1-song.jpg?v=2" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: and a song she loves">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>&hellip;and a song she loves</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow1-bloom.mp4?v=2" poster="../assets/memory-garden-flow1-bloom.jpg?v=2" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Bud grows it into a flower">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Bud grows it into a flower</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow1-relive.mp4?v=2" poster="../assets/memory-garden-flow1-relive.jpg?v=2" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Tap a flower to relive it">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Tap a flower to relive it</figcaption>
+          </figure>
+        </div>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Flow 2 &middot; Sharing memories across gardens</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">A memory planted by someone else</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">Misty plants a memory from Family Weekend in her mom&rsquo;s garden. Bud carries it to Anna as a seed, and Anna adds her side of the story.</p>
+        <ul class="case-study-mg-decisions reveal-hidden">
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">Family can add the moments they shared, so remembering isn&rsquo;t Anna&rsquo;s job alone.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">Seeds arrive with the sender&rsquo;s profile picture, so she knows who it&rsquo;s from.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">Anna plants them herself, with her own Bud.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">Both sides of the story, in one shared memory.</p>
+          </li>
+        </ul>
+        <div class="case-study-mg-flow-screens reveal-hidden">
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow2-circle.mp4?v=1" poster="../assets/memory-garden-flow2-circle.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Misty picks her mom from her Circle">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Misty picks her mom from her Circle</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow2-plant.mp4?v=1" poster="../assets/memory-garden-flow2-plant.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: She plants a memory for Anna">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>She plants a memory for Anna</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow2-seed.mp4?v=1" poster="../assets/memory-garden-flow2-seed.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Bud brings it to Anna as a seed">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Bud brings it to Anna as a seed</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow2-side.mp4?v=1" poster="../assets/memory-garden-flow2-side.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Anna adds her side of the story">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Anna adds her side of the story</figcaption>
+          </figure>
+        </div>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Flow 3 &middot; Revisiting memories</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Revisit yesterday&rsquo;s memories</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">After the 5 a.m. reset, Bud brings yesterday&rsquo;s memories back as a bouquet. Every month is kept in Memories, there whenever she wants it.</p>
+        <ul class="case-study-mg-decisions case-study-mg-decisions--three reveal-hidden">
+          <li class="case-study-mg-decision case-study-mg-decision--research">
+            <p class="case-study-mg-decision-label">Research</p>
+            <p class="case-study-mg-decision-text">In Alzheimer&rsquo;s, recent memories are often harder to recall than older ones.</p>
+            <p class="case-study-mg-decision-source"><a href="https://doi.org/10.3389/fneur.2025.1546984" target="_blank" rel="noopener noreferrer">Stramba-Badiale et al., 2025<span class="case-study-mg-research-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">So yesterday comes back each morning, after the 5 a.m. reset.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Design decision</p>
+            <p class="case-study-mg-decision-text">Older memories live in a monthly archive, there whenever she wants them.</p>
+          </li>
+        </ul>
+        <div class="case-study-mg-flow-screens reveal-hidden">
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow3-bouquet.mp4?v=1" poster="../assets/memory-garden-flow3-bouquet.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Yesterday is back as a bouquet">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Yesterday is back as a bouquet</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow3-slept.mp4?v=3" poster="../assets/memory-garden-flow3-slept.jpg?v=3" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Nothing planted? Bud slept in.">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Nothing planted? Bud slept in.</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow3-archive.mp4?v=1" poster="../assets/memory-garden-flow3-archive.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Every month is kept in Memories">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Every month is kept in Memories</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow3-month.mp4?v=1" poster="../assets/memory-garden-flow3-month.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Each month is its own garden">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Each month is its own garden</figcaption>
+          </figure>
+        </div>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Flow 4 &middot; A memory in her voice</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Words to keep</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">Some memories are meant for later. Anna plants one in Misty&rsquo;s garden with a voice note, and Bud carries it over for Misty to find.</p>
+        <div class="case-study-mg-flow-screens case-study-mg-flow-screens--with-quote reveal-hidden">
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow4-voice.mp4?v=1" poster="../assets/memory-garden-flow4-voice.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: She adds a voice note">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>She adds a voice note</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow4-seed.mp4?v=1" poster="../assets/memory-garden-flow4-seed.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Bud brings it to Misty">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Bud brings it to Misty</figcaption>
+          </figure>
+          <figure class="case-study-mg-flow-screen">
+            <video class="case-study-mg-flow-video" src="../assets/memory-garden-flow4-hear.mp4?v=1" poster="../assets/memory-garden-flow4-hear.jpg?v=1" width="422" height="906" muted playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="case-study-mg-clip-toggle" data-state="paused" aria-label="Play recording: Misty hears her mom's voice">
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="case-study-mg-walkthrough-icon case-study-mg-clip-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <figcaption>Misty hears her mom&rsquo;s voice</figcaption>
+          </figure>
+          <figure class="case-study-mg-voice-quote">
+            <figcaption class="case-study-mg-voice-quote-label">Anna&rsquo;s voice note</figcaption>
+            <blockquote>
+              <p>&ldquo;I had such a lovely time with you. I love you very much. If there&rsquo;s ever a day I can&rsquo;t remember your name, or I can&rsquo;t remember all our little moments together&hellip; I hope you know that doesn&rsquo;t change how much I love you.&rdquo;</p>
+            </blockquote>
+          </figure>
+        </div>
+
+        <div class="case-study-mg-day reveal-hidden">
+          <p class="case-study-mg-kicker">A day in Anna&rsquo;s garden</p>
+          <h3 class="case-study-mg-flow-heading">Every moment becomes a flower.</h3>
+          <p class="case-study-mg-solution-intro">The garden follows the time of day, from morning to night, and fills up as the day&rsquo;s memories are planted.</p>
+          <div class="case-study-mg-day-screens">
+            <figure class="case-study-mg-day-screen">
+              <img src="../assets/memory-garden-day-morning.png" alt="Anna&rsquo;s garden in the morning under a pale sky, with a single tulip planted beside Bud" width="679" height="1385" loading="lazy">
+              <figcaption>Morning</figcaption>
+            </figure>
+            <figure class="case-study-mg-day-screen">
+              <img src="../assets/memory-garden-day-afternoon.png" alt="Anna&rsquo;s garden in the afternoon under a blue sky, with a few more flowers planted" width="679" height="1385" loading="lazy">
+              <figcaption>Afternoon</figcaption>
+            </figure>
+            <figure class="case-study-mg-day-screen">
+              <img src="../assets/memory-garden-day-evening.png" alt="Anna&rsquo;s garden in the evening under a pink sunset, filling with flowers" width="679" height="1385" loading="lazy">
+              <figcaption>Evening</figcaption>
+            </figure>
+            <figure class="case-study-mg-day-screen">
+              <img src="../assets/memory-garden-day-night.png" alt="Anna&rsquo;s garden at night under the stars, full of the day&rsquo;s flowers" width="679" height="1385" loading="lazy">
+              <figcaption>Night</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-decisions-section" aria-labelledby="mg-decisions-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Key Decisions</span>
+        <h2 id="mg-decisions-heading" class="reveal-hidden">Every choice has a reason behind it</h2>
+        <p class="case-study-mg-solution-intro reveal-hidden">Each one trades a little flexibility for a lot less effort on a hard day.</p>
+        <ol class="case-study-mg-choices reveal-hidden">
+          <li class="case-study-mg-choice">
+            <span class="case-study-mg-choice-num" aria-hidden="true">01</span>
+            <h3 class="case-study-mg-choice-title">Resets at 5 AM</h3>
+            <p class="case-study-mg-choice-text">A growing backlog reads as failure. A fresh morning takes the pressure away.</p>
+          </li>
+          <li class="case-study-mg-choice">
+            <span class="case-study-mg-choice-num" aria-hidden="true">02</span>
+            <h3 class="case-study-mg-choice-title">Bud delivers, not notifications</h3>
+            <p class="case-study-mg-choice-text">Alerts create urgency. A flower waiting in the garden is an invitation.</p>
+          </li>
+          <li class="case-study-mg-choice">
+            <span class="case-study-mg-choice-num" aria-hidden="true">03</span>
+            <h3 class="case-study-mg-choice-title">One cue at a time</h3>
+            <p class="case-study-mg-choice-text">A photo, a song or a voice. Fewer choices make recall easier.</p>
+          </li>
+        </ol>
+        <div class="case-study-mg-a11y reveal-hidden">
+          <p class="case-study-mg-kicker case-study-mg-a11y-kicker">Accessibility</p>
+          <h3 class="case-study-mg-a11y-heading">Designed for real days, not ideal ones</h3>
+          <ol class="case-study-mg-a11y-list">
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">1</span>One main action per screen</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">2</span>Speak or type, whichever is easier</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">3</span>Gentle prompts to get started</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">4</span>Resets at 5 AM. Nothing to catch up on</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">5</span>Large, high-contrast type</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">6</span>Big touch targets, nothing hidden</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">7</span>Slow, calm motion</li>
+            <li><span class="case-study-mg-a11y-num" aria-hidden="true">8</span>No streaks, scores or deadlines</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-ideate" aria-labelledby="mg-ideate-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Ideation / How we got here</span>
+        <p class="case-study-mg-kicker reveal-hidden">Where we started</p>
+        <h2 id="mg-ideate-heading" class="reveal-hidden">Three choices before a single word</h2>
+        <p class="case-study-mg-ideate-intro reveal-hidden">Our first flow asked three questions before you could even write anything: create an avatar, pick a flower style, or draw your own. We needed to get to the point faster.</p>
+        <div class="case-study-mg-flow reveal-hidden">
+          <h3 class="case-study-mg-flow-lane-title">First flow: adding a memory</h3>
+          <ol class="case-study-mg-flow-steps">
+            <li class="case-study-mg-flow-step case-study-mg-flow-step--terminal"><strong>Open the app</strong></li>
+            <li class="case-study-mg-flow-step case-study-mg-flow-step--friction">
+              <span class="case-study-mg-flow-badge" aria-hidden="true">1</span>
+              <strong>Create an avatar</strong>
+              <span>Required if you don&rsquo;t have one yet</span>
+            </li>
+            <li class="case-study-mg-flow-step"><strong>My garden</strong><span>Tap + to add a memory</span></li>
+            <li class="case-study-mg-flow-step case-study-mg-flow-step--friction">
+              <span class="case-study-mg-flow-badge case-study-mg-flow-badge--second" aria-hidden="true">2</span>
+              <span class="case-study-mg-flow-badge" aria-hidden="true">3</span>
+              <strong>Add a flower</strong>
+              <span>Pick a flower style, or draw your own</span>
+            </li>
+            <li class="case-study-mg-flow-step"><strong>Add the memory</strong><span>Voice notes, photos or videos</span></li>
+            <li class="case-study-mg-flow-step"><strong>Flower planted</strong><span>A character plants the seed and it grows</span></li>
+            <li class="case-study-mg-flow-step case-study-mg-flow-step--terminal"><strong>Back home</strong><span>Tap a flower to view the memory</span></li>
+          </ol>
+          <h3 class="case-study-mg-flow-lane-title">First flow: a family member adds a memory</h3>
+          <ol class="case-study-mg-flow-steps">
+            <li class="case-study-mg-flow-step case-study-mg-flow-step--decision"><strong>Already a collaborator?</strong><span>If yes, skip to their garden</span></li>
+            <li class="case-study-mg-flow-step"><strong>Add a collaborator</strong><span>They get notified</span></li>
+            <li class="case-study-mg-flow-step"><strong>Collaborator&rsquo;s garden</strong><span>Tap Anna&rsquo;s garden name</span></li>
+            <li class="case-study-mg-flow-step"><strong>Anna&rsquo;s garden</strong><span>Tap + to add a memory</span></li>
+            <li class="case-study-mg-flow-step"><strong>Plant for Anna</strong><span>Choose a memory to share with her</span></li>
+            <li class="case-study-mg-flow-step"><strong>Add the memory</strong><span>Voice notes, photos or videos</span></li>
+            <li class="case-study-mg-flow-step case-study-mg-flow-step--terminal"><strong>Flower planted</strong><span>It grows in Anna&rsquo;s garden</span></li>
+          </ol>
+          <p class="case-study-mg-flow-legend"><span class="case-study-mg-flow-legend-swatch" aria-hidden="true"></span>Pink steps are the three choices we asked for before anyone could write a word: (1) create an avatar, (2) pick a flower style, (3) draw your own.</p>
+        </div>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Where we landed</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Just say what happened</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">Bud picks one of five flowers based on your words, so Anna can focus on the memory instead of choosing a category. One less thing to decide.</p>
+        <div class="case-study-mg-landed reveal-hidden">
+          <svg class="case-study-mg-landed-hills" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 215 C 220 140 430 150 640 205 S 1010 150 1200 175 L1200 400 L0 400 Z" fill="#dbe6a7"/>
+            <path d="M0 285 C 260 215 520 250 760 225 S 1090 190 1200 215 L1200 400 L0 400 Z" fill="#bfd78c"/>
+            <path d="M0 320 C 320 270 760 285 1200 300 L1200 400 L0 400 Z" fill="#94bf64"/>
+          </svg>
+          <ul class="case-study-mg-landed-list">
+            <li><img src="../assets/memory-garden-flower-blossom.svg" alt="" width="150" height="330" loading="lazy"><span>Family and loved ones</span></li>
+            <li><img src="../assets/memory-garden-flower-sunflower.svg" alt="" width="150" height="330" loading="lazy"><span>Special moments</span></li>
+            <li><img src="../assets/memory-garden-flower-tulip.svg" alt="" width="150" height="330" loading="lazy"><span>Food and traditions</span></li>
+            <li><img src="../assets/memory-garden-flower-lavender.svg" alt="" width="150" height="330" loading="lazy"><span>Calm and comfort</span></li>
+            <li><img src="../assets/memory-garden-flower-bluebell.svg" alt="" width="150" height="330" loading="lazy"><span>Places and adventures</span></li>
+          </ul>
+        </div>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Designing Bud</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">A rough sketch, a lot of versions (and Chikorita)</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">A build-your-own avatar meant too many choices. We moved to a single character: a seed with a sprout, softened into a calmer face, until Bud became one familiar friend for everyone.</p>
+        <ol class="case-study-mg-evo reveal-hidden">
+          <li class="case-study-mg-evo-step">
+            <div class="case-study-mg-evo-art"><img src="../assets/memory-garden-bud-avatar.jpg" alt="Pixel-art avatar of a person with brown hair" style="--evo-scale: 0.55" loading="lazy"></div>
+            <p class="case-study-mg-evo-title">Build-your-own avatar</p>
+            <p class="case-study-mg-evo-text">Too many choices</p>
+          </li>
+          <li class="case-study-mg-evo-step">
+            <div class="case-study-mg-evo-art"><img src="../assets/memory-garden-bud-sketch.jpg" alt="Rough sketch of a pale green seed with a small sprout and a smile" style="--evo-scale: 0.86" loading="lazy"></div>
+            <p class="case-study-mg-evo-title">First sketch</p>
+            <p class="case-study-mg-evo-text">A seed with a sprout</p>
+          </li>
+          <li class="case-study-mg-evo-step">
+            <div class="case-study-mg-evo-art"><img src="../assets/memory-garden-bud-inspired.jpg" alt="Green seed character with a brown leaf and large red eyes" style="--evo-scale: 0.82" loading="lazy"></div>
+            <p class="case-study-mg-evo-title">Chikorita-inspired</p>
+            <p class="case-study-mg-evo-text">We&rsquo;re Pok&eacute;mon fans</p>
+          </li>
+          <li class="case-study-mg-evo-step">
+            <div class="case-study-mg-evo-art"><img src="../assets/memory-garden-bud-simplified.jpg" alt="Simpler green seed character with a leaf sprout and a calm face" style="--evo-scale: 0.62" loading="lazy"></div>
+            <p class="case-study-mg-evo-title">Simplified</p>
+            <p class="case-study-mg-evo-text">Softer, calmer face</p>
+          </li>
+          <li class="case-study-mg-evo-step">
+            <div class="case-study-mg-evo-art"><img src="../assets/memory-garden-bud-bud.jpg" alt="Bud, a green seed character with a two-leaf sprout, waving" style="--evo-scale: 1" loading="lazy"></div>
+            <p class="case-study-mg-evo-title">Bud</p>
+            <p class="case-study-mg-evo-text">One familiar friend for everyone</p>
+          </li>
+        </ol>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Visual iteration</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Six gardens before this one</h3>
+        <figure class="case-study-mg-iterations reveal-hidden" tabindex="0" aria-label="Seven garden designs, oldest to final">
+          <ol class="case-study-mg-iterations-list">
+            <li><img src="../assets/memory-garden-iteration-1.webp" alt="Version 1: an early garden with flower placeholders and a pixel avatar on a flat green field" width="508" height="1100" loading="lazy"></li>
+            <li><img src="../assets/memory-garden-iteration-2.webp" alt="Version 2: a cottage garden with labelled flower beds and a Plant a Memory button" width="508" height="1100" loading="lazy"></li>
+            <li><img src="../assets/memory-garden-iteration-3.webp" alt="Version 3: a 3D floating island of grass with a few flowers" width="508" height="1100" loading="lazy"></li>
+            <li><img src="../assets/memory-garden-iteration-4.webp" alt="Version 4: a night garden with a planted-memory confirmation and labelled blooms" width="508" height="1100" loading="lazy"></li>
+            <li><img src="../assets/memory-garden-iteration-5.webp" alt="Version 5: a hillside garden with a small scarecrow-like avatar" width="508" height="1100" loading="lazy"></li>
+            <li><img src="../assets/memory-garden-iteration-6.webp" alt="Version 6: a brighter hillside garden with labelled blooms" width="508" height="1100" loading="lazy"></li>
+            <li><img src="../assets/memory-garden-iteration-7.webp" alt="Version 7, final: the hand-drawn garden with Anna&rsquo;s flowers and Bud" width="508" height="1100" loading="lazy"></li>
+          </ol>
+          <figcaption class="visually-hidden">Seven versions of the garden home screen, oldest to final.</figcaption>
+        </figure>
+        <div class="case-study-mg-alive reveal-hidden">
+          <div class="case-study-mg-alive-copy">
+            <h4 class="case-study-mg-alive-heading">Making the garden feel alive</h4>
+            <ul class="case-study-mg-alive-list">
+              <li><span class="case-study-mg-alive-problem">Flat art felt dull, not calm</span><span class="case-study-mg-alive-fix"><span aria-hidden="true">&rarr;</span><span class="visually-hidden">, so we moved to:</span> Shadows and highlights</span></li>
+              <li><span class="case-study-mg-alive-problem">Low contrast against the sky</span><span class="case-study-mg-alive-fix"><span aria-hidden="true">&rarr;</span><span class="visually-hidden">, so we moved to:</span> Stronger outlines</span></li>
+              <li><span class="case-study-mg-alive-problem">3D designs looked like AI</span><span class="case-study-mg-alive-fix"><span aria-hidden="true">&rarr;</span><span class="visually-hidden">, so we moved to:</span> Hand-drawn 2D</span></li>
+              <li><span class="case-study-mg-alive-problem">Static gardens</span><span class="case-study-mg-alive-fix"><span aria-hidden="true">&rarr;</span><span class="visually-hidden">, so we moved to:</span> Flowers sway naturally</span></li>
+            </ul>
+          </div>
+          <img class="case-study-mg-alive-phone" src="../assets/memory-garden-day-afternoon.png" alt="The final garden home screen: Good afternoon, Anna, with hand-drawn flowers and Bud on rolling green hills" width="679" height="1385" loading="lazy">
+        </div>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Bud&rsquo;s role</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Whose Bud plants it?</h3>
+        <ol class="case-study-mg-roles reveal-hidden">
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">First</p>
+            <p class="case-study-mg-decision-text">Bud only planted flowers in your own garden. Flowers planted by friends appeared automatically.</p>
+          </li>
+          <li class="case-study-mg-decision">
+            <p class="case-study-mg-decision-label">Then</p>
+            <p class="case-study-mg-decision-text">A Bud for every friend. It got confusing fast: whose Bud was planting where?</p>
+          </li>
+          <li class="case-study-mg-decision case-study-mg-role--now">
+            <p class="case-study-mg-decision-label">Now</p>
+            <p class="case-study-mg-decision-text">Your Bud carries the seed over. Theirs plants it.</p>
+          </li>
+        </ol>
+
+        <p class="case-study-mg-kicker case-study-mg-flow-kicker reveal-hidden">Revisiting memories</p>
+        <h3 class="case-study-mg-flow-heading reveal-hidden">Two ways to wake up</h3>
+        <p class="case-study-mg-solution-intro reveal-hidden">Our first sketch showed yesterday as a bouquet. If Anna planted something yesterday, Bud brings a bouquet. If she didn&rsquo;t, Bud slept in. Never a test.</p>
+        <div class="case-study-mg-wake reveal-hidden">
+          <figure>
+            <img src="../assets/memory-garden-sketch-bouquet.png" alt="Hand-drawn sketch of a phone screen: a bouquet of doodled flowers above a list titled Yesterday&rsquo;s memories, with &ldquo;you pet a dog&rdquo; and &ldquo;your daughter visited you&rdquo;" width="645" height="1087" loading="lazy">
+            <figcaption>Our first sketch: yesterday as a bouquet</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/memory-garden-wake-bouquet.png?v=3" alt="Yesterday&rsquo;s memories screen: Bud holds a bouquet above two memory cards, one planted by Anna and one by Misty" width="568" height="1200" loading="lazy">
+            <figcaption>Planted yesterday: Bud brings a bouquet</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/memory-garden-wake-slept.png?v=3" alt="Bud slept in screen: a sleepy Bud on the hills with a button reading Go to my garden" width="568" height="1200" loading="lazy">
+            <figcaption>Nothing planted: Bud slept in.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-constraints" aria-labelledby="mg-constraints-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Constraints</span>
+        <h2 id="mg-constraints-heading" class="reveal-hidden">Our biggest challenge we faced</h2>
+        <div class="case-study-mg-constraint reveal-hidden">
+          <p class="case-study-mg-constraint-text">We couldn&rsquo;t test with people living with early-onset dementia with the time constraint, so a registered Neuro ICU nurse reviewed the design with us.</p>
+          <div class="case-study-mg-constraint-credit">
+            <img class="case-study-mg-person-photo" src="../assets/memory-garden-kylie.jpg?v=3" alt="" width="320" height="320" loading="lazy">
+            <p class="case-study-mg-constraint-note"><strong>Kylie, RN</strong> &middot; Her input helped shape the daily summary and the 5 a.m. reset.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-mg-reflection" aria-labelledby="mg-reflection-heading">
+        <span class="case-study-phase-label reveal-hidden" aria-hidden="true">Reflection</span>
+        <h2 id="mg-reflection-heading" class="reveal-hidden">What I took away</h2>
+        <ul class="case-study-mg-takeaways reveal-hidden">
+          <li class="case-study-mg-takeaway">
+            <h3 class="case-study-mg-takeaway-title">Designing for a whole family</h3>
+            <p class="case-study-mg-takeaway-text">I learned to think for the user and for her family at the same time, and to balance the two. Family can add to Anna&rsquo;s story, but she stays the one who decides what grows in her garden.</p>
+          </li>
+          <li class="case-study-mg-takeaway">
+            <h3 class="case-study-mg-takeaway-title">Testing without the target users</h3>
+            <p class="case-study-mg-takeaway-text">When user testing wasn&rsquo;t possible, I learned to validate design decisions in other ways: an expert review from a Neuro ICU nurse, and published research on dementia and memory.</p>
+          </li>
+          <li class="case-study-mg-takeaway">
+            <h3 class="case-study-mg-takeaway-title">Next steps</h3>
+            <ul class="case-study-mg-takeaway-list">
+              <li>Test with families living with <span class="case-study-nowrap">early-onset</span> dementia</li>
+              <li>Decide who controls Anna&rsquo;s garden as her needs change</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="case-study-section case-study-mg-closing" aria-labelledby="mg-closing-heading">
+        <figure class="case-study-mg-closing-art reveal-hidden">
+          <video class="case-study-mg-closing-video" src="../assets/memory-garden-closing.mp4" poster="../assets/memory-garden-closing.jpg" width="1920" height="946" autoplay loop muted playsinline preload="metadata" aria-describedby="mg-closing-desc"></video>
+          <button type="button" class="case-study-mg-walkthrough-toggle case-study-mg-closing-toggle" aria-label="Pause garden animation" data-state="playing">
+            <svg class="case-study-mg-walkthrough-icon case-study-mg-walkthrough-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="case-study-mg-walkthrough-icon case-study-mg-walkthrough-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+          <figcaption id="mg-closing-desc" class="visually-hidden">Silent animation: flowers grow across a sunset hillside, Bud appears in the middle, and memories planted by Anna&rsquo;s family pop up one by one: Comet&rsquo;s bee costume, Walk around the lake, Family Weekend, A voice note for Misty, and Pancakes for breakfast.</figcaption>
+        </figure>
+        <p class="case-study-mg-closing-lead reveal-hidden">A person&rsquo;s story isn&rsquo;t made up of the memories they hold alone. It&rsquo;s shaped by the people who share them.</p>
+        <h2 id="mg-closing-heading" class="case-study-mg-closing-heading reveal-hidden">Every story has room to <em>grow.</em></h2>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="case-study-back-to-top-nav" aria-label="Back to top">
+      <a href="#top" class="case-study-back-to-top">Back to the Top <span class="case-study-back-to-top-arrow" aria-hidden="true">↑</span></a>
+    </nav>
+    <nav class="site-footer-nav" aria-label="Footer">
+      <ul class="site-footer-list">
+        <li><a href="../index.html#projects">Work</a></li>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../assets/LN-UX-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        <li><a href="../contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var navList = document.querySelector('.nav-list');
+      if (toggle && navList) {
+        toggle.addEventListener('click', function () {
+          var open = navList.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open);
+        });
+      }
+
+      var zoomButtons = document.querySelectorAll('.case-study-zoomable');
+      if (zoomButtons && zoomButtons.length) {
+        var overlay = document.createElement('div');
+        overlay.className = 'case-study-lightbox';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-hidden', 'true');
+
+        overlay.innerHTML =
+          '<div class="case-study-lightbox-backdrop" data-close="true"></div>' +
+          '<div class="case-study-lightbox-panel" role="document">' +
+            '<button type="button" class="case-study-lightbox-close" aria-label="Close image" data-close="true">×</button>' +
+            '<img class="case-study-lightbox-img" alt="Zoomed image" />' +
+          '</div>';
+
+        document.body.appendChild(overlay);
+
+        var lightboxImg = overlay.querySelector('.case-study-lightbox-img');
+        var lastActiveEl = null;
+
+        function openLightbox(src, alt) {
+          lastActiveEl = document.activeElement;
+          lightboxImg.src = src;
+          if (alt) lightboxImg.alt = alt;
+          lightboxImg.classList.remove('is-zoomed');
+          overlay.classList.add('is-open');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.documentElement.style.overflow = 'hidden';
+          var closeBtn = overlay.querySelector('.case-study-lightbox-close');
+          if (closeBtn) closeBtn.focus();
+        }
+
+        function closeLightbox() {
+          overlay.classList.remove('is-open');
+          overlay.setAttribute('aria-hidden', 'true');
+          lightboxImg.classList.remove('is-zoomed');
+          lightboxImg.src = '';
+          document.documentElement.style.overflow = '';
+          if (lastActiveEl && lastActiveEl.focus) lastActiveEl.focus();
+        }
+
+        zoomButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var src = btn.getAttribute('data-zoom-src');
+            var img = btn.querySelector('img');
+            openLightbox(src, img ? img.alt : '');
+          });
+        });
+
+        overlay.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.getAttribute && t.getAttribute('data-close') === 'true') closeLightbox();
+        });
+
+        lightboxImg.addEventListener('click', function () {
+          lightboxImg.classList.toggle('is-zoomed');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeLightbox();
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.reveal-hidden').forEach(function (el) {
+          el.classList.add('reveal-visible');
+        });
+        return;
+      }
+
+      var ioOpts = { threshold: 0, rootMargin: '0px 0px 40px 0px' };
+
+      function revealAt(el, delayMs) {
+        setTimeout(function () {
+          if (el) el.classList.add('reveal-visible');
+        }, delayMs);
+      }
+
+      function observeOnce(target, onVisible) {
+        if (!target) return;
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            obs.unobserve(entry.target);
+            onVisible();
+          });
+        }, ioOpts);
+        obs.observe(target);
+      }
+
+      var introEls = [
+        document.querySelector('.case-study-back'),
+        document.querySelector('.case-study-hero-image'),
+        document.querySelector('.case-study-title'),
+        document.querySelector('.case-study-meta'),
+        document.querySelector('.case-study-lead'),
+        document.querySelector('.case-study-view-site')
+      ];
+      observeOnce(document.querySelector('.case-study-back'), function () {
+        introEls.forEach(function (el, i) {
+          revealAt(el, i * 120);
+        });
+      });
+
+      var overviewBanner = document.querySelector('.case-study-overview-banner');
+      observeOnce(overviewBanner, function () {
+        if (!overviewBanner) return;
+        var pill = overviewBanner.querySelector('.case-study-phase-label');
+        var cells = overviewBanner.querySelectorAll('.case-study-overview-cell');
+        var offset = 0;
+        if (pill) {
+          revealAt(pill, 0);
+          offset = 1;
+        }
+        Array.prototype.forEach.call(cells, function (cell, j) {
+          revealAt(cell, (offset + j) * 100);
+        });
+      });
+
+      var reqSection = document.querySelector('.case-study-section--requirements');
+      observeOnce(reqSection, function () {
+        if (!reqSection) return;
+        Array.prototype.forEach.call(reqSection.children, function (child, i) {
+          revealAt(child, i * 90);
+        });
+      });
+
+      var brainstorm = document.querySelector('.case-study-brainstorm-banner');
+      observeOnce(brainstorm, function () {
+        if (!brainstorm) return;
+        var seq = [];
+        var pill = brainstorm.querySelector('.case-study-phase-label');
+        var inner = brainstorm.querySelector('.case-study-brainstorm-inner');
+        if (pill) seq.push(pill);
+        if (inner) {
+          Array.prototype.forEach.call(inner.children, function (c) {
+            seq.push(c);
+          });
+        }
+        seq.forEach(function (el, i) {
+          revealAt(el, i * 120);
+        });
+      });
+
+      document.querySelectorAll('.case-study-idea-panel').forEach(function (panel) {
+        observeOnce(panel, function () {
+          var inner = panel.querySelector('.case-study-idea-panel-inner');
+          if (!inner) return;
+          var fig = inner.querySelector('.case-study-idea-panel-figure');
+          var copy = inner.querySelector('.case-study-idea-panel-copy');
+          var seq = [];
+          if (fig) seq.push(fig);
+          if (copy) {
+            Array.prototype.forEach.call(copy.children, function (c) {
+              seq.push(c);
+            });
+          }
+          seq.forEach(function (el, i) {
+            revealAt(el, i * 100);
+          });
+        });
+      });
+
+      var decisionBanner = document.querySelector('.case-study-decision-banner');
+      if (decisionBanner) {
+        observeOnce(decisionBanner, function () {
+          if (!decisionBanner) return;
+          var inner = decisionBanner.querySelector('.case-study-decision-inner');
+          if (!inner) return;
+          Array.prototype.forEach.call(inner.children, function (child, i) {
+            revealAt(child, i * 120);
+          });
+        });
+      }
+
+      document.querySelectorAll('.case-study-section').forEach(function (section) {
+        if (section.classList.contains('case-study-section--requirements')) return;
+
+        var blocks = [];
+        Array.prototype.forEach.call(section.children, function (child) {
+          var tag = child.tagName;
+          if (
+            tag === 'H2' ||
+            tag === 'H3' ||
+            tag === 'P' ||
+            tag === 'UL' ||
+            tag === 'OL' ||
+            tag === 'FIGURE' ||
+            (tag === 'SPAN' &&
+              child.classList &&
+              child.classList.contains('case-study-phase-label')) ||
+            (tag === 'DIV' &&
+              child.classList &&
+              (child.classList.contains('case-study-define-persona-quote-block') ||
+                child.classList.contains('case-study-wireframe-carousel') ||
+                child.classList.contains('case-study-define-solution-band') ||
+                child.classList.contains('case-study-prototype-video') ||
+                child.classList.contains('case-study-resonance-intro-layout') ||
+                child.classList.contains('case-study-resonance-interception-grid') ||
+                child.classList.contains('case-study-resonance-wireframes-inner') ||
+                child.classList.contains('case-study-ring-prototype') ||
+                child.classList.contains('case-study-mg-mission') ||
+                child.classList.contains('case-study-mg-research-grid') ||
+                child.classList.contains('case-study-mg-question') ||
+                child.classList.contains('case-study-mg-bud') ||
+                child.classList.contains('case-study-mg-flow') ||
+                child.classList.contains('case-study-mg-flow-screens') ||
+                child.classList.contains('case-study-mg-day') ||
+                child.classList.contains('case-study-mg-a11y') ||
+                child.classList.contains('case-study-mg-landed') ||
+                child.classList.contains('case-study-mg-alive') ||
+                child.classList.contains('case-study-mg-wake') ||
+                child.classList.contains('case-study-mg-constraint')))
+          ) {
+            blocks.push(child);
+          }
+        });
+        if (!blocks.length) return;
+        observeOnce(section, function () {
+          blocks.forEach(function (el, i) {
+            revealAt(el, i * 100);
+          });
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var video = document.querySelector('.case-study-mg-hero-video');
+      if (!video || !window.matchMedia) return;
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function sync() {
+        if (mq.matches) {
+          video.pause();
+          video.removeAttribute('autoplay');
+        } else if (video.paused) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      }
+      sync();
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+    })();
+  </script>
+  <script>
+    (function () {
+      var video = document.querySelector('.case-study-mg-walkthrough-video');
+      var btn = document.querySelector('.case-study-mg-walkthrough-toggle');
+      if (!video || !btn) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render() {
+        var playing = !video.paused;
+        btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+        btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' walkthrough video');
+      }
+      if (reduce) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+      btn.addEventListener('click', function () {
+        if (video.paused) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+      video.addEventListener('play', render);
+      video.addEventListener('pause', render);
+      render();
+    })();
+  </script>
+  <script>
+    /* Each flow's four recordings play one after another and loop, independently of the other flows.
+       Each phone has its own pause/play button; playing a clip resumes the sequence from there. */
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.case-study-mg-flow-screens'), function (wrap) {
+      var screens = Array.prototype.slice.call(wrap.querySelectorAll('.case-study-mg-flow-screen'));
+      var items = screens.map(function (el) {
+        return {
+          el: el,
+          video: el.querySelector('video'),
+          btn: el.querySelector('.case-study-mg-clip-toggle'),
+          name: el.querySelector('figcaption').textContent.replace(/^\W+/, '')
+        };
+      });
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var current = 0;
+      var userPaused = reduce;
+      var visible = true;
+
+      function render() {
+        items.forEach(function (it, i) {
+          var playing = i === current && !it.video.paused;
+          it.el.classList.toggle('is-active', i === current);
+          it.btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+          it.btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' recording: ' + it.name);
+        });
+      }
+
+      function play() {
+        items.forEach(function (it, i) { if (i !== current) it.video.pause(); });
+        if (userPaused || !visible) {
+          items[current].video.pause();
+        } else {
+          var p = items[current].video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        render();
+      }
+
+      function goTo(i) {
+        current = i;
+        items[current].video.currentTime = 0;
+        play();
+      }
+
+      // Clips waiting their turn rest on their clean last frame (browsers otherwise swap the poster for frame one)
+      function restAtEnd(it, i) {
+        if (i !== current && it.video.paused && it.video.duration) {
+          it.video.currentTime = Math.max(0, it.video.duration - 0.05);
+        }
+      }
+
+      items.forEach(function (it, i) {
+        it.video.loop = false;
+        it.video.pause();
+        if (it.video.readyState >= 1) restAtEnd(it, i);
+        it.video.addEventListener('loadedmetadata', function () { restAtEnd(it, i); });
+        it.video.addEventListener('ended', function () {
+          if (i === current) goTo((i + 1) % items.length);
+        });
+        it.video.addEventListener('play', render);
+        it.video.addEventListener('pause', render);
+        it.btn.addEventListener('click', function () {
+          if (i === current && !it.video.paused) {
+            userPaused = true;
+            play();
+          } else {
+            userPaused = false;
+            if (i === current) { play(); } else { goTo(i); }
+          }
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          play();
+        }, { threshold: 0.15 }).observe(wrap);
+      }
+      play();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var video = document.querySelector('.case-study-mg-closing-video');
+      var btn = document.querySelector('.case-study-mg-closing-toggle');
+      if (!video || !btn) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render() {
+        var playing = !video.paused;
+        btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+        btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' garden animation');
+      }
+      if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+      btn.addEventListener('click', function () {
+        if (video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else { video.pause(); }
+      });
+      video.addEventListener('play', render);
+      video.addEventListener('pause', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
