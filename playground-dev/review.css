@@ -1,0 +1,32 @@
+/* Shared styles for the private playground hub and review logs */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: #111; background: #fff; line-height: 1.55; }
+.pg { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.25rem 5rem; }
+.pg h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: .25rem 0 .75rem; }
+.pg h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
+.pg-tag { display: inline-block; margin: 0; padding: .25rem .75rem; border-radius: 999px; background: #ffc2dc; color: #111; font-size: .85rem; font-weight: 600; }
+.pg-lede { color: #303030; max-width: 40rem; }
+.pg a { color: #1f4a36; font-weight: 600; text-underline-offset: 3px; }
+.pg a:focus-visible { outline: 3px solid #1f4a36; outline-offset: 3px; border-radius: 4px; }
+.pg code { overflow-wrap: anywhere; background: #f3f3f3; padding: .1em .35em; border-radius: 4px; font-size: .92em; }
+.pg-meta { color: #303030; font-size: .9rem; margin: 0 0 .75rem; }
+.pg-projects { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; }
+.pg-project { border: 2px solid #e4e4e4; border-radius: 16px; padding: 1.25rem 1.5rem; }
+.pg-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; }
+
+/* Review log */
+.pg-back { font-size: .95rem; }
+.pg-howto { background: #fff3d3; border-radius: 16px; padding: 1.25rem 1.5rem; margin: 2rem 0 3rem; }
+.pg-howto h2 { font-size: 1.05rem; }
+.pg-howto ol { margin: .5rem 0 0; padding-left: 1.25rem; }
+.pg-entry { border-top: 2px solid #e4e4e4; padding: 2rem 0; }
+.pg-entry header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: .75rem; }
+.pg-entry time { color: #303030; font-size: .9rem; }
+.pg-entry h3 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin: 1.25rem 0 .35rem; }
+.pg-entry ul { margin: 0; padding-left: 1.25rem; }
+.pg-feedback { background: #ffc2dc; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1.25rem; }
+.pg-feedback h3 { margin-top: 0; }
+.pg-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.pg-shots figure { margin: 0; }
+.pg-shots img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 2px #e4e4e4; display: block; }
+.pg-shots figcaption { color: #303030; font-size: .85rem; margin-top: .4rem; }
