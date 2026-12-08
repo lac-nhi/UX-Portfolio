@@ -2101,6 +2101,8 @@ section.case-study-overview-banner.case-study-overview-banner--memory-garden {
 /* Memory Garden — Solution: product walkthrough video with a pause/play control */
 .case-study-section.case-study-mg-solution {
   margin-top: var(--mg-section-gap);
+  /* Breathing room above the Solution pill when "View Prototype" jumps here */
+  scroll-margin-top: 1.5rem;
 }
 
 .case-study-section.case-study-mg-solution > h2 {
