@@ -181,6 +181,7 @@ body::before {
 
 .art { pointer-events: none; filter: url(#foil-stamp); }   /* silver foil pressed into the drawer */
 .foil { fill: url(#foil); }
+.art3d { pointer-events: none; }
 .numeral { filter: url(#letterpress); }
 
 /* keyboard focus ring around the drawer front */

@@ -241,13 +241,30 @@
   // gradient (#foil) that slides as the light moves, and an emboss filter presses it into the box.
   function drawArts(P, day, w, h) {
     if (!P.art || !P.arts.length) return '';
-    var inner = P.arts.map(function (a) {
-      return '<g transform="translate(' + a.x + ' ' + a.y + ') scale(' + (a.flip ? -a.s : a.s) + ' ' + a.s + ')">' + P.art.draw() + '</g>';
+    var relief = !!window.RELIEF;
+    var inner = P.arts.map(function (a, i) {
+      return '<g transform="translate(' + a.x + ' ' + a.y + ') scale(' + (a.flip ? -a.s : a.s) + ' ' + a.s + ')">' + P.art.draw('r' + day + '-' + i) + '</g>';
     }).join('');
+    // sculpted silver relief: the art is a height map, lit by the #relief filter (decor-lineart.js)
+    if (relief) return '<g class="art3d" filter="url(#relief)">' + inner + '</g>';
     if (inner.indexOf('currentColor') < 0) return '<g class="art">' + inner + '</g>';   // older, pre-coloured art
     return '<mask id="art-' + day + '" maskUnits="userSpaceOnUse" x="-1" y="-1" width="' + (w + 2) + '" height="' + (h + 2) + '">' +
         '<g color="#fff" style="color:#fff">' + inner + '</g></mask>' +
       '<g class="art"><rect class="foil" x="0" y="0" width="' + w + '" height="' + h + '" mask="url(#art-' + day + ')"/></g>';
+  }
+  // The relief filter works in device pixels, so it is rebuilt whenever the star's on-screen
+  // size changes (resize, zoom) to keep the relief equally deep at every scale.
+  var reliefHost = null, reliefScale = 0;
+  function updateRelief() {
+    if (!window.RELIEF) return;
+    var ppu = star.clientWidth / 100 * (window.devicePixelRatio || 1);
+    if (!ppu || Math.abs(ppu - reliefScale) / (reliefScale || 1) < .04) return;
+    reliefScale = ppu;
+    if (!reliefHost) {
+      reliefHost = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      document.querySelector('.star-body defs').appendChild(reliefHost);
+    }
+    reliefHost.innerHTML = RELIEF.filter('relief', ppu);
   }
 
   // ---------- build the drawers ----------
@@ -399,6 +416,7 @@
     body.appendChild(st);
   })();
 
+  updateRelief();
   var reduceMotionQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   function animate(day, target, instant) {
     var d = drawers[day];
@@ -514,6 +532,7 @@
     btnOut.disabled = btnReset.disabled = scale <= MIN;
     btnIn.disabled = scale >= MAX;
     if (scale > 1) { star.style.setProperty('--ry', '0deg'); star.style.setProperty('--rx', '0deg'); }
+    updateRelief();
   }
   // zoom so the point (px, py) inside the stage stays under the cursor
   function zoomTo(next, px, py) {
