@@ -60,8 +60,7 @@ body {
 
 /* ---------- the star ---------- */
 .stage {
-  width: min(100% + 1.5rem, 52rem);
-  margin-inline: -.75rem;
+  width: min(100vw - .5rem, 52rem);   /* on phones the star uses almost the full screen width */
   perspective: 1600px;
 }
 .star {
@@ -140,9 +139,15 @@ body {
 .hair { fill: none; stroke: #a9a9b8; stroke-width: .12; stroke-linejoin: round; }
 .back { fill: url(#doorBack); stroke: #a9a9b8; stroke-width: .25; }
 .num {
-  font-family: var(--serif); font-weight: 600; font-size: 3.1px;
-  fill: var(--plum); font-variant-numeric: lining-nums;
+  font-family: var(--sans); font-weight: 700; font-size: 2.95px;
+  letter-spacing: -.04px; font-variant-numeric: lining-nums tabular-nums;
 }
+.badge-edge { fill: #2b1d45; opacity: .55; }          /* crisp outline so the badge stands off any print */
+.badge { stroke: url(#silver); stroke-width: .32; }
+.badge-light { fill: #ffffff; }
+.badge-dark { fill: #2b1d45; }
+.num-dark { fill: #2b1d45; }   /* 15.4:1 on white */
+.num-light { fill: #ffffff; }  /* 15.4:1 on plum */
 .pull-shadow { fill: #2b1d45; opacity: .32; filter: url(#pullBlur); }
 .pull-post { fill: url(#pullPost); stroke: #7d7d8c; stroke-width: .05; }
 .pull-bar { fill: url(#pullBar); stroke: #7d7d8c; stroke-width: .06; }

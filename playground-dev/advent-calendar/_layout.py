@@ -24,7 +24,6 @@ def offset(p,d):
     return out
 inner=offset(star,2.2)
 print("drawer star:", [(round(x,2),round(y,2)) for x,y in inner])
-json.dump(inner,open("inner.json","w"))
 
 def clip(poly, x0,y0,x1,y1):
     def cl(p, inside, inter):
@@ -44,8 +43,8 @@ def clip(poly, x0,y0,x1,y1):
     # drop duplicate points
     out=[]
     for q in p:
-        if not out or math.hypot(q[0]-out[-1][0],q[1]-out[-1][1])>0.02: out.append(q)
-    if math.hypot(out[0][0]-out[-1][0],out[0][1]-out[-1][1])<0.02: out.pop()
+        if not out or math.hypot(q[0]-out[-1][0],q[1]-out[-1][1])>0.25: out.append(q)
+    if math.hypot(out[0][0]-out[-1][0],out[0][1]-out[-1][1])<0.25: out.pop()
     # drop collinear points
     res=[]
     n=len(out)
@@ -90,18 +89,17 @@ def anchor(p):
     raise SystemExit("no room in cell %s" % [(round(x,1),round(y,1)) for x,y in p])
 
 L,H=-50,150
-Y=dict(top=inner[0][1], a=19.2, b=25.2, ib=inner[1][1], w0=43.24, wm=52.24, w1=inner[3][1], bm=70.4, notch=inner[5][1])
+Y=dict(top=inner[0][1], a=20.5, b=25.2, ib=inner[1][1], w0=43.24, wm=52.24, w1=inner[3][1], bm=70.4, notch=inner[5][1])
 rects=[
  (L,Y['top'],H,Y['a']),
- (L,Y['a'],H,Y['b']),
- (L,Y['b'],50,Y['ib']),(50,Y['b'],H,Y['ib']),
+ (L,Y['a'],50,Y['ib']),(50,Y['a'],H,Y['ib']),
 ]
-xs=[L,22,32,41,50,59,68,78,H]
+xs=[L,26,inner[9][0],42,50,58,inner[1][0],74,H]
 for i in range(8): rects.append((xs[i],Y['ib'],xs[i+1],Y['w0']))
 rects += [(L,Y['w0'],41,Y['wm']),(59,Y['w0'],H,Y['wm']),(L,Y['wm'],41,Y['w1']),(59,Y['wm'],H,Y['w1'])]
 rects += [(L,Y['w1'],41,Y['bm']),(41,Y['w1'],59,Y['bm']),(59,Y['w1'],H,Y['bm'])]
-xs2=[L,37.3,50,62.7,H]
-for i in range(4): rects.append((xs2[i],Y['bm'],xs2[i+1],Y['notch']))
+xs2=[L,34.9,45,55,65.1,H]
+for i in range(5): rects.append((xs2[i],Y['bm'],xs2[i+1],Y['notch']))
 rects += [(L,Y['notch'],50,H),(50,Y['notch'],H,H)]
 print(len(rects))
 G=0.45
@@ -112,7 +110,7 @@ for rc in rects:
     p=offset(p,G)
     cells.append(p)
 win=offset([(41,Y['w0']),(59,Y['w0']),(59,Y['w1']),(41,Y['w1'])],G)
-DAYS=[25,18,6,20, 16,11,1,9,12,23,19,14, 2,4,17,10, 21,13,7, 22,8,3,15, 24,5]
+DAYS=[25,6,20, 16,11,1,9,12,23,19,14, 2,4,17,10, 21,13,7, 22,8,18,3,15, 24,5]
 assert sorted(DAYS)==list(range(1,26))
 data=[]
 for day,p in zip(DAYS,cells):
