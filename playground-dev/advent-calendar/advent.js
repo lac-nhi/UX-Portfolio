@@ -27,45 +27,45 @@
   // Doors on the left and right of the star are mirror twins: they share a print and a motif,
   // and their number + finger notch are laid out as exact mirror images, so the star reads as even.
   var MIRROR = { 6: 20, 16: 14, 11: 19, 1: 23, 9: 12, 2: 4, 17: 10, 21: 7, 22: 15, 8: 3, 24: 5 };
-  // [print, motif] for every left-side or centre door. Right-side twins copy their partner.
-  // [print, festive accent around the badge, badge tone]. Tone 'w' = white badge + plum
-  // number, 'p' = plum badge + white number. Both are about 15:1 contrast (WCAG AAA needs 7:1).
+  // [print, label tone] for every left-side or centre drawer; right-side twins copy their partner.
+  // Tone 'w' = pearl label + plum numeral, 'p' = plum label + pearl numeral (both ≥ 7:1, WCAG AAA).
   var DECOR = {
-    25: ['pat-trees-night', 'starTopper', 'w'],
-    6: ['pat-candycanes', 'antlers', 'p'],
-    16: ['pat-bells', 'bells', 'w'],
-    11: ['pat-gingham', 'snowflakeCrown', 'p'],
-    1: ['pat-presents', 'ornamentCap', 'w'],
-    9: ['pat-polka', 'bow', 'p'],
-    2: ['pat-trees', 'ribbonTails', 'p'],
-    17: ['pat-candy-bold', 'bells', 'w'],
-    21: ['pat-ornaments', 'candyCane', 'p'],
-    13: ['pat-snowflake', 'ribbonTails', 'w'],
-    22: ['pat-stockings', 'wreathRing', 'p'],
-    18: ['pat-holly', 'wreathRing', 'p'],
-    8: ['pat-starry', 'sparkles', 'w'],
-    24: ['pat-tartan-plum', 'ribbonTails', 'w']
+    25: ['pat-trees-night', 'w'],
+    6: ['pat-candycanes', 'p'],
+    16: ['pat-bells', 'w'],
+    11: ['pat-gingham', 'p'],
+    1: ['pat-presents', 'w'],
+    9: ['pat-polka', 'p'],
+    2: ['pat-trees', 'p'],
+    17: ['pat-candy-bold', 'w'],
+    21: ['pat-ornaments', 'p'],
+    13: ['pat-snowflake', 'w'],
+    22: ['pat-stockings', 'p'],
+    18: ['pat-holly', 'p'],
+    8: ['pat-starry', 'w'],
+    24: ['pat-tartan-plum', 'w']
   };
   Object.keys(MIRROR).forEach(function (l) { DECOR[MIRROR[l]] = DECOR[l]; });
 
-  // Every number sits on the same solid round badge, at the same size, so all 25 read the same.
-  // Festive accents (decor-motifs.js → DECOR_ACCENTS) sit around the badge, never on it.
+  // Date labels: one refined plate design for every drawer (decor-labels.js → DRAWER_LABEL),
+  // with a light (pearl) or dark (plum) ground. The numeral always sits on the plate's solid
+  // ground at 7:1 contrast or better (WCAG AAA). Falls back to a simple round badge.
   var BADGE_R = 2.6;
-  var ACCENT_K = BADGE_R / 2.4;   // accents were drawn for a 2.4 badge; scale them to hug this one
-  var PLAIN = { box: [-2.8, -2.8, 2.8, 2.8], draw: function () { return ''; } };
-  function getAccent(name) {
-    var m = (window.DECOR_ACCENTS || {})[name];
-    if (!(m && m.box && m.draw)) return PLAIN;
-    var b = m.box.map(function (v) { return v * ACCENT_K; });
-    return { box: [Math.min(b[0], -2.8), Math.min(b[1], -2.8), Math.max(b[2], 2.8), Math.max(b[3], 2.8)], layer: m.layer,
-      draw: function () { return '<g transform="scale(' + ACCENT_K + ')">' + m.draw() + '</g>'; } };
+  var FALLBACK = {
+    box: [-2.8, -2.8, 2.8, 2.8],
+    draw: function (day, tone) {
+      var dark = tone === 'dark';
+      return '<circle class="badge ' + (dark ? 'badge-dark' : 'badge-light') + '" r="' + BADGE_R + '"/>' +
+        '<text class="num ' + (dark ? 'num-light' : 'num-dark') + '" text-anchor="middle" dominant-baseline="central">' + day + '</text>';
+    }
+  };
+  var LABEL = (window.DRAWER_LABEL && window.DRAWER_LABEL.box && window.DRAWER_LABEL.draw) ? window.DRAWER_LABEL : FALLBACK;
+  if (LABEL.font && !document.querySelector('link[data-label-font]')) {
+    var lf = document.createElement('link'); lf.rel = 'stylesheet'; lf.href = LABEL.font; lf.setAttribute('data-label-font', '');
+    document.head.appendChild(lf);
   }
-  function badge(day, tone) {
-    var dark = tone === 'p';
-    return '<circle class="badge-edge" r="' + (BADGE_R + .2) + '"/>' +
-      '<circle class="badge ' + (dark ? 'badge-dark' : 'badge-light') + '" r="' + BADGE_R + '"/>' +
-      '<text class="num ' + (dark ? 'num-light' : 'num-dark') + '" text-anchor="middle" dominant-baseline="central">' + day + '</text>';
-  }
+  var PLAIN = LABEL;   // the thing the layout places
+  function badge(day, tone) { return LABEL.draw(day, tone === 'p' ? 'dark' : 'light'); }
 
   function inside(poly, x, y) {
     var c = false;
@@ -134,7 +134,6 @@
     var minX = Math.min.apply(0, xs), maxX = Math.max.apply(0, xs), minY = Math.min.apply(0, ys), maxY = Math.max.apply(0, ys);
     var cx = cell.c[0], cy = cell.c[1];
     var steps = [];
-    if (motif !== PLAIN) [1, .95, .9].forEach(function (k) { steps.push([motif, k]); });
     [1, .95, .9, .85, .8, .75].forEach(function (k) { steps.push([PLAIN, k]); });
     for (var t = 0; t < steps.length; t++) {
       var m = steps[t][0], k = steps[t][1], b = m.box, best = null;
@@ -147,7 +146,7 @@
             var qx = Math.max(mb[0], Math.min(notch[0], mb[2])), qy = Math.max(mb[1], Math.min(notch[1], mb[3]));
             if (Math.hypot(qx - notch[0], qy - notch[1]) < keep) continue;
           }
-          var ok = m === PLAIN ? circleInside(poly, nx, ny, b[2] * k) : boxInside(poly, mb);
+          var ok = boxInside(poly, mb);
           if (ok) best = { nx: nx, ny: ny, d: d };
         }
       }
@@ -163,7 +162,7 @@
   var PLACE = {};
   CELLS.forEach(function (c) {
     var isRight = Object.keys(MIRROR).some(function (l) { return MIRROR[l] === c.day; });
-    if (!isRight) PLACE[c.day] = layout(c, getAccent(DECOR[c.day][1]));
+    if (!isRight) PLACE[c.day] = layout(c, LABEL);
   });
   // right-side twins: mirror their partner's layout across the star's centre line (x = 50).
   // The digits can't be mirrored, so the number shifts so the accent's box mirrors exactly.
@@ -209,11 +208,9 @@
         // the drawer front
         '<g class="drawer-front" mask="url(#' + mask + ')">' +
           '<polygon class="face hit" points="' + pts(cell.poly) + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
-          '<polygon class="hair" points="' + pts(cell.hair) + '"/>' +
+          '<polygon class="face-light" points="' + pts(cell.poly) + '"/>' +
           (notch ? '<circle class="notch-rim" clip-path="url(#face-' + day + ')" cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '"/>' : '') +
-          '<g transform="translate(' + P.nx + ' ' + P.ny + ') scale(' + k + ')">' +
-            (motif.layer === 'back' ? motif.draw() + badge(day, DECOR[day][2]) : badge(day, DECOR[day][2]) + motif.draw()) +
-          '</g>' +
+          '<g transform="translate(' + P.nx + ' ' + P.ny + ') scale(' + k + ')">' + badge(day, DECOR[day][1]) + '</g>' +
         '</g>' +
       '</svg>';
     var walls = btn.querySelector('.drawer-walls'), front = btn.querySelector('.drawer-front');
@@ -236,6 +233,20 @@
     doors.push(btn);
     setState(btn, day, true);
   });
+
+  // the very tip of the star: a silver finial with a small star, instead of a drawer
+  (function () {
+    var body = document.querySelector('.star-body');
+    var ns = 'http://www.w3.org/2000/svg';
+    var tip = document.createElementNS(ns, 'polygon');
+    tip.setAttribute('points', pts(TIP)); tip.setAttribute('class', 'finial');
+    body.appendChild(tip);
+    var cx = (TIP[0][0] + TIP[1][0] + TIP[2][0]) / 3, cy = (TIP[0][1] + TIP[1][1] + TIP[2][1]) / 3 + .15;
+    var st = document.createElementNS(ns, 'use');
+    st.setAttribute('href', '#sparkle'); st.setAttribute('class', 'finial-star');
+    st.setAttribute('x', cx - .8); st.setAttribute('y', cy - .8); st.setAttribute('width', 1.6); st.setAttribute('height', 1.6);
+    body.appendChild(st);
+  })();
 
   var reduceMotionQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   function animate(day, target, instant) {

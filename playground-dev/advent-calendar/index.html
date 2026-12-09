@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap" rel="stylesheet" data-label-font>
   <link rel="stylesheet" href="advent.css">
 </head>
 <body>
@@ -54,6 +55,13 @@
             <linearGradient id="drawerWall" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#efe8fb"/>
               <stop offset="1" stop-color="#b9a6e0"/>
+            </linearGradient>
+            <linearGradient id="faceLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".45"/>
+              <stop offset=".07" stop-color="#ffffff" stop-opacity=".12"/>
+              <stop offset=".3" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset=".85" stop-color="#2b1d45" stop-opacity="0"/>
+              <stop offset="1" stop-color="#2b1d45" stop-opacity=".22"/>
             </linearGradient>
             <radialGradient id="cavity" cx=".5" cy=".45" r=".75">
               <stop offset="0" stop-color="#5a4682"/>
@@ -148,7 +156,7 @@
   </dialog>
 
   <script src="decor-patterns.js"></script>
-  <script src="decor-motifs.js"></script>
+  <script src="decor-labels.js"></script>
   <script src="cells.js"></script>
   <script src="advent.js"></script>
 </body>

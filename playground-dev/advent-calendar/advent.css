@@ -78,7 +78,7 @@ body {
 .star-face { fill: url(#lavender); stroke: url(#lavender); stroke-width: 2.3; stroke-linejoin: round; }
 .star-sheen { fill: url(#sheen); }
 .star-pearls { fill: none; stroke: #fff; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1.5; filter: drop-shadow(0 .12px .12px rgba(80,70,110,.5)); }
-.star-well { fill: #8f78bd; }
+.star-well { fill: #7a64a8; }   /* the seams between drawers */
 .window-panel { fill: url(#doorFace); stroke: url(#silver); stroke-width: .32; }
 .window-panel-hair { fill: none; stroke: #a9a9b8; stroke-width: .12; }
 .star-ornaments { fill: url(#silver); filter: drop-shadow(0 .1px .15px rgba(60,50,90,.6)); }
@@ -128,8 +128,11 @@ body {
 /* the drawer front, with a finger notch cut into it */
 .drawer-front { filter: drop-shadow(0 .15px .2px rgba(43,29,69,.3)); }
 .door.is-out .drawer-front { filter: drop-shadow(0 .5px .6px rgba(43,29,69,.4)); }
-.face { fill: url(#doorFace); stroke: url(#silver); stroke-width: .32; stroke-linejoin: round; }
-.hair { fill: none; stroke: #a9a9b8; stroke-width: .12; stroke-linejoin: round; }
+.face { fill: url(#doorFace); stroke: url(#silver); stroke-width: .22; stroke-linejoin: round; }
+/* soft bevel: light catches the top edge, the bottom edge falls into shadow */
+.face-light { fill: url(#faceLight); pointer-events: none; }
+.finial { fill: url(#silver); stroke: #8f8f9e; stroke-width: .12; stroke-linejoin: round; }
+.finial-star { fill: #fff; }
 .notch-rim { fill: none; stroke: url(#silver); stroke-width: .5; }   /* silver edge on the cut (half is clipped away) */
 .num {
   font-family: var(--sans); font-weight: 700; font-size: 2.95px;

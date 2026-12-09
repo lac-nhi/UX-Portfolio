@@ -89,9 +89,10 @@ def anchor(p):
     raise SystemExit("no room in cell %s" % [(round(x,1),round(y,1)) for x,y in p])
 
 L,H=-50,150
+TIP_Y=12.6  # the very tip of the star is a decorative silver finial, not a drawer
 Y=dict(top=inner[0][1], a=20.5, b=25.2, ib=inner[1][1], w0=43.24, wm=52.24, w1=inner[3][1], bm=70.4, notch=inner[5][1])
 rects=[
- (L,Y['top'],H,Y['a']),
+ (L,TIP_Y,H,Y['a']),
  (L,Y['a'],50,Y['ib']),(50,Y['a'],H,Y['ib']),
 ]
 xs=[L,26,inner[9][0],42,50,58,inner[1][0],74,H]
@@ -122,5 +123,6 @@ for day,p in zip(DAYS,cells):
     ax,ay,mode=anchor(hair)
     data.append(dict(day=day,box=[round(bx,2),round(by,2),round(bw,2),round(bh,2)],poly=rel(p),hair=rel(hair),c=[round(ax-bx,2),round(ay-by,2)],m=mode))
     print(day, len(p), [round(bx,1),round(by,1),round(bw,1),round(bh,1)])
-open("cells.js","w").write("var CELLS = "+json.dumps(data,separators=(',',':'))+";\nvar WINDOW_BOX = "+json.dumps([round(win[0][0],2),round(win[0][1],2),round(win[1][0]-win[0][0],2),round(win[2][1]-win[0][1],2)])+";\n")
+tip=offset(clip(inner,L,Y['top'],H,TIP_Y),G)
+open("cells.js","w").write("var CELLS = "+json.dumps(data,separators=(',',':'))+";\nvar TIP = "+json.dumps([[round(x,2),round(y,2)] for x,y in tip])+";\nvar WINDOW_BOX = "+json.dumps([round(win[0][0],2),round(win[0][1],2),round(win[1][0]-win[0][0],2),round(win[2][1]-win[0][1],2)])+";\n")
 print(open("cells.js").read()[-120:])
