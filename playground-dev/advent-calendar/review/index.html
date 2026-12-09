@@ -28,6 +28,48 @@
 
     <article class="pg-entry">
       <header>
+        <h2>Round 9 · Numbers printed on the drawers</h2>
+        <time datetime="2026-12-08">Dec 8, 2026</time>
+      </header>
+      <h3>Your feedback</h3>
+      <ul>
+        <li>"I want the numbers to not be on labels. Just make sure they pass the accessibility guidelines."</li>
+      </ul>
+      <h3>What changed</h3>
+      <ul>
+        <li><strong>No plates:</strong> the label plates are gone. Each number is printed straight onto its drawer in Bodoni Moda: plum on light prints, pearl on dark prints.</li>
+        <li><strong>How they stay readable on busy prints:</strong> I used the WCAG "halo" technique.
+          <ul>
+            <li>The print fades away softly behind each number. The glow uses that print's own background colour, so the print just looks clear around the digits.</li>
+            <li>A fine halo in the same colour traces every digit.</li>
+            <li>Every digit is therefore surrounded by solid colour. That colour is never the pattern behind it.</li>
+          </ul>
+        </li>
+        <li><strong>Contrast for every pairing (WCAG AAA needs 7:1):</strong>
+          <ul>
+            <li>Plum on white: 15.4:1</li>
+            <li>Plum on #f1ebfc: 13.2:1</li>
+            <li>Plum on #e2d6f6: 11.1:1</li>
+            <li>Plum on #cdbbec: 8.7:1</li>
+            <li>Pearl on plum: 15.0:1</li>
+            <li>Pearl on #4a3a6b: 9.7:1. The mid-violet prints use this deeper glow so pearl numbers stay above 7:1.</li>
+          </ul>
+        </li>
+        <li><strong>Measured:</strong> I measured the real digit shapes at 390px and 1440px.
+          <ul>
+            <li>Every digit sits inside the glow's fully solid core, using at most 96% of it.</li>
+            <li>All 25 numbers are full size: about 10px digit height on a phone and 22px on desktop.</li>
+            <li>All 25 drawers still respond correctly to clicks.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="pg-shots">
+        <figure><img src="shots/round9-numbers.jpg" alt="Star calendar with numbers printed directly on the drawers, drawer 12 pulled out"><figcaption>Numbers on the drawers, with 12 pulled out</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="pg-entry">
+      <header>
         <h2>Round 8 · Luxury labels, sleeker drawers, 25 upright</h2>
         <time datetime="2026-12-08">Dec 8, 2026</time>
       </header>

@@ -28,44 +28,68 @@
   // and their number + finger notch are laid out as exact mirror images, so the star reads as even.
   var MIRROR = { 6: 20, 16: 14, 11: 19, 1: 23, 9: 12, 2: 4, 17: 10, 21: 7, 22: 15, 8: 3, 24: 5 };
   // [print, label tone] for every left-side or centre drawer; right-side twins copy their partner.
-  // Tone 'w' = pearl label + plum numeral, 'p' = plum label + pearl numeral (both ≥ 7:1, WCAG AAA).
+  // Tone follows the print: 'w' = light print → plum numeral; 'p' = dark print → pearl numeral.
   var DECOR = {
-    25: ['pat-trees-night', 'w'],
-    6: ['pat-candycanes', 'p'],
-    16: ['pat-bells', 'w'],
-    11: ['pat-gingham', 'p'],
-    1: ['pat-presents', 'w'],
-    9: ['pat-polka', 'p'],
-    2: ['pat-trees', 'p'],
-    17: ['pat-candy-bold', 'w'],
-    21: ['pat-ornaments', 'p'],
-    13: ['pat-snowflake', 'w'],
-    22: ['pat-stockings', 'p'],
-    18: ['pat-holly', 'p'],
-    8: ['pat-starry', 'w'],
-    24: ['pat-tartan-plum', 'w']
+    25: ['pat-trees-night', 'p'],
+    6: ['pat-candycanes', 'w'],
+    16: ['pat-bells', 'p'],
+    11: ['pat-gingham', 'w'],
+    1: ['pat-presents', 'p'],
+    9: ['pat-polka', 'w'],
+    2: ['pat-trees', 'w'],
+    17: ['pat-candy-bold', 'p'],
+    21: ['pat-ornaments', 'w'],
+    13: ['pat-snowflake', 'p'],
+    22: ['pat-stockings', 'w'],
+    18: ['pat-holly', 'w'],
+    8: ['pat-starry', 'p'],
+    24: ['pat-tartan-plum', 'p']
   };
   Object.keys(MIRROR).forEach(function (l) { DECOR[MIRROR[l]] = DECOR[l]; });
 
-  // Date labels: one refined plate design for every drawer (decor-labels.js → DRAWER_LABEL),
-  // with a light (pearl) or dark (plum) ground. The numeral always sits on the plate's solid
-  // ground at 7:1 contrast or better (WCAG AAA). Falls back to a simple round badge.
-  var BADGE_R = 2.6;
-  var FALLBACK = {
-    box: [-2.8, -2.8, 2.8, 2.8],
-    draw: function (day, tone) {
-      var dark = tone === 'dark';
-      return '<circle class="badge ' + (dark ? 'badge-dark' : 'badge-light') + '" r="' + BADGE_R + '"/>' +
-        '<text class="num ' + (dark ? 'num-light' : 'num-dark') + '" text-anchor="middle" dominant-baseline="central">' + day + '</text>';
+  // Numbers are printed straight onto each drawer front (no label plate). To keep them
+  // readable on busy prints (WCAG AAA, 7:1), the print fades away softly behind the digits:
+  // a feathered glow in the drawer's ground colour, solid wherever the digits sit, plus a fine
+  // halo traced around each digit. Plum numerals on light prints, pearl numerals on dark ones.
+  var INK = { light: '#2b1d45', dark: '#fdfbff' };     // plum / pearl numerals
+  // The glow takes each print's own background colour, so the print just looks clear around the
+  // number. Every pairing is ≥ 7:1 with its numeral (WCAG AAA): plum on #fff 15.4, #f1ebfc 13.2,
+  // #e2d6f6 11.1, #cdbbec 8.7; pearl on #2b1d45 15.0, #4a3a6b 9.7. (Mid-violet prints use the
+  // deeper #4a3a6b so pearl numerals stay above 7:1.)
+  var PRINT_GROUND = {
+    'pat-gingham': '#ffffff', 'pat-trees': '#ffffff', 'pat-holly': '#f1ebfc', 'pat-ornaments': '#e2d6f6',
+    'pat-stockings': '#e2d6f6', 'pat-candycanes': '#cdbbec', 'pat-polka': '#cdbbec',
+    'pat-trees-night': '#2b1d45', 'pat-candy-bold': '#2b1d45', 'pat-starry': '#2b1d45', 'pat-tartan-plum': '#2b1d45',
+    'pat-bells': '#4a3a6b', 'pat-presents': '#4a3a6b', 'pat-snowflake': '#4a3a6b'
+  };
+  // one feathered radial gradient per ground colour, added to the star's defs
+  var glowDefs = document.querySelector('.star-body defs'), made = {};
+  function glowId(col) {
+    var id = 'glow-' + col.slice(1);
+    if (!made[id]) {
+      made[id] = true;
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'radialGradient');
+      g.setAttribute('id', id);
+      g.innerHTML = '<stop offset="0" stop-color="' + col + '"/><stop offset=".76" stop-color="' + col + '"/>' +
+        '<stop offset=".9" stop-color="' + col + '" stop-opacity=".45"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/>';
+      glowDefs.appendChild(g);
+    }
+    return id;
+  }
+  var NUMERAL = {
+    // layout keeps the digits (plus a little air) inside the drawer; the glow around them may be
+    // clipped by the drawer edge, but its solid core always covers the digits
+    box: [-2.4, -1.8, 2.4, 1.8],
+    draw: function (day, print, tone) {
+      var col = PRINT_GROUND[print] || (tone === 'dark' ? '#2b1d45' : '#ffffff');
+      return '<ellipse rx="4.45" ry="3.4" fill="url(#' + glowId(col) + ')"/>' +
+        '<text class="numeral" y=".05" text-anchor="middle" dominant-baseline="central" ' +
+          'style="fill:' + INK[tone] + ';stroke:' + col + '">' + day + '</text>';
     }
   };
-  var LABEL = (window.DRAWER_LABEL && window.DRAWER_LABEL.box && window.DRAWER_LABEL.draw) ? window.DRAWER_LABEL : FALLBACK;
-  if (LABEL.font && !document.querySelector('link[data-label-font]')) {
-    var lf = document.createElement('link'); lf.rel = 'stylesheet'; lf.href = LABEL.font; lf.setAttribute('data-label-font', '');
-    document.head.appendChild(lf);
-  }
-  var PLAIN = LABEL;   // the thing the layout places
-  function badge(day, tone) { return LABEL.draw(day, tone === 'p' ? 'dark' : 'light'); }
+  var PLAIN = NUMERAL;
+  var LABEL = NUMERAL;
+  function badge(day, d) { return NUMERAL.draw(day, d[0], d[1] === 'p' ? 'dark' : 'light'); }
 
   function inside(poly, x, y) {
     var c = false;
@@ -210,7 +234,7 @@
           '<polygon class="face hit" points="' + pts(cell.poly) + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
           '<polygon class="face-light" points="' + pts(cell.poly) + '"/>' +
           (notch ? '<circle class="notch-rim" clip-path="url(#face-' + day + ')" cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '"/>' : '') +
-          '<g transform="translate(' + P.nx + ' ' + P.ny + ') scale(' + k + ')">' + badge(day, DECOR[day][1]) + '</g>' +
+          '<g clip-path="url(#face-' + day + ')"><g transform="translate(' + P.nx + ' ' + P.ny + ') scale(' + k + ')">' + badge(day, DECOR[day]) + '</g></g>' +
         '</g>' +
       '</svg>';
     var walls = btn.querySelector('.drawer-walls'), front = btn.querySelector('.drawer-front');
