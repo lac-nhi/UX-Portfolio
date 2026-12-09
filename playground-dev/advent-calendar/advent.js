@@ -24,19 +24,8 @@
   var dialog = document.getElementById('gift');
   var doors = [];
 
-  // A small silver bar handle: soft shadow, two mounting plates, a rounded bar and a highlight
-  function handle(x, y, k) {
-    return '<g class="pull" transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' +
-      '<rect class="pull-shadow" x="-1.55" y="-.05" width="3.4" height=".85" rx=".42"/>' +
-      '<rect class="pull-post" x="-1.62" y="-.52" width=".78" height="1.04" rx=".26"/>' +
-      '<rect class="pull-post" x=".84" y="-.52" width=".78" height="1.04" rx=".26"/>' +
-      '<rect class="pull-bar" x="-1.7" y="-.3" width="3.4" height=".6" rx=".3"/>' +
-      '<rect class="pull-shine" x="-1.3" y="-.22" width="2.6" height=".11" rx=".055"/>' +
-    '</g>';
-  }
-
   // Doors on the left and right of the star are mirror twins: they share a print and a motif,
-  // and their number + handle are laid out as exact mirror images, so the star reads as even.
+  // and their number + finger notch are laid out as exact mirror images, so the star reads as even.
   var MIRROR = { 6: 20, 16: 14, 11: 19, 1: 23, 9: 12, 2: 4, 17: 10, 21: 7, 22: 15, 8: 3, 24: 5 };
   // [print, motif] for every left-side or centre door. Right-side twins copy their partner.
   // [print, festive accent around the badge, badge tone]. Tone 'w' = white badge + plum
@@ -101,75 +90,70 @@
     return true;
   }
 
-  // Find where the number (with its motif) and the handle go. Everything scales together,
-  // so the number always stays fully on its badge. Tries the chosen motif first, then a
-  // plain badge; stacked (handle below) first, then side by side; biggest scale first.
-  var HK = .85, HW = 1.75 * HK, HH = .6 * HK, GAP = .3;  // handle: same size on every door
-  function layout(cell, motif) {
-    // Order of preference: full-size number with its accent (handle below, then any layout),
-    // then the accent with the number up to 10% smaller, then a plain badge (full size first).
-    var steps = [];
-    if (motif !== PLAIN) {
-      steps.push([motif, 1, ['stack']], [motif, 1, ['side']], [motif, .95, ['stack', 'side']], [motif, .9, ['stack', 'side']]);
+  // ---------- drawer geometry ----------
+  // Each drawer front has a half-circle finger notch cut into its top edge (like a real
+  // pull-out drawer box). Shapes with no top edge (the top triangle) get it on the bottom edge.
+  var NOTCH_R = 1.3;
+  function notchFor(poly) {
+    var best = null;
+    for (var i = 0; i < poly.length; i++) {
+      var a = poly[i], b = poly[(i + 1) % poly.length];
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      if (Math.abs(dy) > Math.abs(dx) || Math.hypot(dx, dy) < 3.4) continue;   // only flat-ish, long edges
+      var my = (a[1] + b[1]) / 2;
+      if (!best || my < best[1]) best = [(a[0] + b[0]) / 2, my];
     }
-    [1, .95, .9, .85, .8, .75].forEach(function (k) { steps.push([PLAIN, k, ['stack']], [PLAIN, k, ['up', 'side']]); });
-    for (var i = 0; i < steps.length; i++) {
-      var r = layoutWith(cell, steps[i][0], steps[i][2], steps[i][1]);
-      if (r) return r;
-    }
-    return { nx: cell.c[0], ny: cell.c[1], hx: cell.c[0], hy: cell.c[1] + 2.9, k: .7, motif: PLAIN };
+    return best;
   }
-  function layoutWith(cell, motif, allowed, kOnly) {
-    // usable area: just inside the door's edge (the engraved inner line is decoration, so the
-    // badge may overlap it). hair is the outline inset by .75, so 40% of the way = .3 inset.
+  function centroidOf(poly) {
+    var A = 0, x = 0, y = 0;
+    for (var i = 0; i < poly.length; i++) {
+      var p = poly[i], q = poly[(i + 1) % poly.length], f = p[0] * q[1] - q[0] * p[1];
+      A += f; x += (p[0] + q[0]) * f; y += (p[1] + q[1]) * f;
+    }
+    return [x / (3 * A), y / (3 * A)];
+  }
+  function hull(points) {
+    var p = points.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    var lo = [], up = [];
+    p.forEach(function (q) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+    p.slice().reverse().forEach(function (q) { while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); });
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+
+  // Place the badge (and its accent) inside the drawer front, clear of the finger notch,
+  // as close as possible to the drawer's visual centre. The number keeps full size whenever
+  // it can: the accent is dropped before the number shrinks by more than 10%.
+  function layout(cell, motif) {
     var poly = cell.poly.map(function (p, i) {
       return [p[0] + (cell.hair[i][0] - p[0]) * .4, p[1] + (cell.hair[i][1] - p[1]) * .4];
     });
-    var cx = cell.c[0], cy = cell.c[1];
+    var notch = notchFor(cell.poly), keep = NOTCH_R + .35;
     var xs = poly.map(function (p) { return p[0]; }), ys = poly.map(function (p) { return p[1]; });
     var minX = Math.min.apply(0, xs), maxX = Math.max.apply(0, xs), minY = Math.min.apply(0, ys), maxY = Math.max.apply(0, ys);
-    var tries = [[kOnly, motif]];
-    for (var t = 0; t < tries.length; t++) {
-      var k = tries[t][0], m = tries[t][1], b = m.box;
-      var mw = (b[2] - b[0]) * k, mh = (b[3] - b[1]) * k;
-      var arrangements = [
-        // stacked: motif on top, handle centred below it
-        { name: 'stack', gw: Math.max(mw, 2 * HW), gh: mh + GAP * k + 2 * HH, place: function (gx, gy, gw, gh) {
-          var top = gy - gh / 2, nxx = gx - (b[0] + b[2]) / 2 * k, nyy = top - b[1] * k;
-          return { nx: nxx, ny: nyy, hx: gx, hy: top + mh + GAP * k + HH,
-            mbox: [gx - mw / 2, top, gx + mw / 2, top + mh], hbox: [gx - HW, top + mh + GAP * k, gx + HW, top + gh] };
-        } },
-        // handle above, badge below (for shapes that are wide at the bottom, like the triangles)
-        { name: 'up', gw: Math.max(mw, 2 * HW), gh: mh + GAP * k + 2 * HH, place: function (gx, gy, gw, gh) {
-          var top = gy - gh / 2, mtop = top + GAP * k + 2 * HH, nxx = gx - (b[0] + b[2]) / 2 * k, nyy = mtop - b[1] * k;
-          return { nx: nxx, ny: nyy, hx: gx, hy: top + HH,
-            mbox: [gx - mw / 2, mtop, gx + mw / 2, mtop + mh], hbox: [gx - HW, top, gx + HW, top + 2 * HH] };
-        } },
-        // side by side: motif on the left, handle to its right (mirrored on the right half)
-        { name: 'side', gw: mw + GAP * k + 2 * HW, gh: Math.max(mh, 2 * HH), place: function (gx, gy, gw, gh) {
-          var left = gx - gw / 2, nxx = left - b[0] * k, nyy = gy - (b[1] + b[3]) / 2 * k;
-          return { nx: nxx, ny: nyy, hx: left + mw + GAP * k + HW, hy: gy,
-            mbox: [left, gy - mh / 2, left + mw, gy + mh / 2], hbox: [left + mw + GAP * k, gy - HH, left + gw, gy + HH] };
-        } }
-      ];
-      for (var a = 0; a < arrangements.length; a++) {
-        var ar = arrangements[a], best = null;
-        if (allowed.indexOf(ar.name) < 0) continue;
-        for (var gx = minX + ar.gw / 2; gx <= maxX - ar.gw / 2 + 1e-6; gx += .1) {
-          for (var gy = minY + ar.gh / 2; gy <= maxY - ar.gh / 2 + 1e-6; gy += .1) {
-            var d = (gx - cx) * (gx - cx) + (gy - cy) * (gy - cy);
-            if (best && d >= best.d) continue;
-            var pl = ar.place(gx, gy, ar.gw, ar.gh);
-            var mOk = m === PLAIN
-              ? circleInside(poly, (pl.mbox[0] + pl.mbox[2]) / 2, (pl.mbox[1] + pl.mbox[3]) / 2, (pl.mbox[2] - pl.mbox[0]) / 2)
-              : boxInside(poly, pl.mbox);
-            if (mOk && boxInside(poly, pl.hbox)) { pl.d = d; best = pl; }
+    var cx = cell.c[0], cy = cell.c[1];
+    var steps = [];
+    if (motif !== PLAIN) [1, .95, .9].forEach(function (k) { steps.push([motif, k]); });
+    [1, .95, .9, .85, .8, .75].forEach(function (k) { steps.push([PLAIN, k]); });
+    for (var t = 0; t < steps.length; t++) {
+      var m = steps[t][0], k = steps[t][1], b = m.box, best = null;
+      for (var nx = minX - b[0] * k; nx <= maxX - b[2] * k + 1e-6; nx += .1) {
+        for (var ny = minY - b[1] * k; ny <= maxY - b[3] * k + 1e-6; ny += .1) {
+          var d = (nx - cx) * (nx - cx) + (ny - cy) * (ny - cy);
+          if (best && d >= best.d) continue;
+          var mb = [nx + b[0] * k, ny + b[1] * k, nx + b[2] * k, ny + b[3] * k];
+          if (notch) {   // keep the box clear of the notch
+            var qx = Math.max(mb[0], Math.min(notch[0], mb[2])), qy = Math.max(mb[1], Math.min(notch[1], mb[3]));
+            if (Math.hypot(qx - notch[0], qy - notch[1]) < keep) continue;
           }
+          var ok = m === PLAIN ? circleInside(poly, nx, ny, b[2] * k) : boxInside(poly, mb);
+          if (ok) best = { nx: nx, ny: ny, d: d };
         }
-        if (best) { best.k = k; best.motif = m; return best; }
       }
+      if (best) return { nx: best.nx, ny: best.ny, k: k, motif: m };
     }
-    return null;
+    return { nx: cx, ny: cy, k: .7, motif: PLAIN };
   }
 
   function pts(list) { return list.map(function (p) { return p.join(','); }).join(' '); }
@@ -181,27 +165,26 @@
     var isRight = Object.keys(MIRROR).some(function (l) { return MIRROR[l] === c.day; });
     if (!isRight) PLACE[c.day] = layout(c, getAccent(DECOR[c.day][1]));
   });
-  // right-side twins: mirror their partner's layout across the star's centre line (x = 50)
+  // right-side twins: mirror their partner's layout across the star's centre line (x = 50).
+  // The digits can't be mirrored, so the number shifts so the accent's box mirrors exactly.
   Object.keys(MIRROR).forEach(function (l) {
-    var L = PLACE[l], lc = byDay[l], rc = byDay[MIRROR[l]];
-    function fx(x) { return 100 - (lc.box[0] + x) - rc.box[0]; }
-    PLACE[MIRROR[l]] = { nx: fx(L.nx), ny: L.ny, hx: fx(L.hx), hy: L.hy, k: L.k, motif: L.motif };
-  });
-  // a motif can't be mirrored around its number (the digits must read normally), so for the
-  // right-hand twin, shift the number so the motif's box mirrors exactly
-  Object.keys(MIRROR).forEach(function (l) {
-    var R = PLACE[MIRROR[l]], b = R.motif.box;
-    R.nx -= (b[0] + b[2]) * R.k;
+    var L = PLACE[l], lc = byDay[l], rc = byDay[MIRROR[l]], b = L.motif.box;
+    var nx = 100 - (lc.box[0] + L.nx) - rc.box[0] - (b[0] + b[2]) * L.k;
+    PLACE[MIRROR[l]] = { nx: nx, ny: L.ny, k: L.k, motif: L.motif };
   });
 
-  // Build doors in day order so keyboard focus goes 1 → 25
+  // ---------- build the drawers ----------
+  // Pulling a drawer: the front slides toward you (down and a little bigger) while the back of
+  // the drawer stays in its hole. Between them you see into the open drawer, with the gift.
+  var drawers = {};
   CELLS.slice().sort(function (a, b) { return a.day - b.day; }).forEach(function (cell) {
     var day = cell.day, box = cell.box, w = box[2], h = box[3];
-    var cx = cell.c[0], cy = cell.c[1];
-    var vb = 'viewBox="0 0 ' + w + ' ' + h + '"';
-    var shape = pts(cell.poly);
     var P = PLACE[day], k = P.k, motif = P.motif;
-    var g = Math.min(w, h) * 0.42;
+    var notch = notchFor(cell.poly);
+    var c = centroidOf(cell.poly);
+    var pull = Math.min(h * .42, 3.6);          // how far the drawer comes out
+    var gs = Math.min(w * .5, 4.2);              // gift size
+    var top = Math.min.apply(0, cell.poly.map(function (p) { return p[1]; }));
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'door';
@@ -210,33 +193,72 @@
     btn.style.top = (box[1] / 96 * 100) + '%';
     btn.style.width = w + '%';
     btn.style.height = (h / 96 * 100) + '%';
+    var mask = 'notch-' + day;
+    // the inside of the drawer, a hair smaller than the hole so a sliver of wall shows around it
+    var inner = cell.poly.map(function (p, i) { return [p[0] + (cell.hair[i][0] - p[0]) * .3, p[1] + (cell.hair[i][1] - p[1]) * .3]; });
     btn.innerHTML =
-      '<svg class="door-cavity" ' + vb + ' aria-hidden="true" focusable="false">' +
-        '<polygon class="cav hit" points="' + shape + '"/>' +
-        '<polygon class="cav-shadow" points="' + pts(cell.hair) + '"/>' +
-        '<svg class="cav-gift" x="' + (cx - g / 2) + '" y="' + (cy - g / 2) + '" width="' + g + '" height="' + g + '" viewBox="0 0 24 24"><path d="' + GIFT_PATH + '"/></svg>' +
-      '</svg>' +
-      '<span class="door-panel">' +
-        '<svg class="door-front" ' + vb + ' aria-hidden="true" focusable="false">' +
-          '<polygon class="face hit" points="' + shape + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
+      '<svg class="drawer" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" focusable="false">' +
+        '<defs><mask id="' + mask + '" maskUnits="userSpaceOnUse" x="-20" y="-20" width="' + (w + 40) + '" height="' + (h + 40) + '">' +
+          '<rect x="-20" y="-20" width="' + (w + 40) + '" height="' + (h + 40) + '" fill="#fff"/>' +
+          (notch ? '<circle cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '" fill="#000"/>' : '') +
+        '</mask><clipPath id="face-' + day + '"><polygon points="' + pts(cell.poly) + '"/></clipPath></defs>' +
+        // the hole in the star + the inside of the drawer (seen through the notch when closed)
+        '<polygon class="drawer-walls hit" points="' + pts(cell.poly) + '"/>' +
+        '<polygon class="drawer-inside hit" points="' + pts(inner) + '"/>' +
+        '<svg class="drawer-gift" x="' + (c[0] - gs / 2) + '" y="' + (top + .6) + '" width="' + gs + '" height="' + gs + '" viewBox="0 0 24 24"><path d="' + GIFT_PATH + '"/></svg>' +
+        // the drawer front
+        '<g class="drawer-front" mask="url(#' + mask + ')">' +
+          '<polygon class="face hit" points="' + pts(cell.poly) + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
           '<polygon class="hair" points="' + pts(cell.hair) + '"/>' +
+          (notch ? '<circle class="notch-rim" clip-path="url(#face-' + day + ')" cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '"/>' : '') +
           '<g transform="translate(' + P.nx + ' ' + P.ny + ') scale(' + k + ')">' +
             (motif.layer === 'back' ? motif.draw() + badge(day, DECOR[day][2]) : badge(day, DECOR[day][2]) + motif.draw()) +
           '</g>' +
-          handle(P.hx, P.hy, HK) +
-        '</svg>' +
-        '<svg class="door-back" ' + vb + ' aria-hidden="true" focusable="false"><polygon class="back" points="' + shape + '"/></svg>' +
-      '</span>';
+        '</g>' +
+      '</svg>';
+    var walls = btn.querySelector('.drawer-walls'), front = btn.querySelector('.drawer-front');
+    var gift = btn.querySelector('.drawer-gift');
+    var d = drawers[day] = { btn: btn, t: 0, target: 0, raf: 0 };
+    // draw the drawer at t (0 = closed, 1 = fully pulled out)
+    d.draw = function (t) {
+      var s = 1 + .07 * t, dy = pull * t;
+      front.setAttribute('transform', 'translate(' + (c[0] * (1 - s)) + ' ' + (c[1] * (1 - s) + dy) + ') scale(' + s + ')');
+      var moved = cell.poly.map(function (p) { return [c[0] + (p[0] - c[0]) * s, c[1] + (p[1] - c[1]) * s + dy]; });
+      walls.setAttribute('points', pts(hull(cell.poly.concat(moved))));
+      gift.style.opacity = Math.min(1, t * 1.6);
+      btn.classList.toggle('is-out', t > .02);
+    };
     btn.addEventListener('click', function () { openDoor(btn, day); });
+    // a tiny tug on hover, like testing the drawer
+    btn.addEventListener('pointerover', function () { if (!opened[day]) animate(day, .1); });
+    btn.addEventListener('pointerout', function () { if (!opened[day]) animate(day, 0); });
     star.appendChild(btn);
     doors.push(btn);
-    setState(btn, day);
+    setState(btn, day, true);
   });
 
-  function setState(btn, day) {
+  var reduceMotionQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function animate(day, target, instant) {
+    var d = drawers[day];
+    d.target = target;
+    cancelAnimationFrame(d.raf);
+    if (instant || reduceMotionQ.matches) { d.t = target; d.draw(target); return; }
+    var from = d.t, start = performance.now(), dur = target > from ? 650 : 450;
+    if (Math.abs(target - from) < .2) dur = 160;
+    (function step(now) {
+      var u = Math.min(1, (now - start) / dur);
+      var e = target > from ? 1 - Math.pow(1 - u, 3) : u * u * (3 - 2 * u);   // ease out / ease in-out
+      d.t = from + (target - from) * e;
+      d.draw(d.t);
+      if (u < 1) d.raf = requestAnimationFrame(step);
+    })(start);
+  }
+
+  function setState(btn, day, instant) {
     var isOpen = !!opened[day];
     btn.classList.toggle('is-open', isOpen);
-    btn.setAttribute('aria-label', 'December ' + day + (isOpen ? ', open. Close door' : ', closed. Open door'));
+    animate(day, isOpen ? 1 : 0, instant);
+    btn.setAttribute('aria-label', 'December ' + day + (isOpen ? ', pulled out. Slide drawer back in' : ', closed. Pull drawer out'));
     btn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
   }
 
@@ -245,8 +267,8 @@
     count.textContent = n + ' of 25 opened';
   }
 
-  // Click a closed door: it swings open and the gift card appears.
-  // Click an open door: it swings shut.
+  // Click a closed drawer: it slides out and the gift card appears.
+  // Click an open drawer: it slides back in.
   function openDoor(btn, day) {
     if (opened[day]) {
       delete opened[day];
@@ -260,8 +282,8 @@
     setState(btn, day);
     updateCount();
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // let the door swing open before the gift card appears
-    setTimeout(function () { showGift(day); }, reduce ? 0 : 750);
+    // let the drawer slide out before the gift card appears
+    setTimeout(function () { showGift(day); }, reduce ? 0 : 700);
   }
 
   function showGift(day) {

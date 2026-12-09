@@ -17,7 +17,7 @@
     <header class="advent-intro">
       <p class="advent-eyebrow">Advent 2026</p>
       <h1>Twenty-five days of <em>little joys</em></h1>
-      <p class="advent-hint">Tap a door to open it, tap again to close it. Scroll over the star to zoom.</p>
+      <p class="advent-hint">Tap a drawer to pull it out, tap again to slide it back. Scroll over the star to zoom.</p>
     </header>
 
     <div class="stage" id="stage">
@@ -50,6 +50,10 @@
             <linearGradient id="doorBack" x1="1" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#f3f3f7"/>
               <stop offset="1" stop-color="#c9c9d4"/>
+            </linearGradient>
+            <linearGradient id="drawerWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#efe8fb"/>
+              <stop offset="1" stop-color="#b9a6e0"/>
             </linearGradient>
             <radialGradient id="cavity" cx=".5" cy=".45" r=".75">
               <stop offset="0" stop-color="#5a4682"/>
@@ -127,7 +131,7 @@
 
     <div class="advent-controls">
       <p class="advent-count" id="count" aria-live="polite">0 of 25 opened</p>
-      <button type="button" class="advent-reset" id="reset">Close all doors</button>
+      <button type="button" class="advent-reset" id="reset">Close all drawers</button>
     </div>
   </main>
 
