@@ -30,3 +30,7 @@ body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: #111; ba
 .pg-shots figure { margin: 0; }
 .pg-shots img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 2px #e4e4e4; display: block; }
 .pg-shots figcaption { color: #303030; font-size: .85rem; margin-top: .4rem; }
+
+/* small comparison tables inside a review entry */
+.pg-entry table { border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
+.pg-entry th, .pg-entry td { text-align: left; padding: .4rem .9rem .4rem 0; border-bottom: 1px solid rgba(0,0,0,.15); }
