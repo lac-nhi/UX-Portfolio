@@ -68,7 +68,9 @@ body {
   aspect-ratio: 100 / 96;
   container-type: inline-size;
   transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  /* stands on the table, leaning back a little, seen in real perspective */
+  transform-origin: 50% 96%;
+  transform: rotateX(calc(9deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg));
   transition: transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .star-body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -145,7 +147,8 @@ body {
   fill: #2b1d45;
 }
 
-.art { pointer-events: none; }
+.art { pointer-events: none; filter: url(#foil-stamp); }   /* silver foil pressed into the drawer */
+.numeral { filter: url(#letterpress); }
 
 /* keyboard focus ring around the drawer front */
 .door:focus-visible { outline: none; }
@@ -160,7 +163,7 @@ body {
 .zoom {
   position: absolute; top: 0; left: 0;
   width: calc(100% * var(--s, 1));
-  perspective: 1600px;
+  perspective: calc(1500px * var(--s, 1));   /* keeps the same view at any zoom */
   transform: translate(var(--tx, 0px), var(--ty, 0px));
 }
 .zoom-controls {

@@ -317,7 +317,7 @@
   // face (light from the upper left).
   (function () {
     var ns = 'http://www.w3.org/2000/svg', g = document.getElementById('star-depth');
-    var cx0 = 50, cy0 = 53, R = 48, r = 29, RIM = 1.8, D = [.55, -2.1], LIGHT = [-.55, -.83];
+    var cx0 = 50, cy0 = 53, R = 48, r = 29, RIM = 1.8, D = [.8, -3.6], LIGHT = [-.55, -.83];
     var star = [];
     for (var i = 0; i < 10; i++) {
       var a = (-90 + 36 * i) * Math.PI / 180, rad = i % 2 ? r : R;

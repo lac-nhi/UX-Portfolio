@@ -90,6 +90,24 @@
               <circle cx="0" cy="0" r=".11" fill="#d4c5ef"/><circle cx="2.6" cy="0" r=".11" fill="#d4c5ef"/>
               <circle cx="0" cy="2.6" r=".11" fill="#d4c5ef"/><circle cx="2.6" cy="2.6" r=".11" fill="#d4c5ef"/>
             </pattern>
+            <!-- foil stamping: a light edge on top, a soft shadow below, so the silver art looks pressed into the drawer -->
+            <filter id="foil-stamp" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+              <feOffset in="SourceAlpha" dx=".07" dy=".13" result="o1"/>
+              <feGaussianBlur in="o1" stdDeviation=".05" result="b1"/>
+              <feFlood flood-color="#2b1d45" flood-opacity=".42"/>
+              <feComposite in2="b1" operator="in" result="shade"/>
+              <feOffset in="SourceAlpha" dx="-.05" dy="-.07" result="o2"/>
+              <feFlood flood-color="#ffffff" flood-opacity=".95"/>
+              <feComposite in2="o2" operator="in" result="light"/>
+              <feMerge><feMergeNode in="shade"/><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <!-- letterpress numbers: a crisp light edge underneath, as if pressed into the box -->
+            <filter id="letterpress" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+              <feOffset in="SourceAlpha" dx="0" dy=".11" result="o"/>
+              <feFlood flood-color="#ffffff" flood-opacity=".95"/>
+              <feComposite in2="o" operator="in" result="light"/>
+              <feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
             <radialGradient id="cavity" cx=".5" cy=".45" r=".75">
               <stop offset="0" stop-color="#5a4682"/>
               <stop offset="1" stop-color="#33244f"/>
