@@ -573,7 +573,7 @@
   } };
 })();
 
-/* Day 9 override: the wax-covered clay is a frosted sugar plum, matching the playable toy
+/* Day 9 override: the wax-covered clay is a sugared peach, matching the playable toy
    (wax-squish.js) on the December 9 gift card. */
 (function () {
   var G = (window.GIFT_ITEMS = window.GIFT_ITEMS || {});
@@ -581,33 +581,46 @@
     var u = uid || 'g9';
     var dots = '', seed = 11;
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = 0; i < 46; i++) {           // sugar frosting specks, denser toward the lit side
+    for (var i = 0; i < 90; i++) {           // sugar crystals
       var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 33;
-      var x = 50 + Math.cos(a) * r * 1.02, y = 53 + Math.sin(a) * r * .9;
-      dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (.35 + rnd() * .5).toFixed(2) + '" fill="#fff" opacity="' + (.35 + rnd() * .5).toFixed(2) + '"/>';
+      var x = 50 + Math.cos(a) * r * 1.02, y = 54 + Math.sin(a) * r * .9, pale = rnd() < .7;
+      dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (.3 + rnd() * .45).toFixed(2) + '" fill="' + (pale ? '#fffaf0' : '#a2402c') +
+        '" opacity="' + (pale ? .3 + rnd() * .5 : .12 + rnd() * .18).toFixed(2) + '"/>';
+    }
+    var body = 'M50 22c-6-5-19-4-27 6-9 11-9 30 0 44 8 13 19 17 27 18 8-1 19-5 27-18 9-14 9-33 0-44-8-10-21-11-27-6Z';
+    function blush(cx, cy, rx, ry, o) {
+      return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + u + '-r)" opacity="' + o + '"/>';
     }
     return '<defs>' +
-      '<radialGradient id="' + u + '-b" cx=".36" cy=".3" r=".8">' +
-        '<stop offset="0" stop-color="#f1e9fd"/><stop offset=".3" stop-color="#cdbbec"/>' +
-        '<stop offset=".72" stop-color="#a48bd6"/><stop offset="1" stop-color="#7a62b4"/></radialGradient>' +
+      '<radialGradient id="' + u + '-b" cx=".34" cy=".28" r=".85">' +
+        '<stop offset="0" stop-color="#ffe6a6"/><stop offset=".3" stop-color="#fdcf6c"/>' +
+        '<stop offset=".62" stop-color="#f6ac44"/><stop offset=".88" stop-color="#e98a35"/><stop offset="1" stop-color="#cf6c2c"/></radialGradient>' +
+      '<radialGradient id="' + u + '-r" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="#c23a56" stop-opacity=".95"/><stop offset=".5" stop-color="#de5a66" stop-opacity=".7"/>' +
+        '<stop offset="1" stop-color="#f07a5e" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + u + '-o" cx=".42" cy=".4" r=".62">' +
+        '<stop offset=".7" stop-color="#86281e" stop-opacity="0"/><stop offset="1" stop-color="#86281e" stop-opacity=".5"/></radialGradient>' +
       '<radialGradient id="' + u + '-s" cx=".5" cy=".5" r=".5">' +
         '<stop offset="0" stop-color="#1a1030" stop-opacity=".5"/><stop offset="1" stop-color="#1a1030" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="' + u + '-g" cx=".5" cy=".5" r=".5">' +
-        '<stop offset="0" stop-color="#f6c1b3" stop-opacity=".55"/><stop offset="1" stop-color="#f6c1b3" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="' + u + '-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6d2"/><stop offset="1" stop-color="#7fae8d"/></linearGradient>' +
+      '<linearGradient id="' + u + '-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9d26a"/><stop offset=".5" stop-color="#6fae45"/><stop offset="1" stop-color="#3f7f33"/></linearGradient>' +
+      '<clipPath id="' + u + '-c"><path d="' + body + '"/></clipPath>' +
       '</defs>' +
-      '<ellipse cx="52" cy="89" rx="31" ry="4.6" fill="url(#' + u + '-s)"/>' +
-      // plump body with a soft cleft at the top
-      '<path d="M50 21c-6-5-19-4-27 6-9 11-9 30 0 44 8 13 19 17 27 17s19-4 27-17c9-14 9-33 0-44-8-10-21-11-27-6Z" fill="url(#' + u + '-b)"/>' +
-      '<ellipse cx="57" cy="58" rx="20" ry="18" fill="url(#' + u + '-g)"/>' +                      // warm clay glowing through
-      '<path d="M50 21c-4 14-5 44 1 67" fill="none" stroke="#6f58a8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<path d="M48.6 22c-3.4 14-4.2 42 1 64" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/>' +
-      '<ellipse cx="35" cy="38" rx="9" ry="6.5" fill="#fff" opacity=".42" transform="rotate(-28 35 38)"/>' +   // satin highlight
-      '<path d="M22 60c2 11 9 20 20 25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.4" stroke-linecap="round"/>' +
-      dots +
-      // stem and leaf
-      '<path d="M50 22c0-5 1-9 4-12" fill="none" stroke="#7a8f7c" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M53.5 11c5-5 12-5 16-2-3 6-10 8-16 2Z" fill="url(#' + u + '-l)"/>' +
-      '<path d="M54 11c5-1 10-1 15-2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".5"/>';
+      '<ellipse cx="52" cy="90" rx="31" ry="4.6" fill="url(#' + u + '-s)"/>' +
+      '<path d="' + body + '" fill="url(#' + u + '-b)"/>' +
+      '<g clip-path="url(#' + u + '-c)">' +
+        blush(30, 50, 22, 26, .95) + blush(70, 36, 17, 17, .8) + blush(69, 74, 17, 16, .75) + blush(46, 84, 12, 9, .55) + blush(50, 24, 11, 10, .8) +
+        '<path d="' + body + '" fill="url(#' + u + '-o)"/>' +
+        // suture groove between the two cheeks
+        '<path d="M50 22c-5 14-6 44 1 68" fill="none" stroke="#92301f" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M50 22c-5 14-6 44 1 68" fill="none" stroke="#8a2a22" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/>' +
+        '<path d="M52.4 25c-3.6 14-4.4 42 1 62" fill="none" stroke="#ffe8c4" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<ellipse cx="34" cy="38" rx="12" ry="8" fill="#fff8e2" opacity=".34" transform="rotate(-28 34 38)"/>' +   // soft matte highlight
+        dots +
+      '</g>' +
+      // woody stem and leaf
+      '<path d="M54 12c7-8 19-8 27-2-6 8-18 10-27 2Z" fill="url(#' + u + '-l)"/>' +
+      '<path d="M54.5 12c9-1.500 18-3 26-2" fill="none" stroke="#e8f8c8" stroke-opacity=".8" stroke-width=".6"/>' +
+      '<path d="M50 24c0-5 1-9 4-12" fill="none" stroke="#4e3220" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M50 24c0-5 1-9 4-12" fill="none" stroke="#7d5434" stroke-width="1.6" stroke-linecap="round"/>';
   } };
 })();

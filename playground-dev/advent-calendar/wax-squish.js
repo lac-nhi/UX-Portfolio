@@ -1,4 +1,4 @@
-/* wax-squish.js — Dec 9 gift: a sugar plum in a thin, brittle, frosted wax shell
+/* wax-squish.js — Dec 9 gift: a sugared peach in a thin, brittle, frosted wax shell
    over very soft, stretchy clay ("clay cracking" ASMR toy).
    Plain ES5, no dependencies.  window.WaxSquish.mount(el, opts) -> { destroy, reset, _debug } */
 (function () {
@@ -7,7 +7,7 @@
   var TAU = Math.PI * 2;
   var NF = 112;            // number of shell flakes
   var NB = 120;            // clay outline samples
-  var YS = 0.95;           // vertical squash of the plum silhouette
+  var YS = 0.95;           // vertical squash of the peach silhouette
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -289,10 +289,10 @@
     var animFlag = false;
     var tmp = [0, 0], tmp2 = [0, 0];
 
-    /* ---------- plum shape ---------- */
+    /* ---------- peach shape ---------- */
     function plumR(phi) {
       var d = angDiff(phi, -Math.PI / 2), d2 = angDiff(phi, Math.PI / 2);
-      return 1 - 0.115 * Math.exp(-(d * d) / 0.085) + 0.03 * Math.exp(-(d2 * d2) / 0.3) +
+      return 1 - 0.13 * Math.exp(-(d * d) / 0.1) + 0.03 * Math.exp(-(d2 * d2) / 0.3) + 0.028 * Math.exp(-(d2 * d2) / 0.03) +
         0.035 * Math.cos(2 * phi) + 0.012 * Math.sin(3 * phi + wob[0]) + 0.008 * Math.sin(5 * phi + wob[1]);
     }
     function lumpR(phi) {
@@ -466,7 +466,7 @@
     }
 
     function bakeShell() {
-      var half = R * 1.2, px = Math.ceil(half * 2 * dpr), i, g;
+      var half = R * 1.2, px = Math.ceil(half * 2 * dpr), i, j, g;
       shellImg.width = shellImg.height = px;
       var c = shellImg.getContext('2d');
       var rng = mulberry(seed ^ 0x9e3779b9);
@@ -474,72 +474,85 @@
       c.save();
       silhouette(c, 1.0);
       c.clip();
-      // matte lilac body, lit from the upper left
+      function wash(x, y, r, rgb, a) {
+        var q = c.createRadialGradient(x, y, 0, x, y, r);
+        q.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); q.addColorStop(0.55, 'rgba(' + rgb + ',' + (a * 0.55) + ')'); q.addColorStop(1, 'rgba(' + rgb + ',0)');
+        c.fillStyle = q; c.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      // ripe golden-yellow skin, lit from the upper left
       g = c.createRadialGradient(-0.36 * R, -0.42 * R, 0.04 * R, -0.1 * R, -0.1 * R, 1.38 * R);
-      g.addColorStop(0, '#ece3fb'); g.addColorStop(0.28, '#d6c7f1'); g.addColorStop(0.56, '#bda8e3');
-      g.addColorStop(0.82, '#a088d0'); g.addColorStop(1, '#7d64b2');
+      g.addColorStop(0, '#ffe6a6'); g.addColorStop(0.26, '#fdcf6c'); g.addColorStop(0.55, '#f8b548');
+      g.addColorStop(0.82, '#ee9638'); g.addColorStop(1, '#d6742c');
       c.fillStyle = g; c.fillRect(-half, -half, half * 2, half * 2);
-      // faint warm core through the thin shell
-      g = c.createRadialGradient(0.05 * R, 0.1 * R, 0, 0.05 * R, 0.1 * R, 0.75 * R);
-      g.addColorStop(0, 'rgba(255,190,165,0.20)'); g.addColorStop(1, 'rgba(255,190,165,0)');
-      c.fillStyle = g; c.fillRect(-half, -half, half * 2, half * 2);
-      // cleft shadow + suture crease (two plump lobes)
-      g = c.createRadialGradient(0, -0.9 * R, 0, 0, -0.9 * R, 0.3 * R);
-      g.addColorStop(0, 'rgba(92,66,150,0.5)'); g.addColorStop(1, 'rgba(92,66,150,0)');
-      c.fillStyle = g; c.fillRect(-half, -half, half * 2, half * 2);
+      // mottled orange so the yellow is never flat
+      for (i = 0; i < 12; i++) wash((rng() * 2 - 1) * R, (rng() * 2 - 1) * R, (0.25 + rng() * 0.35) * R, '244,140,52', 0.1 + rng() * 0.14);
+      // rosy-red blush in big uneven patches, the way a peach colours where the sun hit it
+      var BL = [[-0.5, -0.12, 0.62, 0.95], [0.5, -0.5, 0.5, 0.85], [0.42, 0.48, 0.5, 0.8], [-0.12, 0.72, 0.36, 0.6], [0.0, -0.74, 0.34, 0.75]];
+      for (i = 0; i < BL.length; i++) {
+        var b = BL[i], ox = (rng() - 0.5) * 0.16, oy = (rng() - 0.5) * 0.16;
+        wash((b[0] + ox) * R, (b[1] + oy) * R, b[2] * 1.25 * R, '240,112,92', 0.55 * b[3]);        // coral edge
+        for (j = 0; j < 6; j++) {
+          var a2 = rng() * TAU, d2 = rng() * b[2] * 0.6;
+          wash((b[0] + ox + Math.cos(a2) * d2) * R, (b[1] + oy + Math.sin(a2) * d2) * R, b[2] * (0.4 + rng() * 0.4) * R, '214,62,84', (0.3 + rng() * 0.3) * b[3]);
+        }
+        wash((b[0] + ox) * R, (b[1] + oy) * R, b[2] * 0.55 * R, '188,44,76', 0.34 * b[3]);          // deep rose heart
+      }
+      // fine red flecking that feathers the blush into the yellow
+      for (i = 0; i < 260; i++) {
+        var fx = (rng() * 2 - 1) * R, fy = (rng() * 2 - 1) * R, fl = (0.012 + rng() * 0.03) * R;
+        c.globalAlpha = 0.05 + rng() * 0.1; c.fillStyle = rng() < 0.7 ? '#d8485c' : '#f6b24e';
+        c.beginPath(); c.ellipse(fx, fy, fl * 0.55, fl * 1.5, 0.2 + (rng() - 0.5) * 0.5, 0, TAU); c.fill();
+      }
+      c.globalAlpha = 1;
+      // stem hollow + the suture groove that makes the two cheeks
+      wash(0, -0.92 * R, 0.36 * R, '120,36,34', 0.62);
       c.lineCap = 'round';
-      var widths = [0.16, 0.09, 0.045, 0.016], alphas = [0.07, 0.09, 0.12, 0.2];
+      var widths = [0.24, 0.14, 0.07, 0.026], alphas = [0.07, 0.1, 0.16, 0.3];
       for (i = 0; i < 4; i++) {
-        c.beginPath(); c.moveTo(0.0, -0.84 * R); c.bezierCurveTo(-0.2 * R, -0.45 * R, -0.3 * R, 0.25 * R, -0.06 * R, 0.86 * R);
-        c.strokeStyle = 'rgba(96,70,158,' + alphas[i] + ')'; c.lineWidth = widths[i] * R; c.stroke();
+        c.beginPath(); c.moveTo(0.0, -0.86 * R); c.bezierCurveTo(-0.2 * R, -0.45 * R, -0.3 * R, 0.25 * R, -0.06 * R, 0.9 * R);
+        c.strokeStyle = 'rgba(146,44,36,' + alphas[i] + ')'; c.lineWidth = widths[i] * R; c.stroke();
       }
-      c.beginPath(); c.moveTo(0.05 * R, -0.8 * R); c.bezierCurveTo(-0.14 * R, -0.45 * R, -0.24 * R, 0.25 * R, -0.01 * R, 0.84 * R);
-      c.strokeStyle = 'rgba(255,255,255,0.16)'; c.lineWidth = 0.035 * R; c.stroke();
-      // frosted bloom
-      for (i = 0; i < 9; i++) {
-        var bx = (rng() - 0.62) * 1.3 * R, by = (rng() - 0.62) * 1.3 * R, br = (0.22 + rng() * 0.3) * R;
-        g = c.createRadialGradient(bx, by, 0, bx, by, br);
-        g.addColorStop(0, 'rgba(255,255,255,' + (0.07 + rng() * 0.08) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        c.fillStyle = g; c.fillRect(bx - br, by - br, br * 2, br * 2);
-      }
-      // satin (not glassy) highlight
+      c.beginPath(); c.moveTo(0.075 * R, -0.78 * R); c.bezierCurveTo(-0.1 * R, -0.45 * R, -0.2 * R, 0.25 * R, 0.03 * R, 0.84 * R);
+      c.strokeStyle = 'rgba(255,232,196,0.22)'; c.lineWidth = 0.07 * R; c.stroke();
+      // broad, soft, velvety highlight (peach skin is matte, never glassy)
       c.save();
-      c.translate(-0.36 * R, -0.42 * R); c.rotate(-0.62); c.scale(1, 0.62);
-      g = c.createRadialGradient(0, 0, 0, 0, 0, 0.46 * R);
-      g.addColorStop(0, 'rgba(255,255,255,0.6)'); g.addColorStop(0.45, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.translate(-0.38 * R, -0.42 * R); c.rotate(-0.62); c.scale(1, 0.7);
+      g = c.createRadialGradient(0, 0, 0, 0, 0, 0.6 * R);
+      g.addColorStop(0, 'rgba(255,248,226,0.46)'); g.addColorStop(0.5, 'rgba(255,248,226,0.18)'); g.addColorStop(1, 'rgba(255,248,226,0)');
       c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R);
       c.restore();
       c.save();
-      c.translate(0.3 * R, -0.52 * R); c.rotate(0.5); c.scale(1, 0.6);
-      g = c.createRadialGradient(0, 0, 0, 0, 0, 0.26 * R);
-      g.addColorStop(0, 'rgba(255,255,255,0.2)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.translate(0.34 * R, -0.5 * R); c.rotate(0.5); c.scale(1, 0.65);
+      g = c.createRadialGradient(0, 0, 0, 0, 0, 0.32 * R);
+      g.addColorStop(0, 'rgba(255,244,220,0.2)'); g.addColorStop(1, 'rgba(255,244,220,0)');
       c.fillStyle = g; c.fillRect(-R, -R, 2 * R, 2 * R);
       c.restore();
-      // rim occlusion, stronger on the lower right
-      g = c.createRadialGradient(-0.16 * R, -0.2 * R, 0.72 * R, -0.16 * R, -0.2 * R, 1.3 * R);
-      g.addColorStop(0, 'rgba(78,52,136,0)'); g.addColorStop(1, 'rgba(78,52,136,0.5)');
+      // the form turns away: warm shade, stronger on the lower right
+      g = c.createRadialGradient(-0.16 * R, -0.2 * R, 0.7 * R, -0.16 * R, -0.2 * R, 1.3 * R);
+      g.addColorStop(0, 'rgba(134,40,30,0)'); g.addColorStop(1, 'rgba(134,40,30,0.56)');
       c.fillStyle = g; c.fillRect(-half, -half, half * 2, half * 2);
-      // bounce light from the velvet on the lower edge
+      // downy rim light + bounce from the table on the lower edge
       g = c.createRadialGradient(0.1 * R, 0.2 * R, 0.86 * R, 0.1 * R, 0.2 * R, 1.02 * R);
-      g.addColorStop(0, 'rgba(226,196,255,0)'); g.addColorStop(1, 'rgba(226,196,255,0.22)');
+      g.addColorStop(0, 'rgba(255,206,170,0)'); g.addColorStop(1, 'rgba(255,206,170,0.24)');
       c.fillStyle = g; c.fillRect(-half, -half, half * 2, half * 2);
-      // sugar dust
-      var n = Math.round(3000 * (R / 95) * (R / 95));
-      c.fillStyle = '#ffffff';
+      // sugar-sand coat: thousands of tiny crystals, pale ones catching light and warm ones in shadow
+      var n = Math.round(9000 * (R / 95) * (R / 95));
       for (i = 0; i < n; i++) {
         var x = (rng() * 2 - 1) * R * 1.08, y = (rng() * 2 - 1) * R * 1.04;
         var lit = clamp(0.62 - (x * 0.55 + y * 0.7) / R * 0.5, 0.18, 1);
-        c.globalAlpha = (0.1 + rng() * 0.5) * lit;
-        var sz = 0.35 + rng() * 0.75;
+        var sz = 0.4 + rng() * 0.8;
+        if (rng() < 0.68) { c.fillStyle = '#fffaf0'; c.globalAlpha = (0.1 + rng() * 0.42) * lit; }
+        else { c.fillStyle = '#a2402c'; c.globalAlpha = 0.05 + rng() * 0.14; }
         c.fillRect(x, y, sz, sz);
       }
-      for (i = 0; i < Math.round(n / 55); i++) {   // sparkles
+      c.fillStyle = '#ffffff';
+      for (i = 0; i < Math.round(n / 260); i++) {   // a few crystals glint
         var sx = (rng() * 2 - 1) * R * 0.95, sy = (rng() * 2 - 1) * R * 0.9;
-        c.globalAlpha = 0.75 + rng() * 0.25;
-        var s2 = 0.9 + rng() * 0.8;
+        c.globalAlpha = 0.7 + rng() * 0.3;
+        var s2 = 0.7 + rng() * 0.6;
         c.beginPath(); c.arc(sx, sy, s2 * 0.6, 0, TAU); c.fill();
-        c.globalAlpha = 0.35;
-        c.fillRect(sx - s2 * 1.6, sy - 0.25, s2 * 3.2, 0.5); c.fillRect(sx - 0.25, sy - s2 * 1.6, 0.5, s2 * 3.2);
+        c.globalAlpha = 0.28;
+        c.fillRect(sx - s2 * 1.4, sy - 0.2, s2 * 2.8, 0.4); c.fillRect(sx - 0.2, sy - s2 * 1.4, 0.4, s2 * 2.8);
       }
       c.globalAlpha = 1;
       c.restore();
@@ -579,25 +592,25 @@
             c.save(); c.translate(-f.mc[0] * R, -f.mc[1] * R); silhouette(c, 1.0); c.restore(); c.clip();
             polyPath(c, f.lp, 0.965); c.save(); c.clip();
             c.drawImage(shellImg, -f.mc[0] * R - half, -f.mc[1] * R - half, half * 2, half * 2);
-            c.fillStyle = 'rgba(250,246,255,0.46)'; c.fillRect(f.bb[0] - 3, f.bb[1] - 3, f.bb[2] - f.bb[0] + 6, f.bb[3] - f.bb[1] + 6);
+            c.fillStyle = 'rgba(255,248,236,0.5)'; c.fillRect(f.bb[0] - 3, f.bb[1] - 3, f.bb[2] - f.bb[0] + 6, f.bb[3] - f.bb[1] + 6);
             var nv = f.lp.length / 2;
             if (nv > 4) {
               var a = Math.floor(f.cz[0] * nv), b = (a + 2 + Math.floor(f.cz[1] * (nv - 3))) % nv;
               var mx = (f.cz[2] - 0.5) * rad * 0.7, my = (f.cz[3] - 0.5) * rad * 0.7;
               c.beginPath(); c.moveTo(f.lp[a * 2], f.lp[a * 2 + 1]); c.lineTo(mx, my); c.lineTo(f.lp[b * 2], f.lp[b * 2 + 1]);
-              c.strokeStyle = 'rgba(112,88,172,0.4)'; c.lineWidth = 0.6; c.stroke();
+              c.strokeStyle = 'rgba(160,70,44,0.4)'; c.lineWidth = 0.6; c.stroke();
               c.translate(-0.5, -0.5); c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 0.5; c.stroke(); c.translate(0.5, 0.5);
             }
             polyPath(c, f.lp, 0.965);
-            c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 1.6; c.stroke();
+            c.strokeStyle = 'rgba(255,252,244,0.85)'; c.lineWidth = 1.6; c.stroke();
             c.translate(-0.7, -0.9);
             polyPath(c, f.lp, 0.965);
-            c.strokeStyle = 'rgba(120,92,176,0.35)'; c.lineWidth = 1.1; c.stroke();
+            c.strokeStyle = 'rgba(150,62,40,0.35)'; c.lineWidth = 1.1; c.stroke();
             c.restore();
           } else {                     // soft shadow under a loose flake
             c.save(); c.translate(-f.mc[0] * R, -f.mc[1] * R); silhouette(c, 1.0); c.restore(); c.clip();
             polyPath(c, f.lp, 0.965);
-            c.fillStyle = 'rgba(132,58,70,0.6)'; c.fill();
+            c.fillStyle = 'rgba(150,66,24,0.55)'; c.fill();
           }
           c.restore();
         }
@@ -611,12 +624,12 @@
       var c = texTile.getContext('2d'), i;
       for (i = 0; i < 520; i++) {
         var lightDot = Math.random() < 0.5;
-        c.fillStyle = lightDot ? 'rgba(255,240,232,' + rnd(0.04, 0.14) + ')' : 'rgba(170,86,84,' + rnd(0.03, 0.1) + ')';
+        c.fillStyle = lightDot ? 'rgba(255,244,216,' + rnd(0.04, 0.14) + ')' : 'rgba(190,96,36,' + rnd(0.03, 0.1) + ')';
         var r = rnd(0.5, 1.8);
         c.beginPath(); c.arc(Math.random() * s, Math.random() * s, r, 0, TAU); c.fill();
       }
       for (i = 0; i < 16; i++) {
-        c.strokeStyle = Math.random() < 0.5 ? 'rgba(255,240,232,0.07)' : 'rgba(170,86,84,0.06)';
+        c.strokeStyle = Math.random() < 0.5 ? 'rgba(255,244,216,0.07)' : 'rgba(190,96,36,0.06)';
         c.lineWidth = rnd(0.8, 2);
         var x = Math.random() * s, y = Math.random() * s;
         c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + rnd(-20, 20), y + rnd(-20, 20), x + rnd(-30, 30), y + rnd(-30, 30)); c.stroke();
@@ -718,7 +731,7 @@
       clayPath(c);
       c.clip();
       g = c.createRadialGradient(bbox[0] + w * 0.32, bbox[1] + h * 0.26, m * 0.03, bbox[0] + w * 0.42, bbox[1] + h * 0.4, m * 0.9);
-      g.addColorStop(0, '#fddcd1'); g.addColorStop(0.3, '#f8c8ba'); g.addColorStop(0.62, '#f4ae9f'); g.addColorStop(0.86, '#e69285'); g.addColorStop(1, '#cc7b74');
+      g.addColorStop(0, '#ffe3ae'); g.addColorStop(0.3, '#fccb80'); g.addColorStop(0.62, '#f7ad5a'); g.addColorStop(0.86, '#ea8d42'); g.addColorStop(1, '#cf6e34');
       c.fillStyle = g; c.fillRect(bbox[0] - 4, bbox[1] - 4, w + 8, h + 8);
       if (texPat) {
         c.save(); c.translate(Math.round(bbox[0]), Math.round(bbox[1])); c.globalAlpha = 0.9; c.fillStyle = texPat;
@@ -733,7 +746,7 @@
         var gx = cx + fd.gx + fd.dx * amp, gy = cy + fd.gy + fd.dy * amp;
         var al = 0.8 * clamp(best / 1.3, 0, 1);
         g = c.createLinearGradient(ax, ay, gx, gy);
-        g.addColorStop(0.02, 'rgba(255,238,230,0)'); g.addColorStop(0.5, 'rgba(255,238,230,' + al + ')'); g.addColorStop(0.98, 'rgba(255,238,230,0)');
+        g.addColorStop(0.02, 'rgba(255,242,212,0)'); g.addColorStop(0.5, 'rgba(255,242,212,' + al + ')'); g.addColorStop(0.98, 'rgba(255,242,212,0)');
         c.fillStyle = g; c.fillRect(bbox[0] - 4, bbox[1] - 4, w + 8, h + 8);
         var sa = clamp(best / 1.2, 0, 1), j, s;
         c.lineCap = 'round';
@@ -745,28 +758,28 @@
             applyField(fd, bx, by, tmp);
             if (s) c.lineTo(cx + tmp[0], cy + tmp[1]); else c.moveTo(cx + tmp[0], cy + tmp[1]);
           }
-          c.strokeStyle = (j & 1) ? 'rgba(255,244,238,' + (0.2 * sa) + ')' : 'rgba(206,118,112,' + (0.16 * sa) + ')';
+          c.strokeStyle = (j & 1) ? 'rgba(255,246,222,' + (0.2 * sa) + ')' : 'rgba(214,116,48,' + (0.18 * sa) + ')';
           c.lineWidth = (j & 1) ? 2.2 : 3; c.stroke();
         }
       }
       // soft rounded edge: darker toward the lower right, lighter on the upper-left rim
       c.lineJoin = 'round';
       c.save(); c.translate(-R * 0.05, -R * 0.07);
-      clayPath(c); c.strokeStyle = 'rgba(178,92,96,0.2)'; c.lineWidth = R * 0.26; c.stroke();
-      c.strokeStyle = 'rgba(170,84,90,0.2)'; c.lineWidth = R * 0.12; c.stroke();
+      clayPath(c); c.strokeStyle = 'rgba(188,88,36,0.2)'; c.lineWidth = R * 0.26; c.stroke();
+      c.strokeStyle = 'rgba(178,78,34,0.2)'; c.lineWidth = R * 0.12; c.stroke();
       c.restore();
       c.save(); c.translate(R * 0.035, R * 0.045);
-      clayPath(c); c.strokeStyle = 'rgba(255,236,228,0.3)'; c.lineWidth = R * 0.07; c.stroke();
+      clayPath(c); c.strokeStyle = 'rgba(255,240,210,0.3)'; c.lineWidth = R * 0.07; c.stroke();
       c.restore();
       // finger dent
       var d = dep * softS;
       if (d > 0.02) {
         var r = R * (0.2 + 0.1 * d), x = dentX, y = dentY;
         g = c.createRadialGradient(x - r * 0.16, y - r * 0.2, 0, x - r * 0.1, y - r * 0.12, r);
-        g.addColorStop(0, 'rgba(168,78,78,' + (0.4 * d) + ')'); g.addColorStop(0.55, 'rgba(168,78,78,' + (0.2 * d) + ')'); g.addColorStop(1, 'rgba(168,78,78,0)');
+        g.addColorStop(0, 'rgba(176,84,30,' + (0.4 * d) + ')'); g.addColorStop(0.55, 'rgba(176,84,30,' + (0.2 * d) + ')'); g.addColorStop(1, 'rgba(176,84,30,0)');
         c.fillStyle = g; c.fillRect(x - r * 1.3, y - r * 1.3, r * 2.6, r * 2.6);
         g = c.createRadialGradient(x + r * 0.42, y + r * 0.5, 0, x + r * 0.42, y + r * 0.5, r * 0.72);
-        g.addColorStop(0, 'rgba(255,240,232,' + (0.5 * d) + ')'); g.addColorStop(1, 'rgba(255,240,232,0)');
+        g.addColorStop(0, 'rgba(255,244,216,' + (0.5 * d) + ')'); g.addColorStop(1, 'rgba(255,244,216,0)');
         c.fillStyle = g; c.fillRect(x - r * 1.3, y - r * 1.3, r * 2.6, r * 2.6);
       }
       c.restore();
@@ -804,8 +817,8 @@
         c.beginPath();
         if (e.rev) { c.moveTo(e.lp[(np - 1) * 2], e.lp[(np - 1) * 2 + 1]); for (k = np - 2; k >= np - m; k--) c.lineTo(e.lp[k * 2], e.lp[k * 2 + 1]); }
         else { c.moveTo(e.lp[0], e.lp[1]); for (k = 1; k < m; k++) c.lineTo(e.lp[k * 2], e.lp[k * 2 + 1]); }
-        c.strokeStyle = 'rgba(255,255,255,' + (0.5 * al) + ')'; c.lineWidth = 2.1 + 0.9 * e.lv; c.stroke();
-        c.strokeStyle = 'rgba(86,60,150,' + (0.85 * al) + ')'; c.lineWidth = 0.55 + 0.65 * e.lv; c.stroke();
+        c.strokeStyle = 'rgba(255,250,236,' + (0.55 * al) + ')'; c.lineWidth = 2.1 + 0.9 * e.lv; c.stroke();
+        c.strokeStyle = 'rgba(128,36,30,' + (0.85 * al) + ')'; c.lineWidth = 0.55 + 0.65 * e.lv; c.stroke();
       }
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
@@ -831,7 +844,7 @@
         c.bezierCurveTo(rl * 0.5, rw * 1.4, -rl * 0.4, rw * 1.3, -rl, 0);
         c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill();
         c.globalCompositeOperation = 'source-atop';
-        c.strokeStyle = 'rgba(255,238,230,0.75)'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = 'rgba(255,242,212,0.75)'; c.lineWidth = 2; c.stroke();
         c.restore();
       }
     }
@@ -839,21 +852,31 @@
     function drawStem(c, x, y, ang, k) {
       c.save();
       c.translate(x, y); c.rotate(ang); c.scale(k, k);
-      c.lineCap = 'round';
-      // leaf
-      var g = c.createLinearGradient(2, -16, 24, -8);
-      g.addColorStop(0, '#d9e8d7'); g.addColorStop(1, '#7fa58f');
-      c.beginPath(); c.moveTo(3, -9); c.bezierCurveTo(8, -21, 19, -22, 26, -15); c.bezierCurveTo(19, -8, 9, -5, 3, -9); c.closePath();
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      // leaf: long, pointed and slightly folded, like a real peach leaf
+      var g = c.createLinearGradient(4, -22, 30, -6);
+      g.addColorStop(0, '#a9d26a'); g.addColorStop(0.5, '#6fae45'); g.addColorStop(1, '#3f7f33');
+      c.beginPath(); c.moveTo(3, -9); c.bezierCurveTo(9, -23, 24, -25, 37, -17); c.bezierCurveTo(26, -7, 11, -3, 3, -9); c.closePath();
       c.fillStyle = g; c.fill();
-      c.strokeStyle = 'rgba(244,250,244,0.85)'; c.lineWidth = 0.8; c.stroke();
-      c.beginPath(); c.moveTo(4, -10); c.quadraticCurveTo(14, -15, 24, -15); c.strokeStyle = 'rgba(248,252,248,0.8)'; c.lineWidth = 0.9; c.stroke();
-      // stem
-      c.beginPath(); c.moveTo(0, 3); c.quadraticCurveTo(0.5, -9, 6, -18);
-      c.strokeStyle = '#7d9584'; c.lineWidth = 4.2; c.stroke();
-      c.strokeStyle = '#b9cbb8'; c.lineWidth = 2.6; c.stroke();
-      c.beginPath(); c.moveTo(-0.7, 1); c.quadraticCurveTo(-0.3, -9, 5, -17.5);
-      c.strokeStyle = 'rgba(246,250,244,0.85)'; c.lineWidth = 0.9; c.stroke();
-      c.beginPath(); c.arc(6, -18, 2.3, 0, TAU); c.fillStyle = '#8fa692'; c.fill();
+      c.save(); c.clip();
+      c.beginPath(); c.moveTo(3, -9); c.bezierCurveTo(14, -12, 26, -15, 37, -17); c.lineTo(26, -4); c.lineTo(6, -2); c.closePath();
+      c.fillStyle = 'rgba(30,84,36,0.3)'; c.fill();                      // shaded lower half
+      c.strokeStyle = 'rgba(226,246,190,0.45)'; c.lineWidth = 0.5;
+      for (var i = 0; i < 6; i++) {                                       // side veins
+        var t = 0.14 + i * 0.14, vx = 3 + 34 * t, vy = -9 - 8 * t;
+        c.beginPath(); c.moveTo(vx, vy); c.lineTo(vx + 5, vy - 5.5); c.moveTo(vx, vy); c.lineTo(vx + 6, vy + 3.5); c.stroke();
+      }
+      c.restore();
+      c.beginPath(); c.moveTo(3.5, -9.2); c.bezierCurveTo(14, -12, 26, -15, 36.5, -17);
+      c.strokeStyle = 'rgba(232,248,200,0.85)'; c.lineWidth = 0.9; c.stroke();
+      // short woody stem
+      c.beginPath(); c.moveTo(0, 4); c.quadraticCurveTo(0.5, -7, 5, -15);
+      c.strokeStyle = '#4e3220'; c.lineWidth = 4.6; c.stroke();
+      c.strokeStyle = '#7d5434'; c.lineWidth = 3; c.stroke();
+      c.beginPath(); c.moveTo(-0.8, 2); c.quadraticCurveTo(-0.4, -7, 4, -14.5);
+      c.strokeStyle = 'rgba(214,170,120,0.8)'; c.lineWidth = 0.9; c.stroke();
+      c.beginPath(); c.ellipse(5.2, -15.4, 2.5, 1.9, -0.5, 0, TAU); c.fillStyle = '#5c3b25'; c.fill();
+      c.beginPath(); c.ellipse(5.2, -15.6, 1.3, 0.9, -0.5, 0, TAU); c.fillStyle = '#b58a5c'; c.fill();
       c.restore();
     }
 
@@ -931,7 +954,7 @@
     }
 
     /* ---------- particles ---------- */
-    var CRUMB_COLS = ['#f3edfc', '#e2d7f5', '#d2c3ee', '#ffffff'];
+    var CRUMB_COLS = ['#fff6e4', '#fbd9a0', '#f4a9a0', '#ffffff'];
     function addCrumbs(x, y, n, spread) {
       if (reduced) n = Math.ceil(n * 0.3);
       for (var i = 0; i < n; i++) {
@@ -992,8 +1015,8 @@
     function setHint(t) { if (hint.textContent !== t) hint.textContent = t; }
     function say(t) { live.textContent = t; }
     function refreshUI() {
-      if (phase === 'intact') { setHint('Press to crack the shell'); stage.setAttribute('aria-label', 'Sugar plum in a brittle wax shell. Press to crack the shell.'); }
-      else if (phase === 'cracking') { setHint('Keep squeezing'); stage.setAttribute('aria-label', 'Sugar plum with a cracking wax shell. Keep squeezing.'); }
+      if (phase === 'intact') { setHint('Press to crack the shell'); stage.setAttribute('aria-label', 'Sugared peach in a brittle wax shell. Press to crack the shell.'); }
+      else if (phase === 'cracking') { setHint('Keep squeezing'); stage.setAttribute('aria-label', 'Sugared peach with a cracking wax shell. Keep squeezing.'); }
       else { setHint('Stretch and squish the clay'); stage.setAttribute('aria-label', 'Soft clay. Press to squash it, drag to stretch it.'); }
     }
 
