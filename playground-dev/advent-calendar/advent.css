@@ -80,13 +80,16 @@ body {
 .star-face { fill: url(#lavender); stroke: url(#lavender); stroke-width: 2.3; stroke-linejoin: round; }
 .star-sheen { fill: url(#sheen); }
 .star-pearls { fill: none; stroke: #fff; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1.5; filter: drop-shadow(0 .12px .12px rgba(80,70,110,.5)); }
+.star-well { fill: #8f78bd; }
+.window-panel { fill: url(#doorFace); stroke: url(#silver); stroke-width: .32; }
+.window-panel-hair { fill: none; stroke: #a9a9b8; stroke-width: .12; }
 .star-ornaments { fill: url(#silver); filter: drop-shadow(0 .1px .15px rgba(60,50,90,.6)); }
 
 /* center window */
 .window {
   position: absolute;
-  left: 39.5%; width: 21%;
-  top: 52.08%; height: 21.875%;
+  left: 42.4%; width: 15.2%;
+  top: 46.505%; height: 15.833%;
   border-radius: 50%;
   padding: .9cqw;
   background: var(--silver);
@@ -107,24 +110,22 @@ body {
 }
 @keyframes snow { to { background-position: 1.2cqw 9.6cqw, 2cqw 7.7cqw; } }
 
-/* ---------- doors ---------- */
+/* ---------- doors (shaped panels that tile the star) ---------- */
 .door {
   position: absolute;
-  padding: 0; border: 0; background: none; cursor: pointer;
-  perspective: 40cqw;
+  padding: 0; border: 0; background: none;
+  perspective: 60cqw;
   font: inherit; color: inherit;
+  pointer-events: none;            /* only the shaped panel is clickable */
   -webkit-tap-highlight-color: transparent;
 }
+.door svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.door .hit { pointer-events: visiblePainted; cursor: pointer; }
+
 /* the recess behind the door */
-.door-cavity {
-  position: absolute; inset: 0;
-  border-radius: .5cqw;
-  background: radial-gradient(circle at 50% 45%, #5a4682 0%, var(--cavity) 75%);
-  box-shadow: inset 0 .3cqw .7cqw rgba(0,0,0,.55), 0 0 0 .18cqw #b9b9c6;
-  display: grid; place-items: center;
-  overflow: hidden;
-}
-.door-cavity svg { width: 62%; max-height: 72%; fill: url(#silver); opacity: 0; transform: scale(.6); transition: opacity .4s .25s, transform .5s .25s cubic-bezier(.3,1.5,.5,1); }
+.cav { fill: url(#cavity); stroke: #8f8f9e; stroke-width: .25; }
+.cav-shadow { fill: none; stroke: #000; stroke-opacity: .45; stroke-width: 1.2; filter: blur(.5px); }
+.cav-gift { fill: url(#silver); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.6); transition: opacity .4s .25s, transform .5s .25s cubic-bezier(.3,1.5,.5,1); }
 
 .door-panel {
   position: absolute; inset: 0;
@@ -132,52 +133,27 @@ body {
   transform-style: preserve-3d;
   transition: transform .8s cubic-bezier(.25,.8,.25,1);
 }
-.door-front, .door-back {
-  position: absolute; inset: 0;
-  border-radius: .5cqw;
-  backface-visibility: hidden;
+.door-front, .door-back { backface-visibility: hidden; }
+.door-front { filter: drop-shadow(0 .12cqw .18cqw rgba(43,29,69,.28)); }
+.door-back { transform: rotateY(180deg); }
+.face { fill: url(#doorFace); stroke: url(#silver); stroke-width: .32; stroke-linejoin: round; }
+.hair { fill: none; stroke: #a9a9b8; stroke-width: .12; stroke-linejoin: round; }
+.back { fill: url(#doorBack); stroke: #a9a9b8; stroke-width: .25; }
+.num {
+  font-family: var(--serif); font-weight: 600; font-size: 3.1px;
+  fill: var(--plum); font-variant-numeric: lining-nums;
 }
-.door-front {
-  background: linear-gradient(160deg, #efe8fb 0%, var(--lav-door) 45%, var(--lav-door-2) 100%);
-  box-shadow:
-    0 0 0 .2cqw #b7b7c4,
-    inset 0 0 0 .45cqw #efe8fb,
-    inset 0 0 0 .58cqw #a9a9b8,
-    0 .25cqw .5cqw rgba(43,29,69,.22);
-  display: grid; place-items: center;
-}
-.door-num {
-  font-family: var(--serif); font-weight: 600;
-  font-size: clamp(.8rem, 3.3cqw, 1.9rem);
-  line-height: 1; color: var(--plum);
-  font-variant-numeric: lining-nums;
-  margin-right: .4cqw;
-}
-/* little silver knob */
-.door-front::after {
-  content: ""; position: absolute;
-  right: .7cqw; top: 50%; width: .75cqw; height: .75cqw; margin-top: -.375cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 20%, #cfcfda 45%, #7f7f8f 100%);
-  box-shadow: 0 .1cqw .2cqw rgba(0,0,0,.35);
-}
-.door-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(200deg, #f3f3f7, #c9c9d4);
-  box-shadow: inset 0 0 0 .2cqw #a9a9b8;
-}
+.pull { fill: url(#silver); stroke: #8f8f9e; stroke-width: .08; }
 
-.door:hover .door-panel { transform: rotateY(-8deg); }
-.door:active .door-panel { transform: rotateY(-14deg); }
+.door:hover .door-panel { transform: rotateY(-7deg); }
+.door:active .door-panel { transform: rotateY(-12deg); }
 .door.is-open { z-index: 2; }
 .door.is-open .door-panel { transform: rotateY(-112deg); }
-.door.is-open .door-cavity svg { opacity: 1; transform: scale(1); }
+.door.is-open .cav-gift { opacity: 1; transform: scale(1); }
 
 .door:focus-visible { outline: none; }
-.door:focus-visible .door-cavity,
-.door:focus-visible .door-front {
-  box-shadow: 0 0 0 .35cqw #fff, 0 0 0 .7cqw var(--plum);
-}
+.door:focus-visible .face,
+.door:focus-visible .cav { stroke: var(--plum); stroke-width: .7; }
 
 /* ---------- controls ---------- */
 .advent-controls {
@@ -229,7 +205,7 @@ body {
 .gift-close:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .door-panel, .door-cavity svg { transition: none; }
+  .star, .door-panel, .cav-gift { transition: none; }
   .window-snow, .gift[open] .gift-card { animation: none; }
   .door:hover .door-panel, .door:active .door-panel { transform: none; }
   .door.is-open .door-panel { transform: rotateY(-112deg); }
