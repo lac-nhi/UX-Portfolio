@@ -59,8 +59,38 @@ def centroid(p):
         (x1,y1),(x2,y2)=p[i],p[(i+1)%len(p)]
         f=x1*y2-x2*y1; cx+=(x1+x2)*f; cy+=(y1+y2)*f
     return cx/(6*A), cy/(6*A)
+def xspan(p,y):
+    xs=[]
+    for i in range(len(p)):
+        (x1,y1),(x2,y2)=p[i-1],p[i]
+        if (y1<=y<=y2 or y2<=y<=y1) and y1!=y2: xs.append(x1+(x2-x1)*(y-y1)/(y2-y1))
+    return (min(xs),max(xs)) if len(xs)>=2 else None
+def band(p,y0,y1):
+    lo,hi=-1e9,1e9
+    for k in range(13):
+        sp=xspan(p,y0+(y1-y0)*k/12)
+        if not sp: return None
+        lo,hi=max(lo,sp[0]),min(hi,sp[1])
+    return lo,hi
+# content sizes (star units): stacked = number over handle; row = number beside handle
+STACK=(3.6,4.6); ROW=(7.0,2.9); PAD=.2
+def anchor(p):
+    ys=[q[1] for q in p]; top,bot=min(ys),max(ys); mid=(top+bot)/2
+    for mode,(w,h) in (("s",STACK),("r",ROW),("c",(2.6,3.6))):
+        best=None
+        n=200
+        for k in range(n+1):
+            yc=top+h/2+PAD+(bot-top-h-2*PAD)*k/n
+            if yc-h/2<top or yc+h/2>bot: continue
+            b=band(p,yc-h/2-PAD,yc+h/2+PAD)
+            if not b or b[1]-b[0]<w+2*PAD: continue
+            score=(b[1]-b[0]) - 0.6*abs(yc-mid)
+            if best is None or score>best[0]: best=(score,(b[0]+b[1])/2,yc)
+        if best: return best[1],best[2],mode
+    raise SystemExit("no room in cell %s" % [(round(x,1),round(y,1)) for x,y in p])
+
 L,H=-50,150
-Y=dict(top=inner[0][1], a=17.2, b=24.4, ib=inner[1][1], w0=43.24, wm=52.24, w1=inner[3][1], bm=70.4, notch=inner[5][1])
+Y=dict(top=inner[0][1], a=19.2, b=25.2, ib=inner[1][1], w0=43.24, wm=52.24, w1=inner[3][1], bm=70.4, notch=inner[5][1])
 rects=[
  (L,Y['top'],H,Y['a']),
  (L,Y['a'],H,Y['b']),
@@ -91,7 +121,8 @@ for day,p in zip(DAYS,cells):
     c=centroid(p)
     hair=offset(p,0.75)
     rel=lambda pts:[[round(q[0]-bx,2),round(q[1]-by,2)] for q in pts]
-    data.append(dict(day=day,box=[round(bx,2),round(by,2),round(bw,2),round(bh,2)],poly=rel(p),hair=rel(hair),c=[round(c[0]-bx,2),round(c[1]-by,2)]))
+    ax,ay,mode=anchor(hair)
+    data.append(dict(day=day,box=[round(bx,2),round(by,2),round(bw,2),round(bh,2)],poly=rel(p),hair=rel(hair),c=[round(ax-bx,2),round(ay-by,2)],m=mode))
     print(day, len(p), [round(bx,1),round(by,1),round(bw,1),round(bh,1)])
 open("cells.js","w").write("var CELLS = "+json.dumps(data,separators=(',',':'))+";\nvar WINDOW_BOX = "+json.dumps([round(win[0][0],2),round(win[0][1],2),round(win[1][0]-win[0][0],2),round(win[2][1]-win[0][1],2)])+";\n")
 print(open("cells.js").read()[-120:])

@@ -24,6 +24,17 @@
   var dialog = document.getElementById('gift');
   var doors = [];
 
+  // A small silver bar handle: soft shadow, two mounting plates, a rounded bar and a highlight
+  function handle(x, y, k) {
+    return '<g class="pull" transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' +
+      '<rect class="pull-shadow" x="-1.55" y="-.05" width="3.4" height=".85" rx=".42"/>' +
+      '<rect class="pull-post" x="-1.62" y="-.52" width=".78" height="1.04" rx=".26"/>' +
+      '<rect class="pull-post" x=".84" y="-.52" width=".78" height="1.04" rx=".26"/>' +
+      '<rect class="pull-bar" x="-1.7" y="-.3" width="3.4" height=".6" rx=".3"/>' +
+      '<rect class="pull-shine" x="-1.3" y="-.22" width="2.6" height=".11" rx=".055"/>' +
+    '</g>';
+  }
+
   function pts(list) { return list.map(function (p) { return p.join(','); }).join(' '); }
 
   // Build doors in day order so keyboard focus goes 1 → 25
@@ -32,10 +43,12 @@
     var cx = cell.c[0], cy = cell.c[1];
     var vb = 'viewBox="0 0 ' + w + ' ' + h + '"';
     var shape = pts(cell.poly);
-    // number above a small silver pull; side by side on short drawers
-    var stacked = h >= 7.2;
-    var nx = stacked ? cx : cx - 1.3, ny = stacked ? cy - 0.9 : cy;
-    var px = stacked ? cx - 1.3 : cx + 0.5, py = stacked ? cy + 1.1 : cy - 0.35;
+    // Number + handle, centred on the drawer's visual centre (from _layout.py).
+    // s = number above handle, r = number beside handle, c = smaller stacked (tight corners)
+    var k = cell.m === 'c' ? 0.78 : 1;
+    var nx, ny, hx, hy;
+    if (cell.m === 'r') { nx = cx - 2.0; ny = cy; hx = cx + 1.75; hy = cy; }
+    else { nx = cx; ny = cy - 1.05 * k; hx = cx; hy = cy + 1.75 * k; }
     var g = Math.min(w, h) * 0.42;
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -55,8 +68,8 @@
         '<svg class="door-front" ' + vb + ' aria-hidden="true" focusable="false">' +
           '<polygon class="face hit" points="' + shape + '"/>' +
           '<polygon class="hair" points="' + pts(cell.hair) + '"/>' +
-          '<text class="num" x="' + nx + '" y="' + ny + '" text-anchor="middle" dominant-baseline="central">' + day + '</text>' +
-          '<rect class="pull" x="' + px + '" y="' + py + '" width="2.6" height=".7" rx=".35"/>' +
+          '<text class="num" x="' + nx + '" y="' + ny + '" text-anchor="middle" dominant-baseline="central"' + (k < 1 ? ' style="font-size:' + (3.1 * k) + 'px"' : '') + '>' + day + '</text>' +
+          handle(hx, hy, k) +
         '</svg>' +
         '<svg class="door-back" ' + vb + ' aria-hidden="true" focusable="false"><polygon class="back" points="' + shape + '"/></svg>' +
       '</span>';

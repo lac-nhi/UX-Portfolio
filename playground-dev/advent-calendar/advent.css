@@ -143,7 +143,10 @@ body {
   font-family: var(--serif); font-weight: 600; font-size: 3.1px;
   fill: var(--plum); font-variant-numeric: lining-nums;
 }
-.pull { fill: url(#silver); stroke: #8f8f9e; stroke-width: .08; }
+.pull-shadow { fill: #2b1d45; opacity: .32; filter: url(#pullBlur); }
+.pull-post { fill: url(#pullPost); stroke: #7d7d8c; stroke-width: .05; }
+.pull-bar { fill: url(#pullBar); stroke: #7d7d8c; stroke-width: .06; }
+.pull-shine { fill: #fff; opacity: .9; }
 
 .door:hover .door-panel { transform: rotateY(-7deg); }
 .door:active .door-panel { transform: rotateY(-12deg); }
