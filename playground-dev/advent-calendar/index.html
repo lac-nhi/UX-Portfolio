@@ -92,12 +92,12 @@
             </pattern>
             <!-- foil stamping: a light edge on top, a soft shadow below, so the silver art looks pressed into the drawer -->
             <filter id="foil-stamp" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
-              <feOffset in="SourceAlpha" dx=".07" dy=".13" result="o1"/>
-              <feGaussianBlur in="o1" stdDeviation=".05" result="b1"/>
-              <feFlood flood-color="#2b1d45" flood-opacity=".42"/>
+              <feOffset in="SourceAlpha" dx=".04" dy=".08" result="o1"/>
+              <feGaussianBlur in="o1" stdDeviation=".035" result="b1"/>
+              <feFlood flood-color="#2b1d45" flood-opacity=".5"/>
               <feComposite in2="b1" operator="in" result="shade"/>
-              <feOffset in="SourceAlpha" dx="-.05" dy="-.07" result="o2"/>
-              <feFlood flood-color="#ffffff" flood-opacity=".95"/>
+              <feOffset in="SourceAlpha" dx="-.03" dy="-.04" result="o2"/>
+              <feFlood flood-color="#ffffff" flood-opacity=".9"/>
               <feComposite in2="o2" operator="in" result="light"/>
               <feMerge><feMergeNode in="shade"/><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
@@ -108,6 +108,39 @@
               <feComposite in2="o" operator="in" result="light"/>
               <feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
+            <!-- silver foil: bands of light and dark that slide as the light moves (advent.js shifts it) -->
+            <linearGradient id="foil" x1="0" y1="0" x2=".55" y2=".42" spreadMethod="reflect">
+              <stop offset="0" stop-color="#f6f6fa"/>
+              <stop offset=".2" stop-color="#9696aa"/>
+              <stop offset=".38" stop-color="#e2e2ea"/>
+              <stop offset=".58" stop-color="#6c6c82"/>
+              <stop offset=".78" stop-color="#d2d2dc"/>
+              <stop offset="1" stop-color="#84849a"/>
+            </linearGradient>
+            <radialGradient id="pearl" cx=".36" cy=".3" r=".75">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".35" stop-color="#f6f2fc"/>
+              <stop offset=".75" stop-color="#cfc4e6"/>
+              <stop offset="1" stop-color="#9c8dc0"/>
+            </radialGradient>
+            <linearGradient id="rimMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".12" stop-color="#c9c9d6"/>
+              <stop offset=".24" stop-color="#f6f6fa"/>
+              <stop offset=".4" stop-color="#9a9aab"/>
+              <stop offset=".52" stop-color="#ededf3"/>
+              <stop offset=".68" stop-color="#8a8a9c"/>
+              <stop offset=".82" stop-color="#dcdce6"/>
+              <stop offset="1" stop-color="#a6a6b6"/>
+            </linearGradient>
+            <!-- fine paper grain for the soft-touch finish -->
+            <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="5" numOctaves="2" seed="7"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 .17  0 0 0 0 .11  0 0 0 0 .27  0 0 0 .5 -.19"/>
+              <feComposite in2="SourceAlpha" operator="in"/>
+            </filter>
+            <filter id="ao-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
+            <clipPath id="well-clip"><polygon points="50.00,8.86 65.68,31.42 91.98,39.36 75.36,61.24 75.95,88.71 50.00,79.67 24.05,88.71 24.64,61.24 8.02,39.36 34.32,31.42"/></clipPath>
             <radialGradient id="cavity" cx=".5" cy=".45" r=".75">
               <stop offset="0" stop-color="#5a4682"/>
               <stop offset="1" stop-color="#33244f"/>
@@ -138,6 +171,7 @@
           <g id="star-depth"></g>
           <!-- silver piping + face -->
           <polygon class="star-rim" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <polygon class="star-key" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
           <polygon class="star-face" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
           <polygon class="star-sheen" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
           <!-- pearl beading around the frame -->
@@ -180,6 +214,14 @@
         </div>
 
         <!-- doors are added by advent.js -->
+
+        <!-- on top of the closed drawers: the shadow the frame casts into the recess, and paper grain -->
+        <svg class="star-overlay" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+          <g clip-path="url(#well-clip)">
+            <polygon class="well-ao" transform="translate(.55 .8)" filter="url(#ao-blur)" points="50.00,8.86 65.68,31.42 91.98,39.36 75.36,61.24 75.95,88.71 50.00,79.67 24.05,88.71 24.64,61.24 8.02,39.36 34.32,31.42"/>
+            <rect class="well-grain" x="6" y="7" width="88" height="84" filter="url(#grain)"/>
+          </g>
+        </svg>
       </div>
       </div>
     </div>

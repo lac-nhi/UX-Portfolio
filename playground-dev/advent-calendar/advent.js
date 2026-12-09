@@ -237,11 +237,17 @@
       return { x: fx(a.x), y: a.y, s: a.s, flip: !a.flip };
     }) };
   });
-  function drawArts(P) {
-    if (!P.art) return '';
-    return P.arts.map(function (a) {
-      return '<g class="art" transform="translate(' + a.x + ' ' + a.y + ') scale(' + (a.flip ? -a.s : a.s) + ' ' + a.s + ')">' + P.art.draw() + '</g>';
+  // The drawings are stamped in silver foil: the artwork is used as a mask over a banded metallic
+  // gradient (#foil) that slides as the light moves, and an emboss filter presses it into the box.
+  function drawArts(P, day, w, h) {
+    if (!P.art || !P.arts.length) return '';
+    var inner = P.arts.map(function (a) {
+      return '<g transform="translate(' + a.x + ' ' + a.y + ') scale(' + (a.flip ? -a.s : a.s) + ' ' + a.s + ')">' + P.art.draw() + '</g>';
     }).join('');
+    if (inner.indexOf('currentColor') < 0) return '<g class="art">' + inner + '</g>';   // older, pre-coloured art
+    return '<mask id="art-' + day + '" maskUnits="userSpaceOnUse" x="-1" y="-1" width="' + (w + 2) + '" height="' + (h + 2) + '">' +
+        '<g color="#fff" style="color:#fff">' + inner + '</g></mask>' +
+      '<g class="art"><rect class="foil" x="0" y="0" width="' + w + '" height="' + h + '" mask="url(#art-' + day + ')"/></g>';
   }
 
   // ---------- build the drawers ----------
@@ -276,7 +282,9 @@
         // the hole in the star + the inside of the drawer (seen through the notch when closed)
         '<polygon class="drawer-walls hit" points="' + pts(cell.poly) + '"/>' +
         '<polygon class="drawer-inside hit" points="' + pts(inner) + '"/>' +
-        '<svg class="drawer-gift" x="' + (c[0] - gs / 2) + '" y="' + (top + .6) + '" width="' + gs + '" height="' + gs + '" viewBox="0 0 24 24"><path d="' + GIFT_PATH + '"/></svg>' +
+        (window.GIFT_ART
+          ? '<svg class="drawer-gift" x="' + (c[0] - gs / 2) + '" y="' + (top + .35) + '" width="' + gs + '" height="' + gs + '" viewBox="0 0 ' + GIFT_ART.w + ' ' + GIFT_ART.h + '">' + GIFT_ART.draw() + '</svg>'
+          : '<svg class="drawer-gift drawer-gift-icon" x="' + (c[0] - gs / 2) + '" y="' + (top + .6) + '" width="' + gs + '" height="' + gs + '" viewBox="0 0 24 24"><path d="' + GIFT_PATH + '"/></svg>') +
         // the drawer front
         '<g class="drawer-front" mask="url(#' + mask + ')">' +
           '<polygon class="face hit" points="' + pts(cell.poly) + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
@@ -286,7 +294,7 @@
             '<polygon class="bevel-lo" transform="translate(-.24 -.24)" points="' + pts(cell.poly) + '"/>' +
           '</g>' +
           (notch ? '<circle class="notch-rim" clip-path="url(#face-' + day + ')" cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '"/>' : '') +
-          '<g clip-path="url(#face-' + day + ')">' + drawArts(P) +
+          '<g clip-path="url(#face-' + day + ')">' + drawArts(P, day, w, h) +
             '<g transform="translate(' + P.nx + ' ' + P.ny + ')">' + numeral(day) + '</g></g>' +
         '</g>' +
       '</svg>';
@@ -356,6 +364,25 @@
         '" fill="' + mix(DARK, LIGHTC, lit) + '" stroke="' + mix(DARK, LIGHTC, lit) + '" stroke-width=".05"/>';
     }
     g.innerHTML = html;
+  })();
+
+  // real pearls along the frame (each one shaded as a little sphere)
+  (function () {
+    var ns = 'http://www.w3.org/2000/svg', path = document.querySelector('.star-pearls');
+    var P = path.getAttribute('points').trim().split(/\s+/).map(function (q) { return q.split(',').map(Number); });
+    var per = 0, i;
+    for (i = 0; i < P.length; i++) per += Math.hypot(P[(i + 1) % P.length][0] - P[i][0], P[(i + 1) % P.length][1] - P[i][1]);
+    var count = Math.round(per / 1.5), step = per / count, html = '', d = 0, seg = 0, acc = 0;
+    for (var k = 0; k < count; k++) {
+      var target = k * step;
+      while (true) {
+        var A = P[seg % P.length], B = P[(seg + 1) % P.length], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        if (acc + L >= target) { var t = (target - acc) / L; html += '<circle cx="' + (A[0] + (B[0] - A[0]) * t).toFixed(2) + '" cy="' + (A[1] + (B[1] - A[1]) * t).toFixed(2) + '" r=".4"/>'; break; }
+        acc += L; seg++;
+      }
+    }
+    var g = document.createElementNS(ns, 'g'); g.setAttribute('class', 'pearls'); g.innerHTML = html;
+    path.parentNode.insertBefore(g, path.nextSibling);
   })();
 
   // the very tip of the star: a silver finial with a small star, instead of a drawer
@@ -456,6 +483,7 @@
     var r = stage.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width - .5;
     var y = (e.clientY - r.top) / r.height - .5;
+    foilTo(x);
     star.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
     star.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
   });
@@ -533,4 +561,14 @@
   }, true);
   window.addEventListener('resize', function () { apply(); });
   apply();
+
+  // the foil catches the light: its bright bands slide a little as the pointer (the "light") moves
+  var foilGrad = document.getElementById('foil'), foilRaf = 0;
+  function foilTo(x) {
+    if (!foilGrad || foilRaf) return;
+    foilRaf = requestAnimationFrame(function () {
+      foilRaf = 0;
+      foilGrad.setAttribute('gradientTransform', 'translate(' + (x * .45).toFixed(3) + ' 0)');
+    });
+  }
 })();
