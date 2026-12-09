@@ -318,12 +318,12 @@
     tx = Math.min(0, Math.max(w - w * scale, tx));
     ty = Math.min(0, Math.max(h - h * scale, ty));
   }
-  function apply(animate) {
+  function apply() {
     clampPan();
-    zoomEl.classList.toggle('is-animating', !!animate && !reduceMotion.matches);
     zoomEl.style.setProperty('--s', scale);
-    zoomEl.style.setProperty('--tx', tx + 'px');
-    zoomEl.style.setProperty('--ty', ty + 'px');
+    // whole pixels keep edges crisp (no half-pixel blur)
+    zoomEl.style.setProperty('--tx', Math.round(tx) + 'px');
+    zoomEl.style.setProperty('--ty', Math.round(ty) + 'px');
     stage.classList.toggle('is-zoomed', scale > 1);
     levelEl.textContent = Math.round(scale * 100) + '%';
     btnOut.disabled = btnReset.disabled = scale <= MIN;
@@ -331,12 +331,12 @@
     if (scale > 1) { star.style.setProperty('--ry', '0deg'); star.style.setProperty('--rx', '0deg'); }
   }
   // zoom so the point (px, py) inside the stage stays under the cursor
-  function zoomTo(next, px, py, animate) {
+  function zoomTo(next, px, py) {
     next = Math.min(MAX, Math.max(MIN, next));
     tx = px - (px - tx) * (next / scale);
     ty = py - (py - ty) * (next / scale);
     scale = next;
-    apply(animate);
+    apply();
   }
   stage.addEventListener('wheel', function (e) {
     var zoomingOut = e.deltaY > 0;
@@ -345,13 +345,13 @@
     e.preventDefault();
     var r = stage.getBoundingClientRect();
     var step = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025));
-    zoomTo(scale * step, e.clientX - r.left, e.clientY - r.top, false);
+    zoomTo(scale * step, e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 
   function centre() { return [stage.clientWidth / 2, stage.clientHeight / 2]; }
-  btnIn.addEventListener('click', function () { var c = centre(); zoomTo(scale * 1.5, c[0], c[1], true); });
-  btnOut.addEventListener('click', function () { var c = centre(); zoomTo(scale / 1.5, c[0], c[1], true); });
-  btnReset.addEventListener('click', function () { scale = 1; tx = ty = 0; apply(true); });
+  btnIn.addEventListener('click', function () { var c = centre(); zoomTo(scale * 1.5, c[0], c[1]); });
+  btnOut.addEventListener('click', function () { var c = centre(); zoomTo(scale / 1.5, c[0], c[1]); });
+  btnReset.addEventListener('click', function () { scale = 1; tx = ty = 0; apply(); });
 
   // drag to pan while zoomed in; a drag doesn't count as a click on a door
   var drag = null, dragged = false;
@@ -366,7 +366,7 @@
     if (!dragged && Math.hypot(dx, dy) < 5) return;
     if (!dragged) { dragged = true; stage.setPointerCapture(e.pointerId); stage.classList.add('is-panning'); }
     tx = drag.tx + dx; ty = drag.ty + dy;
-    apply(false);
+    apply();
   });
   function endDrag() { drag = null; stage.classList.remove('is-panning'); }
   stage.addEventListener('pointerup', endDrag);
@@ -374,6 +374,6 @@
   stage.addEventListener('click', function (e) {
     if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
   }, true);
-  window.addEventListener('resize', function () { apply(false); });
-  apply(false);
+  window.addEventListener('resize', function () { apply(); });
+  apply();
 })();

@@ -164,11 +164,17 @@ body {
 .door.is-open:focus-visible .cav { stroke: var(--plum); stroke-width: .5; }
 
 /* ---------- zoom ---------- */
-.stage { position: relative; touch-action: pan-y pinch-zoom; }
+.stage { position: relative; aspect-ratio: 100 / 96; touch-action: pan-y pinch-zoom; }
 .stage.is-zoomed { overflow: hidden; border-radius: 24px; cursor: grab; touch-action: none; }
 .stage.is-panning { cursor: grabbing; }
-.zoom { perspective: 1600px; transform-origin: 0 0; transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1)); }
-.zoom.is-animating { transition: transform .25s ease-out; }
+/* Zoom re-lays the star out at the bigger size (width), instead of stretching a picture of it
+   with scale(), so every vector shape is redrawn sharp at any zoom level. */
+.zoom {
+  position: absolute; top: 0; left: 0;
+  width: calc(100% * var(--s, 1));
+  perspective: 1600px;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+}
 .zoom-controls {
   display: flex; align-items: center; gap: .5rem; margin-top: 1rem;
 }

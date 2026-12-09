@@ -28,6 +28,27 @@
 
     <article class="pg-entry">
       <header>
+        <h2>Round 6 · Sharp at every zoom level</h2>
+        <time datetime="2026-12-08">Dec 8, 2026</time>
+      </header>
+      <h3>Your feedback</h3>
+      <ul>
+        <li>"Make sure it is still high resolution when the viewer zooms in."</li>
+      </ul>
+      <h3>What changed</h3>
+      <ul>
+        <li><strong>The cause:</strong> zoom used to stretch the star with a CSS scale. Browsers, Safari especially, can keep the original-size image of the star and stretch it, which looks soft or blurry.</li>
+        <li><strong>The fix:</strong> zooming now redraws the star at the bigger size. At 400% the star is laid out about 3,300px wide, instead of an 830px image stretched four times.</li>
+        <li><strong>Why it stays sharp:</strong> every part of the star is a vector shape sized relative to the star itself, so all of it is redrawn crisply at any zoom. That includes the doors, prints, badges, handles, accents and window.</li>
+        <li><strong>Panning:</strong> the view moves in whole pixels, so edges never land on half a pixel and go soft.</li>
+      </ul>
+      <div class="pg-shots">
+        <figure><img src="shots/round6-zoom-400.jpg" alt="Calendar at 400 percent zoom showing crisp door edges, prints and numbers, with door 9 open"><figcaption>400% zoom, actual pixels</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="pg-entry">
+      <header>
         <h2>Round 5 · Zoom, and doors that close</h2>
         <time datetime="2026-12-08">Dec 8, 2026</time>
       </header>
