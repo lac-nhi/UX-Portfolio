@@ -60,8 +60,77 @@
 
   /* ---------------------------------------------------------------- Audio */
   function makeAudio(startOn) {
-    var ctx = null, master = null, noise = null, on = startOn, dead = false;
-    var lastT = {};
+    // Sounds are synthesized to match measurements taken from the reference video's soundtrack:
+    //  - shell cracking: 35-60 clicks a second while squeezing, about 11-16 ms apart, each only 4-6 ms long,
+    //    bright (most energy 1.2-10 kHz, almost nothing under 600 Hz), loudness varying about 10x click to click
+    //  - squishing: the same crinkle but softer and continuous, grains 10-20 ms long, with a damp
+    //    300-1200 Hz body underneath. Nothing in either sound is pitched, so no oscillators are used.
+    var ctx = null, master = null, on = startOn, dead = false;
+    var bank = null, lastT = {};
+
+    function biq(d, type, f, q, sr) {          // in-place biquad (RBJ cookbook)
+      var w = TAU * Math.min(f, sr * 0.45) / sr, cs = Math.cos(w), al = Math.sin(w) / (2 * q);
+      var b0, b1, b2, a0 = 1 + al, a1 = -2 * cs, a2 = 1 - al;
+      if (type === 'hp') { b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = b0; }
+      else if (type === 'lp') { b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = b0; }
+      else { b0 = al; b1 = 0; b2 = -al; }
+      b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+      var x1 = 0, x2 = 0, y1 = 0, y2 = 0, i, x, y;
+      for (i = 0; i < d.length; i++) { x = d[i]; y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; d[i] = y; }
+    }
+    function finish(d, sr, fade) {
+      var i, pk = 0, nf = Math.min(d.length, Math.floor(sr * fade));
+      for (i = 0; i < nf; i++) d[d.length - 1 - i] *= i / nf;
+      for (i = 0; i < d.length; i++) if (Math.abs(d[i]) > pk) pk = Math.abs(d[i]);
+      if (pk > 0) for (i = 0; i < d.length; i++) d[i] /= pk;
+    }
+    // One brittle fracture: two to four micro-snaps inside the first couple of milliseconds, then a short tail
+    function mkClick(sr, o) {
+      var n = Math.ceil(sr * o.len), d = new Float32Array(n), i, j, ns = 2 + Math.floor(Math.random() * 3), st = [], sa = [];
+      for (j = 0; j < ns; j++) { st.push(j ? Math.random() * o.spread * sr : 0); sa.push(j ? rnd(0.35, 1) : 1); }
+      var tau = o.tau * sr;
+      for (i = 0; i < n; i++) {
+        var e = 0;
+        for (j = 0; j < ns; j++) if (i >= st[j]) { var v = sa[j] * Math.exp(-(i - st[j]) / tau); if (v > e) e = v; }
+        d[i] = (Math.random() * 2 - 1) * e;
+      }
+      var body = new Float32Array(d);
+      biq(body, 'bp', o.fc, 1.3, sr);
+      biq(d, 'hp', o.hp, 0.7, sr);
+      for (i = 0; i < n; i++) d[i] += body[i] * o.res;
+      if (o.lp) biq(d, 'lp', o.lp, 0.7, sr);
+      finish(d, sr, 0.001);
+      return d;
+    }
+    // Damp, sticky body of a press into soft clay: band-limited noise, lumpy rather than a smooth whoosh
+    function mkSquish(sr, o) {
+      var n = Math.ceil(sr * o.len), d = new Float32Array(n), i, k, m = new Float32Array(n);
+      for (k = 0; k < o.lumps; k++) {
+        var c = Math.pow(Math.random(), 0.8) * n * 0.8, wdt = rnd(0.006, 0.022) * sr, a = rnd(0.3, 1);
+        for (i = Math.max(0, Math.floor(c - wdt * 3)); i < Math.min(n, c + wdt * 3); i++) { var z = (i - c) / wdt; m[i] += a * Math.exp(-z * z); }
+      }
+      for (i = 0; i < n; i++) {
+        var t = i / n, env = Math.min(1, t / o.att) * Math.pow(1 - t, 1.6);
+        d[i] = (Math.random() * 2 - 1) * env * (0.25 + m[i]);
+      }
+      biq(d, 'hp', o.hp, 0.8, sr); biq(d, 'lp', o.lp, 0.8, sr); biq(d, 'lp', o.lp * 1.6, 0.7, sr);
+      finish(d, sr, 0.01);
+      return d;
+    }
+    function toBuf(d) {
+      var b = ctx.createBuffer(1, d.length, ctx.sampleRate);
+      b.getChannelData(0).set(d);
+      return b;
+    }
+    function build() {
+      var sr = ctx.sampleRate, i;
+      bank = { crack: [], crunch: [], grain: [], squish: [], peel: [] };
+      for (i = 0; i < 18; i++) bank.crack.push(toBuf(mkClick(sr, { len: 0.03, tau: rnd(0.0016, 0.0034), spread: 0.002, hp: rnd(420, 950), fc: rnd(1800, 4400), res: rnd(1.0, 2.2), lp: rnd(7000, 10000) })));
+      for (i = 0; i < 8; i++) bank.crunch.push(toBuf(mkClick(sr, { len: 0.09, tau: rnd(0.006, 0.014), spread: 0.006, hp: rnd(380, 700), fc: rnd(1100, 2400), res: rnd(1.2, 2.2) })));
+      for (i = 0; i < 14; i++) bank.grain.push(toBuf(mkClick(sr, { len: 0.06, tau: rnd(0.004, 0.008), spread: 0.004, hp: rnd(420, 900), fc: rnd(1500, 4000), res: rnd(0.8, 1.8), lp: rnd(6500, 9500) })));
+      for (i = 0; i < 5; i++) bank.squish.push(toBuf(mkSquish(sr, { len: rnd(0.24, 0.36), att: 0.14, lumps: 16, hp: rnd(240, 340), lp: rnd(900, 1300) })));
+      for (i = 0; i < 4; i++) bank.peel.push(toBuf(mkSquish(sr, { len: rnd(0.1, 0.16), att: 0.3, lumps: 9, hp: rnd(380, 520), lp: rnd(1300, 1900) })));
+    }
 
     function unlock() {           // call only from a user gesture
       if (dead || !on) return;
@@ -71,14 +140,11 @@
           if (!AC) { dead = true; return; }
           ctx = new AC();
           master = ctx.createGain();
-          master.gain.value = 0.55;
+          master.gain.value = 0.6;
           var comp = ctx.createDynamicsCompressor();
           master.connect(comp);
           comp.connect(ctx.destination);
-          var len = Math.floor(ctx.sampleRate * 1.5);
-          noise = ctx.createBuffer(1, len, ctx.sampleRate);
-          var d = noise.getChannelData(0);
-          for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          build();
         } catch (e) { ctx = null; dead = true; return; }
       }
       try {
@@ -88,53 +154,33 @@
         }
       } catch (e2) {}
     }
-    function ready() { return (ctx && on && !dead) ? ctx : null; }
+    function ready() { return (ctx && on && !dead && bank) ? ctx : null; }
     function limit(name, gap) {
       var t = ctx.currentTime;
       if (lastT[name] && t - lastT[name] < gap) return false;
       lastT[name] = t; return true;
     }
-    function burst(t, o) {
+    function play(list, t, gain, rate) {
+      if (gain < 0.004) return;
       try {
         var s = ctx.createBufferSource();
-        s.buffer = noise; s.loop = true;
-        s.playbackRate.value = o.rate || 1;
-        var f = ctx.createBiquadFilter();
-        f.type = o.type || 'bandpass';
-        f.frequency.setValueAtTime(o.f0, t);
-        if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
-        f.Q.value = o.q || 1;
+        s.buffer = list[Math.floor(Math.random() * list.length)];
+        s.playbackRate.value = rate || 1;
         var g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(o.gain, t + (o.att || 0.001));
-        g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
-        s.connect(f); f.connect(g); g.connect(master);
-        s.start(t, Math.random());
-        s.stop(t + o.dur + 0.03);
-      } catch (e) {}
-    }
-    function tone(t, o) {
-      try {
-        var s = ctx.createOscillator();
-        s.type = o.type || 'sine';
-        s.frequency.setValueAtTime(o.f0, t);
-        if (o.f1) s.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
-        var g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(o.gain, t + (o.att || 0.002));
-        g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+        g.gain.value = gain;
         s.connect(g); g.connect(master);
-        s.start(t); s.stop(t + o.dur + 0.03);
+        s.start(t);
       } catch (e) {}
     }
-    function click(t, k) {         // one papery shell click
-      var r = Math.random();
-      if (r < 0.7) {
-        burst(t, { type: 'highpass', f0: rnd(3400, 8200), q: 0.8, dur: rnd(0.004, 0.014), gain: rnd(0.05, 0.13) * k });
-      } else {
-        burst(t, { type: 'bandpass', f0: rnd(1700, 3300), q: 2.6, dur: rnd(0.014, 0.034), gain: rnd(0.06, 0.12) * k });
+    // A run of clicks with the spacing and loudness spread measured in the video
+    function cloud(list, t0, dur, mean, gain, taper, max) {
+      var t = t0, c = 0;
+      while (t < t0 + dur && c < max) {
+        var k = taper ? 1 - 0.7 * (t - t0) / dur : 1;
+        play(list, t, gain * k * Math.pow(10, -Math.random() * 1.0), rnd(0.8, 1.3));
+        t += clamp(-Math.log(1 - Math.random() * 0.999) * mean, 0.002, 0.055);
+        c++;
       }
-      if (Math.random() < 0.3) tone(t, { type: 'triangle', f0: rnd(2600, 5200), f1: rnd(1400, 2000), dur: 0.007, gain: 0.028 * k, att: 0.0005 });
     }
 
     return {
@@ -142,65 +188,59 @@
       isOn: function () { return on; },
       setOn: function (b) {
         on = b;
-        if (ctx && master) { try { master.gain.setTargetAtTime(b ? 0.55 : 0, ctx.currentTime, 0.02); } catch (e) {} }
+        if (ctx && master) { try { master.gain.setTargetAtTime(b ? 0.6 : 0, ctx.currentTime, 0.02); } catch (e) {} }
       },
-      // many tiny overlapping clicks, like crushing a thin candy shell
+      // squeezing the shell: one bigger fracture, then a dense run of tiny brittle clicks
       crackle: function (k, n) {
-        if (!ready() || !limit('cr', 0.03)) return;
-        var t = ctx.currentTime + 0.004, i;
-        burst(t, { type: 'bandpass', f0: rnd(1300, 2100), q: 1.4, dur: rnd(0.03, 0.06), gain: 0.07 * k });
-        for (i = 0; i < n; i++) { click(t, k); t += rnd(0.004, 0.03); }
+        if (!ready() || !limit('cr', 0.09)) return;
+        var t = ctx.currentTime + 0.004, dur = clamp(0.06 + n * 0.03, 0.12, 0.55);
+        play(bank.crunch, t, 0.85 * k, rnd(0.85, 1.2));
+        if (n > 8) play(bank.crunch, t + rnd(0.03, 0.09), 0.55 * k, rnd(0.9, 1.3));
+        cloud(bank.crack, t + 0.002, dur, 0.017, 0.8 * k, true, 40);
       },
       tick: function (k) {
         if (!ready() || !limit('tk', 0.035)) return;
-        click(ctx.currentTime + 0.003, k);
+        play(bank.crack, ctx.currentTime + 0.003, 0.5 * k, rnd(0.85, 1.25));
       },
-      land: function () {
+      land: function () {          // a flake or crumb landing on the table
         if (!ready() || !limit('ld', 0.05)) return;
-        var t = ctx.currentTime + 0.002;
-        burst(t, { type: 'highpass', f0: rnd(4800, 7600), q: 0.7, dur: 0.007, gain: 0.03 });
-        if (Math.random() < 0.5) tone(t, { f0: rnd(3400, 6200), dur: rnd(0.05, 0.09), gain: 0.012, att: 0.001 });
+        play(bank.crack, ctx.currentTime + 0.002, rnd(0.03, 0.08), rnd(1.1, 1.5));
       },
-      // soft, low, wet press
-      squelch: function (depth) {
+      // pressing into the soft clay: damp body, plus the loose flakes crinkling for as long as some remain (grit 0..1)
+      squelch: function (depth, grit) {
         if (!ready() || !limit('sq', 0.09)) return;
-        var t = ctx.currentTime + 0.004, k = 0.6 + 0.4 * depth;
-        burst(t, { type: 'bandpass', f0: rnd(520, 760), f1: 190, q: 5, dur: 0.26, att: 0.035, gain: 0.15 * k });
-        burst(t, { type: 'lowpass', f0: 420, f1: 140, q: 1, dur: 0.3, att: 0.04, gain: 0.11 * k });
-        tone(t, { f0: 92, f1: 58, dur: 0.16, gain: 0.09 * k, att: 0.012 });
-        tone(t + rnd(0.05, 0.11), { f0: rnd(300, 480), f1: rnd(620, 820), dur: 0.05, gain: 0.026, att: 0.006 });
-        if (Math.random() < 0.6) tone(t + rnd(0.13, 0.22), { f0: rnd(360, 520), f1: rnd(700, 900), dur: 0.045, gain: 0.02, att: 0.006 });
+        var t = ctx.currentTime + 0.004, k = 0.6 + 0.4 * depth, gr = grit === undefined ? 1 : grit;
+        play(bank.squish, t, 0.2 * k, rnd(0.85, 1.15));
+        cloud(bank.grain, t + 0.01, 0.25 + 0.15 * depth, 0.017 + 0.02 * (1 - gr), (0.05 + 0.5 * gr) * k, true, 30);
+        if (gr > 0.5 && Math.random() < 0.6) play(bank.crunch, t + rnd(0.02, 0.08), 0.3 * k * gr, rnd(1, 1.3));
       },
-      // sticky putty grain while pulling; pitch follows stretch, level follows speed
-      stretch: function (speed, e) {
+      // pulling the clay: a soft sticky drag whose crinkle follows how fast you pull
+      stretch: function (speed, e, grit) {
         if (!ready() || !limit('st', 0.075)) return;
-        var t = ctx.currentTime + 0.004, f = 300 + 400 * Math.min(2.2, e) + rnd(0, 90);
-        burst(t, { type: 'bandpass', f0: f, f1: f * 1.3, q: 7, dur: rnd(0.09, 0.15), att: 0.03, gain: 0.03 + 0.06 * speed });
-        if (Math.random() < 0.35) burst(t + rnd(0.01, 0.06), { type: 'bandpass', f0: rnd(900, 1700), q: 9, dur: 0.012, gain: 0.03 });
+        var t = ctx.currentTime + 0.004, gr = grit === undefined ? 1 : grit;
+        play(bank.peel, t, 0.04 + 0.08 * speed, rnd(0.8, 1.1) + 0.12 * Math.min(2, e));
+        cloud(bank.grain, t, 0.085, 0.024 - 0.008 * speed + 0.015 * (1 - gr), (0.04 + 0.4 * speed) * (0.2 + 0.8 * gr), false, 8);
       },
-      recoil: function (e) {
+      recoil: function (e, grit) {
         if (!ready() || !limit('rc', 0.1)) return;
-        var t = ctx.currentTime + 0.004, k = Math.min(1, e), i;
-        burst(t, { type: 'bandpass', f0: 720, f1: 220, q: 5, dur: 0.3, att: 0.02, gain: 0.07 + 0.06 * k });
-        tone(t + 0.03, { f0: 150, f1: 70, dur: 0.18, gain: 0.05 + 0.05 * k, att: 0.01 });
-        for (i = 0; i < 3; i++) burst(t + rnd(0.0, 0.14), { type: 'bandpass', f0: rnd(800, 1500), q: 9, dur: 0.013, gain: 0.03 });
+        var t = ctx.currentTime + 0.004, k = Math.min(1, e), gr = grit === undefined ? 1 : grit;
+        play(bank.squish, t, 0.12 + 0.1 * k, rnd(0.75, 0.95));
+        cloud(bank.grain, t + 0.02, 0.18, 0.02, (0.04 + 0.35 * gr) * (0.5 + 0.5 * k), true, 12);
       },
-      pop: function () {
+      pop: function () {            // the stretched sheet tears
         if (!ready() || !limit('pp', 0.12)) return;
         var t = ctx.currentTime + 0.003;
-        tone(t, { f0: rnd(240, 320), f1: rnd(520, 640), dur: 0.05, gain: 0.035, att: 0.004 });
+        play(bank.peel, t, 0.2, rnd(1.2, 1.5));
+        play(bank.grain, t + 0.01, 0.12, rnd(0.7, 0.9));
       },
-      seal: function () {
+      seal: function () {           // fresh shell: a short, soft settling rustle
         if (!ready()) return;
-        var t = ctx.currentTime + 0.004;
-        burst(t, { type: 'lowpass', f0: 500, f1: 2600, q: 1, dur: 0.5, att: 0.2, gain: 0.05 });
-        tone(t, { f0: 330, f1: 660, dur: 0.3, gain: 0.022, att: 0.05 });
-        tone(t + 0.22, { f0: 1320, dur: 0.4, gain: 0.01, att: 0.01 });
+        cloud(bank.grain, ctx.currentTime + 0.01, 0.3, 0.03, 0.05, true, 12);
       },
       close: function () {
         dead = true;
         try { if (ctx && ctx.close) { var p = ctx.close(); if (p && p.then) p.then(null, function () {}); } } catch (e) {}
-        ctx = null;
+        ctx = null; bank = null;
       }
     };
   }
@@ -1012,6 +1052,11 @@
     }
 
     /* ---------- UI text ---------- */
+    function grit() {                 // how much loose shell is still on the clay, 0..1
+      var n = 0, i;
+      for (i = 0; i < flakes.length; i++) if (!flakes[i].gone && flakes[i].stage < 3) n++;
+      return flakes.length ? n / flakes.length : 0;
+    }
     function setHint(t) { if (hint.textContent !== t) hint.textContent = t; }
     function say(t) { live.textContent = t; }
     function refreshUI() {
@@ -1144,13 +1189,13 @@
           dentX = x; dentY = y;
           depV += 4;
           work += 0.6; applyWork();
-          audio.squelch(0.7);
+          audio.squelch(0.7, grit());
         } else if (secondary == null && pointers[primary]) {
           var pf = pointers[primary].fd;
           pf.two = true; pf.a2x = gx; pf.a2y = gy; pf.dax = 0; pf.day = 0;
           updateField(pf);
           p.role = 'anchor'; p.fd = pf; secondary = id;
-          audio.squelch(0.4);
+          audio.squelch(0.4, grit());
         } else return false;
       }
       pointers[id] = p; heldCount++;
@@ -1173,12 +1218,12 @@
         updateField(fd);
         dentX = cx + fd.gx + fd.dx; dentY = cy + fd.gy + fd.dy;
         work += dd / R * 0.45; applyWork();
-        if (dd > 0.5) audio.stretch(clamp(dd / 14, 0, 1), fd.e);
+        if (dd > 0.5) audio.stretch(clamp(dd / 14, 0, 1), fd.e, grit());
       } else if (p.role === 'anchor') {
         p.fd.dax = x - p.sx; p.fd.day = y - p.sy;
         updateField(p.fd);
         work += dd / R * 0.3; applyWork();
-        if (dd > 0.5) audio.stretch(clamp(dd / 14, 0, 1), p.fd.e);
+        if (dd > 0.5) audio.stretch(clamp(dd / 14, 0, 1), p.fd.e, grit());
       }
     }
     function finishField(fd) {
@@ -1199,7 +1244,7 @@
         if (secondary != null && pointers[secondary]) { delete pointers[secondary]; heldCount = Math.max(0, heldCount - 1); }
         secondary = null;
         var quick = p.maxd < R * 0.12 && (now - p.t0) < 0.3;
-        if (fd.e > 0.25) { audio.recoil(fd.e); shuffleFlakes(0.05 + 0.07 * Math.min(1.5, fd.e)); work += 0.3 + 0.3 * Math.min(1, fd.e); }
+        if (fd.e > 0.25) { audio.recoil(fd.e, grit()); shuffleFlakes(0.05 + 0.07 * Math.min(1.5, fd.e)); work += 0.3 + 0.3 * Math.min(1, fd.e); }
         else if (quick) { sTarget = [1, 0, 0, 1]; sRate = 3.5; sT = 0.45; shuffleFlakes(0.04); work += 0.2; }
         else { shuffleFlakes(0.03); work += 0.2; }
         applyWork();
@@ -1492,7 +1537,7 @@
         key: function () { keyAction(); kick(); },
         step: dbgStep,
         setReduced: function (b) { reduced = !!b; },
-        sound: function (name, a, b) { audio.unlock(); if (audio[name]) audio[name](a, b); },
+        sound: function (name, a, b, c) { audio.unlock(); if (audio[name]) audio[name](a, b, c); },
         state: function () {
           var left = 0, i;
           for (i = 0; i < flakes.length; i++) {
