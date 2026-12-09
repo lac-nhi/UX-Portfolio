@@ -72,13 +72,13 @@ body {
   transition: transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .star-body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.star-floor { fill: #2b1d45; opacity: .16; filter: blur(1.2px); }
-.star-edge { fill: #9c86c8; stroke: #9c86c8; stroke-width: 3; stroke-linejoin: round; }
+.star-floor { fill: #2b1d45; opacity: .2; filter: blur(1.6px); }
+.star-contact { fill: #2b1d45; opacity: .32; filter: blur(.6px); }
 .star-rim  { fill: url(#silver); stroke: url(#silver); stroke-width: 3.6; stroke-linejoin: round; }
 .star-face { fill: url(#lavender); stroke: url(#lavender); stroke-width: 2.3; stroke-linejoin: round; }
 .star-sheen { fill: url(#sheen); }
 .star-pearls { fill: none; stroke: #fff; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1.5; filter: drop-shadow(0 .12px .12px rgba(80,70,110,.5)); }
-.star-well { fill: #7a64a8; }   /* the seams between drawers */
+.star-well { fill: #5e4a8a; }   /* the deep seams between drawers */
 .window-panel { fill: url(#doorFace); stroke: url(#silver); stroke-width: .32; }
 .window-panel-hair { fill: none; stroke: #a9a9b8; stroke-width: .12; }
 .star-ornaments { fill: url(#silver); filter: drop-shadow(0 .1px .15px rgba(60,50,90,.6)); }
@@ -126,8 +126,12 @@ body {
 .drawer-gift { fill: url(#silver); opacity: 0; }
 
 /* the drawer front, with a finger notch cut into it */
-.drawer-front { filter: drop-shadow(0 .15px .2px rgba(43,29,69,.3)); }
-.door.is-out .drawer-front { filter: drop-shadow(0 .5px .6px rgba(43,29,69,.4)); }
+.drawer-front { filter: drop-shadow(.06px .2px .22px rgba(43,29,69,.45)); }
+.door.is-out .drawer-front { filter: drop-shadow(.2px .9px .9px rgba(43,29,69,.45)); }
+/* bevel: light from the upper left catches the top-left edges, the lower-right edges fall into shade */
+.bevel-hi { fill: none; stroke: #fff; stroke-opacity: .9; stroke-width: .42; }
+.bevel-lo { fill: none; stroke: #2b1d45; stroke-opacity: .2; stroke-width: .42; }
+.window-glass { position: absolute; inset: .9cqw; width: calc(100% - 1.8cqw); height: calc(100% - 1.8cqw); pointer-events: none; }
 .face { fill: url(#doorFace); stroke: url(#silver); stroke-width: .22; stroke-linejoin: round; }
 /* soft bevel: light catches the top edge, the bottom edge falls into shadow */
 .face-light { fill: url(#faceLight); pointer-events: none; }

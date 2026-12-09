@@ -281,6 +281,10 @@
         '<g class="drawer-front" mask="url(#' + mask + ')">' +
           '<polygon class="face hit" points="' + pts(cell.poly) + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
           '<polygon class="face-light" points="' + pts(cell.poly) + '"/>' +
+          '<g clip-path="url(#face-' + day + ')">' +
+            '<polygon class="bevel-hi" transform="translate(.24 .24)" points="' + pts(cell.poly) + '"/>' +
+            '<polygon class="bevel-lo" transform="translate(-.24 -.24)" points="' + pts(cell.poly) + '"/>' +
+          '</g>' +
           (notch ? '<circle class="notch-rim" clip-path="url(#face-' + day + ')" cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '"/>' : '') +
           '<g clip-path="url(#face-' + day + ')">' + drawArts(P) +
             '<g transform="translate(' + P.nx + ' ' + P.ny + ')">' + numeral(day) + '</g></g>' +
@@ -306,6 +310,53 @@
     doors.push(btn);
     setState(btn, day, true);
   });
+
+  // ---------- the star's thickness ----------
+  // The star is drawn as a solid object seen slightly from above: its back outline is offset up
+  // and to the right, and the side faces between front and back are shaded by which way they
+  // face (light from the upper left).
+  (function () {
+    var ns = 'http://www.w3.org/2000/svg', g = document.getElementById('star-depth');
+    var cx0 = 50, cy0 = 53, R = 48, r = 29, RIM = 1.8, D = [.55, -2.1], LIGHT = [-.55, -.83];
+    var star = [];
+    for (var i = 0; i < 10; i++) {
+      var a = (-90 + 36 * i) * Math.PI / 180, rad = i % 2 ? r : R;
+      star.push([cx0 + rad * Math.cos(a), cy0 + rad * Math.sin(a)]);
+    }
+    // outline of the silver rim: the star grown by RIM, with rounded outer points
+    var out = [], n = star.length;
+    var area = 0; for (i = 0; i < n; i++) { var p = star[i], q = star[(i + 1) % n]; area += p[0] * q[1] - q[0] * p[1]; }
+    var sgn = area > 0 ? 1 : -1;
+    function nrm(p, q) { var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); return [sgn * dy / L, -sgn * dx / L]; }
+    for (i = 0; i < n; i++) {
+      var prev = star[(i - 1 + n) % n], cur = star[i], next = star[(i + 1) % n];
+      var n1 = nrm(prev, cur), n2 = nrm(cur, next);
+      var cross = (cur[0] - prev[0]) * (next[1] - cur[1]) - (cur[1] - prev[1]) * (next[0] - cur[0]);
+      if (cross * sgn > 0) {            // outer point: round it off
+        var a1 = Math.atan2(n1[1], n1[0]), a2 = Math.atan2(n2[1], n2[0]);
+        while (a2 < a1) a2 += Math.PI * 2;
+        if (a2 - a1 > Math.PI) { var t = a1; a1 = a2 - Math.PI * 2; a2 = t; }
+        for (var k = 0; k <= 10; k++) { var aa = a1 + (a2 - a1) * k / 10; out.push([cur[0] + RIM * Math.cos(aa), cur[1] + RIM * Math.sin(aa)]); }
+      } else {                          // inner corner: meet in a point
+        var bis = [n1[0] + n2[0], n1[1] + n2[1]], bl = Math.hypot(bis[0], bis[1]);
+        var m = RIM / ((bis[0] / bl) * n1[0] + (bis[1] / bl) * n1[1]);
+        out.push([cur[0] + bis[0] / bl * m, cur[1] + bis[1] / bl * m]);
+      }
+    }
+    function mix(c1, c2, t) {
+      return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(c1[j] + (c2[j] - c1[j]) * t); }).join(',') + ')';
+    }
+    var DARK = [122, 101, 170], LIGHTC = [236, 229, 250];
+    var html = '<polygon points="' + out.map(function (p) { return (p[0] + D[0]) + ',' + (p[1] + D[1]); }).join(' ') + '" fill="rgb(140,120,186)"/>';
+    for (i = 0; i < out.length; i++) {
+      var A = out[i], B = out[(i + 1) % out.length], nn = nrm(A, B);
+      if (nn[0] * D[0] + nn[1] * D[1] <= 0) continue;            // faces away from us
+      var lit = Math.max(0, Math.min(1, .45 + .55 * (nn[0] * LIGHT[0] + nn[1] * LIGHT[1])));
+      html += '<polygon points="' + [A, B, [B[0] + D[0], B[1] + D[1]], [A[0] + D[0], A[1] + D[1]]].map(function (p) { return p.join(','); }).join(' ') +
+        '" fill="' + mix(DARK, LIGHTC, lit) + '" stroke="' + mix(DARK, LIGHTC, lit) + '" stroke-width=".05"/>';
+    }
+    g.innerHTML = html;
+  })();
 
   // the very tip of the star: a silver finial with a small star, instead of a drawer
   (function () {

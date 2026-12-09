@@ -111,9 +111,13 @@
               <path d="M0-1C.08-.25.25-.08 1 0 .25.08.08.25 0 1-.08.25-.25.08-1 0-.25-.08-.08-.25 0-1Z"/>
             </symbol>
           </defs>
-          <ellipse class="star-floor" cx="50" cy="94" rx="36" ry="1.8"/>
+          <!-- shadow on the surface the star stands on: a wide soft one + tight contact shadows at the two points -->
+          <ellipse class="star-floor" cx="50" cy="93.2" rx="34" ry="2.4"/>
+          <ellipse class="star-contact" cx="22.2" cy="93.6" rx="5" ry=".9"/>
+          <ellipse class="star-contact" cx="77.8" cy="93.6" rx="5" ry=".9"/>
           <!-- side thickness -->
-          <polygon class="star-edge" transform="translate(0 1.6)" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
+          <!-- the star's thickness: lit side faces, built by advent.js -->
+          <g id="star-depth"></g>
           <!-- silver piping + face -->
           <polygon class="star-rim" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
           <polygon class="star-face" points="50,5 67.05,29.54 95.65,38.17 77.58,61.96 78.21,91.83 50,82 21.79,91.83 22.42,61.96 4.35,38.17 32.95,29.54"/>
@@ -150,6 +154,11 @@
             </g>
           </svg>
           <div class="window-snow"></div>
+          <!-- glass: a curved reflection across the dome -->
+          <svg class="window-glass" viewBox="0 0 100 100" focusable="false">
+            <path d="M16 46 A35 35 0 0 1 52 13" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M22 54 A30 30 0 0 1 26 36" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
         </div>
 
         <!-- doors are added by advent.js -->
