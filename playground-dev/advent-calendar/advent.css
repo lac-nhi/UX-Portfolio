@@ -255,6 +255,10 @@ body::before {
   box-shadow: inset 0 4px 14px rgba(0,0,0,.45);
 }
 .gift-visual svg { width: 34%; }
+/* December 9: the playable wax-covered clay gets a bigger, taller stage */
+.gift.gift-play { width: min(94vw, 30rem); }
+.gift-visual.is-play { aspect-ratio: 1 / 1; display: block; position: relative; overflow: hidden; }
+@media (max-height: 46rem) { .gift-visual.is-play { aspect-ratio: 4 / 3; } }
 .gift-visual svg.gift-item { width: auto; height: 92%; max-width: 92%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
 .gift-text { margin: 1rem 0 1.25rem; line-height: 1.55; color: var(--plum); }
 .gift-close {

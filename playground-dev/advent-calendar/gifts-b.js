@@ -572,3 +572,42 @@
     ].join('');
   } };
 })();
+
+/* Day 9 override: the wax-covered clay is a frosted sugar plum, matching the playable toy
+   (wax-squish.js) on the December 9 gift card. */
+(function () {
+  var G = (window.GIFT_ITEMS = window.GIFT_ITEMS || {});
+  G[9] = { w: 100, h: 100, draw: function (uid) {
+    var u = uid || 'g9';
+    var dots = '', seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 46; i++) {           // sugar frosting specks, denser toward the lit side
+      var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 33;
+      var x = 50 + Math.cos(a) * r * 1.02, y = 53 + Math.sin(a) * r * .9;
+      dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (.35 + rnd() * .5).toFixed(2) + '" fill="#fff" opacity="' + (.35 + rnd() * .5).toFixed(2) + '"/>';
+    }
+    return '<defs>' +
+      '<radialGradient id="' + u + '-b" cx=".36" cy=".3" r=".8">' +
+        '<stop offset="0" stop-color="#f1e9fd"/><stop offset=".3" stop-color="#cdbbec"/>' +
+        '<stop offset=".72" stop-color="#a48bd6"/><stop offset="1" stop-color="#7a62b4"/></radialGradient>' +
+      '<radialGradient id="' + u + '-s" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="#1a1030" stop-opacity=".5"/><stop offset="1" stop-color="#1a1030" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + u + '-g" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="#f6c1b3" stop-opacity=".55"/><stop offset="1" stop-color="#f6c1b3" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="' + u + '-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6d2"/><stop offset="1" stop-color="#7fae8d"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="52" cy="89" rx="31" ry="4.6" fill="url(#' + u + '-s)"/>' +
+      // plump body with a soft cleft at the top
+      '<path d="M50 21c-6-5-19-4-27 6-9 11-9 30 0 44 8 13 19 17 27 17s19-4 27-17c9-14 9-33 0-44-8-10-21-11-27-6Z" fill="url(#' + u + '-b)"/>' +
+      '<ellipse cx="57" cy="58" rx="20" ry="18" fill="url(#' + u + '-g)"/>' +                      // warm clay glowing through
+      '<path d="M50 21c-4 14-5 44 1 67" fill="none" stroke="#6f58a8" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M48.6 22c-3.4 14-4.2 42 1 64" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/>' +
+      '<ellipse cx="35" cy="38" rx="9" ry="6.5" fill="#fff" opacity=".42" transform="rotate(-28 35 38)"/>' +   // satin highlight
+      '<path d="M22 60c2 11 9 20 20 25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.4" stroke-linecap="round"/>' +
+      dots +
+      // stem and leaf
+      '<path d="M50 22c0-5 1-9 4-12" fill="none" stroke="#7a8f7c" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M53.5 11c5-5 12-5 16-2-3 6-10 8-16 2Z" fill="url(#' + u + '-l)"/>' +
+      '<path d="M54 11c5-1 10-1 15-2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".5"/>';
+  } };
+})();

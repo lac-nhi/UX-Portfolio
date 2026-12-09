@@ -14,7 +14,7 @@
     ['Matcha tin', 'A fresh tin of matcha.'],
     ['Patrick Ta blush', 'A blush for a rosy glow.'],
     ['Sonny Angel', 'A little collectible companion.'],
-    ['Wax-covered clay squish', 'Crack the wax, squish the clay.'],
+    ['Wax-covered clay squish', 'Press it. Crack the wax, then squish the clay.'],
     ['Matcha whisk', 'A bamboo whisk for the perfect froth.'],
     ['Lip gloss', 'A swipe of shine.'],
     ['Touchland', 'A pocket hand-sanitizer mist.'],
@@ -494,19 +494,37 @@
     setTimeout(function () { showGift(day); }, reduce ? 0 : 700);
   }
 
+  var play = null;
+  function stopPlay() {
+    if (play && play.destroy) { try { play.destroy(); } catch (e) {} }
+    play = null;
+    var vis = document.getElementById('gift-visual');
+    vis.classList.remove('is-play');
+    dialog.classList.remove('gift-play');
+  }
   function showGift(day) {
     var g = GIFTS[day];
     document.getElementById('gift-date').textContent = 'December ' + day;
     document.getElementById('gift-title').textContent = g.title;
     document.getElementById('gift-text').textContent = g.text;
     var vis = document.getElementById('gift-visual');
-    vis.innerHTML = giftSvg(day, 'card' + day, 'class="gift-item" role="img" aria-label="' + g.title.replace(/"/g, '&quot;') + '"');
+    stopPlay();
+    // December 9 is an experience: an interactive wax-covered clay you can crack and squish
+    if (day === 9 && window.WaxSquish) {
+      vis.innerHTML = '';
+      vis.classList.add('is-play');
+      dialog.classList.add('gift-play');
+      play = WaxSquish.mount(vis, {});
+    } else {
+      vis.innerHTML = giftSvg(day, 'card' + day, 'class="gift-item" role="img" aria-label="' + g.title.replace(/"/g, '&quot;') + '"');
+    }
     dialog.dataset.day = day;
     dialog.showModal();
   }
 
   // return focus to the door that opened the card
   dialog.addEventListener('close', function () {
+    stopPlay();
     var btn = star.querySelector('.door[data-day="' + dialog.dataset.day + '"]');
     if (btn) btn.focus();
   });
