@@ -134,22 +134,14 @@ body {
 .finial { fill: url(#silver); stroke: #8f8f9e; stroke-width: .12; stroke-linejoin: round; }
 .finial-star { fill: #fff; }
 .notch-rim { fill: none; stroke: url(#silver); stroke-width: .5; }   /* silver edge on the cut (half is clipped away) */
-.num {
-  font-family: var(--sans); font-weight: 700; font-size: 2.95px;
-  letter-spacing: -.04px; font-variant-numeric: lining-nums tabular-nums;
-}
-/* numbers printed on the drawer: Bodoni Moda, with a fine halo in the ground colour */
+/* numbers printed straight onto the drawer in plum ink (≥ 9.6:1 on every ground, WCAG AAA) */
 .numeral {
-  font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 700; font-size: 3.6px;
+  font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 700; font-size: 3.3px;
   font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;
-  stroke-width: .42px; stroke-linejoin: round; paint-order: stroke fill;
+  fill: #2b1d45;
 }
-.badge-edge { fill: #2b1d45; opacity: .55; }          /* crisp outline so the badge stands off any print */
-.badge { stroke: url(#silver); stroke-width: .32; }
-.badge-light { fill: #ffffff; }
-.badge-dark { fill: #2b1d45; }
-.num-dark { fill: #2b1d45; }   /* 15.4:1 on white */
-.num-light { fill: #ffffff; }  /* 15.4:1 on plum */
+
+.art { pointer-events: none; }
 
 /* keyboard focus ring around the drawer front */
 .door:focus-visible { outline: none; }

@@ -24,72 +24,43 @@
   var dialog = document.getElementById('gift');
   var doors = [];
 
-  // Doors on the left and right of the star are mirror twins: they share a print and a motif,
+  // Drawers on the left and right of the star are mirror twins: they share a ground and a drawing,
   // and their number + finger notch are laid out as exact mirror images, so the star reads as even.
   var MIRROR = { 6: 20, 16: 14, 11: 19, 1: 23, 9: 12, 2: 4, 17: 10, 21: 7, 22: 15, 8: 3, 24: 5 };
-  // [print, label tone] for every left-side or centre drawer; right-side twins copy their partner.
-  // Tone follows the print: 'w' = light print → plum numeral; 'p' = dark print → pearl numeral.
+  // [ground, line drawing] for every left-side or centre drawer; right-side twins copy their
+  // partner (mirrored). Grounds are pale tone-on-tone quilting; drawings are fine silver line art
+  // from decor-lineart.js. Numbers are printed straight on in plum Bodoni Moda.
   var DECOR = {
-    25: ['pat-trees-night', 'p'],
-    6: ['pat-candycanes', 'w'],
-    16: ['pat-bells', 'p'],
-    11: ['pat-gingham', 'w'],
-    1: ['pat-presents', 'p'],
-    9: ['pat-polka', 'w'],
-    2: ['pat-trees', 'w'],
-    17: ['pat-candy-bold', 'p'],
-    21: ['pat-ornaments', 'w'],
-    13: ['pat-snowflake', 'p'],
-    22: ['pat-stockings', 'w'],
-    18: ['pat-holly', 'w'],
-    8: ['pat-starry', 'p'],
-    24: ['pat-tartan-plum', 'p']
+    25: ['ground-a', 'sparkles'],
+    6: ['ground-b', 'tree'],
+    16: ['ground-a', 'comet'],
+    11: ['ground-c', 'archWindow'],
+    1: ['ground-a', 'ornament'],
+    9: ['ground-b', 'candle'],
+    2: ['ground-b', 'garland'],
+    17: ['ground-a', 'wreath'],
+    21: ['ground-c', 'bells'],
+    13: ['ground-a', 'snowflake'],
+    22: ['ground-a', 'bow'],
+    8: ['ground-c', 'crescentMoon'],
+    18: ['ground-b', 'gift'],
+    24: ['ground-c', 'ornamentRow']
   };
   Object.keys(MIRROR).forEach(function (l) { DECOR[MIRROR[l]] = DECOR[l]; });
 
-  // Numbers are printed straight onto each drawer front (no label plate). To keep them
-  // readable on busy prints (WCAG AAA, 7:1), the print fades away softly behind the digits:
-  // a feathered glow in the drawer's ground colour, solid wherever the digits sit, plus a fine
-  // halo traced around each digit. Plum numerals on light prints, pearl numerals on dark ones.
-  var INK = { light: '#2b1d45', dark: '#fdfbff' };     // plum / pearl numerals
-  // The glow takes each print's own background colour, so the print just looks clear around the
-  // number. Every pairing is ≥ 7:1 with its numeral (WCAG AAA): plum on #fff 15.4, #f1ebfc 13.2,
-  // #e2d6f6 11.1, #cdbbec 8.7; pearl on #2b1d45 15.0, #4a3a6b 9.7. (Mid-violet prints use the
-  // deeper #4a3a6b so pearl numerals stay above 7:1.)
-  var PRINT_GROUND = {
-    'pat-gingham': '#ffffff', 'pat-trees': '#ffffff', 'pat-holly': '#f1ebfc', 'pat-ornaments': '#e2d6f6',
-    'pat-stockings': '#e2d6f6', 'pat-candycanes': '#cdbbec', 'pat-polka': '#cdbbec',
-    'pat-trees-night': '#2b1d45', 'pat-candy-bold': '#2b1d45', 'pat-starry': '#2b1d45', 'pat-tartan-plum': '#2b1d45',
-    'pat-bells': '#4a3a6b', 'pat-presents': '#4a3a6b', 'pat-snowflake': '#4a3a6b'
-  };
-  // one feathered radial gradient per ground colour, added to the star's defs
-  var glowDefs = document.querySelector('.star-body defs'), made = {};
-  function glowId(col) {
-    var id = 'glow-' + col.slice(1);
-    if (!made[id]) {
-      made[id] = true;
-      var g = document.createElementNS('http://www.w3.org/2000/svg', 'radialGradient');
-      g.setAttribute('id', id);
-      g.innerHTML = '<stop offset="0" stop-color="' + col + '"/><stop offset=".76" stop-color="' + col + '"/>' +
-        '<stop offset=".9" stop-color="' + col + '" stop-opacity=".45"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/>';
-      glowDefs.appendChild(g);
-    }
-    return id;
+  // Numerals: plum ink printed directly on the pale fronts. Plum #2b1d45 is 9.6:1 against the
+  // darkest colour in any drawer texture and 14.6:1 on the palest ground (WCAG AAA needs 7:1),
+  // and the drawings are kept clear of the numbers, so every digit sits on the plain ground.
+  var NUM_BOX = [-2.2, -1.65, 2.2, 1.65];  // the digits plus a little air, around the number centre
+  function numeral(day) {
+    return '<text class="numeral" y=".05" text-anchor="middle" dominant-baseline="central">' + day + '</text>';
   }
-  var NUMERAL = {
-    // layout keeps the digits (plus a little air) inside the drawer; the glow around them may be
-    // clipped by the drawer edge, but its solid core always covers the digits
-    box: [-2.4, -1.8, 2.4, 1.8],
-    draw: function (day, print, tone) {
-      var col = PRINT_GROUND[print] || (tone === 'dark' ? '#2b1d45' : '#ffffff');
-      return '<ellipse rx="4.45" ry="3.4" fill="url(#' + glowId(col) + ')"/>' +
-        '<text class="numeral" y=".05" text-anchor="middle" dominant-baseline="central" ' +
-          'style="fill:' + INK[tone] + ';stroke:' + col + '">' + day + '</text>';
-    }
-  };
-  var PLAIN = NUMERAL;
-  var LABEL = NUMERAL;
-  function badge(day, d) { return NUMERAL.draw(day, d[0], d[1] === 'p' ? 'dark' : 'light'); }
+  function artFor(name) {
+    var lib = window.LINE_ART || {};
+    if (lib[name]) return lib[name];
+    var keys = Object.keys(lib);
+    return keys.length ? lib[keys[0]] : null;
+  }
 
   function inside(poly, x, y) {
     var c = false;
@@ -146,37 +117,106 @@
     return lo.slice(0, -1).concat(up.slice(0, -1));
   }
 
-  // Place the badge (and its accent) inside the drawer front, clear of the finger notch,
-  // as close as possible to the drawer's visual centre. The number keeps full size whenever
-  // it can: the accent is dropped before the number shrinks by more than 10%.
-  function layout(cell, motif) {
+  function xspan(poly, y) {
+    var xs = [];
+    for (var i = 0; i < poly.length; i++) {
+      var p = poly[i], q = poly[(i + 1) % poly.length];
+      if ((p[1] <= y && y <= q[1]) || (q[1] <= y && y <= p[1])) {
+        if (p[1] === q[1]) { xs.push(p[0], q[0]); } else xs.push(p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]));
+      }
+    }
+    return xs.length >= 2 ? [Math.min.apply(0, xs), Math.max.apply(0, xs)] : null;
+  }
+  // biggest rectangle inside the shape, clear of the notch and of the number's box
+  function freeRect(poly, notch, keep, ex, artAspect) {
+    var ys = poly.map(function (p) { return p[1]; });
+    var ya = Math.min.apply(0, ys), yb = Math.max.apply(0, ys), best = null;
+    for (var y0 = ya; y0 < yb - 1; y0 += .25) {
+      for (var y1 = yb; y1 > y0 + 1; y1 -= .25) {
+        var lo = -1e9, hi = 1e9, ok = true;
+        for (var k = 0; k <= 8; k++) {
+          var sp = xspan(poly, y0 + (y1 - y0) * k / 8);
+          if (!sp) { ok = false; break; }
+          lo = Math.max(lo, sp[0]); hi = Math.min(hi, sp[1]);
+        }
+        if (!ok || hi - lo < 1) continue;
+        var segs = [[lo, hi]];
+        if (ex && y0 < ex[3] && y1 > ex[1]) segs = [[lo, Math.min(hi, ex[0])], [Math.max(lo, ex[2]), hi]];
+        segs.forEach(function (sg) {
+          var x0 = sg[0], x1 = sg[1];
+          if (x1 - x0 < 1) return;
+          if (notch) {   // shrink away from the notch instead of giving up
+            var qx = Math.max(x0, Math.min(notch[0], x1)), qy = Math.max(y0, Math.min(notch[1], y1));
+            if (Math.hypot(qx - notch[0], qy - notch[1]) < keep) return;
+          }
+          // score by how big the drawing could be drawn in this rectangle
+          var sc = Math.min((x1 - x0) / artAspect[0], (y1 - y0) / artAspect[1]);
+          if (!best || sc > best.sc) best = { x0: x0, x1: x1, y0: y0, y1: y1, sc: sc };
+        });
+      }
+    }
+    return best;
+  }
+  // fit a drawing into a rectangle (uniform scale, centred); null if it would be too small
+  function fitArt(art, r) {
+    if (!art || !r) return null;
+    var s = Math.min((r.x1 - r.x0) / art.w, (r.y1 - r.y0) / art.h, 1.6) * .92;   // a little breathing room
+    if (s < .35) return null;
+    return { x: (r.x0 + r.x1) / 2 - art.w * s / 2, y: (r.y0 + r.y1) / 2 - art.h * s / 2, s: s };
+  }
+
+  // Lay out one drawer. Two arrangements are tried and the one that gives the drawing the most
+  // room wins: (A) number toward the outer side with the drawing beside it (centre drawers: the
+  // number in the middle with the drawing on both sides), (B) number low and centred with the
+  // drawing above it. The number always keeps its full size.
+  function placeNumber(poly, notch, keep, tx, ty, minX, maxX, minY, maxY) {
+    var b = NUM_BOX, best = null;
+    for (var nx = minX - b[0]; nx <= maxX - b[2] + 1e-6; nx += .1) {
+      for (var ny = minY - b[1]; ny <= maxY - b[3] + 1e-6; ny += .1) {
+        var d = (nx - tx) * (nx - tx) + (ny - ty) * (ny - ty);
+        if (best && d >= best.d) continue;
+        var mb = [nx + b[0], ny + b[1], nx + b[2], ny + b[3]];
+        if (notch) {
+          var qx = Math.max(mb[0], Math.min(notch[0], mb[2])), qy = Math.max(mb[1], Math.min(notch[1], mb[3]));
+          if (Math.hypot(qx - notch[0], qy - notch[1]) < keep) continue;
+        }
+        if (boxInside(poly, mb)) best = { nx: nx, ny: ny, d: d };
+      }
+    }
+    return best;
+  }
+  function layout(cell, artName, isCentre) {
     var poly = cell.poly.map(function (p, i) {
-      return [p[0] + (cell.hair[i][0] - p[0]) * .4, p[1] + (cell.hair[i][1] - p[1]) * .4];
+      return [p[0] + (cell.hair[i][0] - p[0]) * .45, p[1] + (cell.hair[i][1] - p[1]) * .45];
     });
-    var notch = notchFor(cell.poly), keep = NOTCH_R + .35;
+    var notch = notchFor(cell.poly), keep = NOTCH_R + .35, artKeep = NOTCH_R + .15;
     var xs = poly.map(function (p) { return p[0]; }), ys = poly.map(function (p) { return p[1]; });
     var minX = Math.min.apply(0, xs), maxX = Math.max.apply(0, xs), minY = Math.min.apply(0, ys), maxY = Math.max.apply(0, ys);
-    var cx = cell.c[0], cy = cell.c[1];
-    var steps = [];
-    [1, .95, .9, .85, .8, .75].forEach(function (k) { steps.push([PLAIN, k]); });
-    for (var t = 0; t < steps.length; t++) {
-      var m = steps[t][0], k = steps[t][1], b = m.box, best = null;
-      for (var nx = minX - b[0] * k; nx <= maxX - b[2] * k + 1e-6; nx += .1) {
-        for (var ny = minY - b[1] * k; ny <= maxY - b[3] * k + 1e-6; ny += .1) {
-          var d = (nx - cx) * (nx - cx) + (ny - cy) * (ny - cy);
-          if (best && d >= best.d) continue;
-          var mb = [nx + b[0] * k, ny + b[1] * k, nx + b[2] * k, ny + b[3] * k];
-          if (notch) {   // keep the box clear of the notch
-            var qx = Math.max(mb[0], Math.min(notch[0], mb[2])), qy = Math.max(mb[1], Math.min(notch[1], mb[3]));
-            if (Math.hypot(qx - notch[0], qy - notch[1]) < keep) continue;
-          }
-          var ok = boxInside(poly, mb);
-          if (ok) best = { nx: nx, ny: ny, d: d };
-        }
+    var b = NUM_BOX, gap = .5, art = artFor(artName), aspect = art ? [art.w, art.h] : [1, 1];
+    var cx = (minX + maxX) / 2, midY = (minY + maxY) / 2 + .2;
+    // where the number may go: outer-bottom corner, outer side, bottom centre (centre drawers:
+    // middle with the drawing on both sides, or bottom centre)
+    var cands = isCentre ? [[cx, midY, true], [cx, maxY - 1.9, false]]
+      : [[minX + 2.5, maxY - 1.9, false], [minX + 2.5, midY, false], [cx, maxY - 1.9, false]];
+    var bestOpt = null;
+    cands.forEach(function (cd, i) {
+      var n = placeNumber(poly, notch, keep, cd[0], cd[1], minX, maxX, minY, maxY);
+      if (!n) return;
+      var ex = [n.nx + b[0] - gap, n.ny + b[1] - gap, n.nx + b[2] + gap, n.ny + b[3] + gap];
+      var r = freeRect(poly, notch, artKeep, ex, aspect);
+      if (cd[2] && r && r.x0 < n.nx) r = null;        // centre drawers: use the right-hand side, then mirror
+      if (cd[2] && !r) r = freeRect(poly.map(function (p) { return [Math.max(p[0], n.nx + b[2] + gap), p[1]]; }), notch, artKeep, null, aspect);
+      var f = fitArt(art, r);
+      var score = f ? f.s - i * .02 : -1;
+      if (!bestOpt || score > bestOpt.score) {
+        var arts = f ? [{ x: f.x, y: f.y, s: f.s, flip: false }] : [];
+        if (f && cd[2]) arts.push({ x: 2 * n.nx - f.x, y: f.y, s: f.s, flip: true });
+        bestOpt = { nx: n.nx, ny: n.ny, arts: arts, score: score };
       }
-      if (best) return { nx: best.nx, ny: best.ny, k: k, motif: m };
-    }
-    return { nx: cx, ny: cy, k: .7, motif: PLAIN };
+    });
+    if (!bestOpt) bestOpt = { nx: cell.c[0], ny: cell.c[1], arts: [] };
+    bestOpt.art = art;
+    return bestOpt;
   }
 
   function pts(list) { return list.map(function (p) { return p.join(','); }).join(' '); }
@@ -186,15 +226,23 @@
   var PLACE = {};
   CELLS.forEach(function (c) {
     var isRight = Object.keys(MIRROR).some(function (l) { return MIRROR[l] === c.day; });
-    if (!isRight) PLACE[c.day] = layout(c, LABEL);
+    var isCentre = Math.abs(c.box[0] + c.box[2] / 2 - 50) < .5;
+    if (!isRight) PLACE[c.day] = layout(c, DECOR[c.day][1], isCentre);
   });
-  // right-side twins: mirror their partner's layout across the star's centre line (x = 50).
-  // The digits can't be mirrored, so the number shifts so the accent's box mirrors exactly.
+  // right-side twins: mirror the number and the drawings across the star's centre line (x = 50)
   Object.keys(MIRROR).forEach(function (l) {
-    var L = PLACE[l], lc = byDay[l], rc = byDay[MIRROR[l]], b = L.motif.box;
-    var nx = 100 - (lc.box[0] + L.nx) - rc.box[0] - (b[0] + b[2]) * L.k;
-    PLACE[MIRROR[l]] = { nx: nx, ny: L.ny, k: L.k, motif: L.motif };
+    var L = PLACE[l], lc = byDay[l], rc = byDay[MIRROR[l]];
+    function fx(x) { return 100 - (lc.box[0] + x) - rc.box[0]; }
+    PLACE[MIRROR[l]] = { nx: fx(L.nx), ny: L.ny, art: L.art, arts: L.arts.map(function (a) {
+      return { x: fx(a.x), y: a.y, s: a.s, flip: !a.flip };
+    }) };
   });
+  function drawArts(P) {
+    if (!P.art) return '';
+    return P.arts.map(function (a) {
+      return '<g class="art" transform="translate(' + a.x + ' ' + a.y + ') scale(' + (a.flip ? -a.s : a.s) + ' ' + a.s + ')">' + P.art.draw() + '</g>';
+    }).join('');
+  }
 
   // ---------- build the drawers ----------
   // Pulling a drawer: the front slides toward you (down and a little bigger) while the back of
@@ -202,7 +250,7 @@
   var drawers = {};
   CELLS.slice().sort(function (a, b) { return a.day - b.day; }).forEach(function (cell) {
     var day = cell.day, box = cell.box, w = box[2], h = box[3];
-    var P = PLACE[day], k = P.k, motif = P.motif;
+    var P = PLACE[day];
     var notch = notchFor(cell.poly);
     var c = centroidOf(cell.poly);
     var pull = Math.min(h * .42, 3.6);          // how far the drawer comes out
@@ -234,7 +282,8 @@
           '<polygon class="face hit" points="' + pts(cell.poly) + '" style="fill:url(#' + DECOR[day][0] + ')"/>' +
           '<polygon class="face-light" points="' + pts(cell.poly) + '"/>' +
           (notch ? '<circle class="notch-rim" clip-path="url(#face-' + day + ')" cx="' + notch[0] + '" cy="' + notch[1] + '" r="' + NOTCH_R + '"/>' : '') +
-          '<g clip-path="url(#face-' + day + ')"><g transform="translate(' + P.nx + ' ' + P.ny + ') scale(' + k + ')">' + badge(day, DECOR[day]) + '</g></g>' +
+          '<g clip-path="url(#face-' + day + ')">' + drawArts(P) +
+            '<g transform="translate(' + P.nx + ' ' + P.ny + ')">' + numeral(day) + '</g></g>' +
         '</g>' +
       '</svg>';
     var walls = btn.querySelector('.drawer-walls'), front = btn.querySelector('.drawer-front');
