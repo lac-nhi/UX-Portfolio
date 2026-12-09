@@ -236,7 +236,8 @@
   function setState(btn, day) {
     var isOpen = !!opened[day];
     btn.classList.toggle('is-open', isOpen);
-    btn.setAttribute('aria-label', 'December ' + day + (isOpen ? ', opened. View gift' : ', closed. Open door'));
+    btn.setAttribute('aria-label', 'December ' + day + (isOpen ? ', open. Close door' : ', closed. Open door'));
+    btn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
   }
 
   function updateCount() {
@@ -244,15 +245,23 @@
     count.textContent = n + ' of 25 opened';
   }
 
+  // Click a closed door: it swings open and the gift card appears.
+  // Click an open door: it swings shut.
   function openDoor(btn, day) {
-    var already = !!opened[day];
+    if (opened[day]) {
+      delete opened[day];
+      save();
+      setState(btn, day);
+      updateCount();
+      return;
+    }
     opened[day] = true;
     save();
     setState(btn, day);
     updateCount();
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // let the door swing open before the gift card appears
-    setTimeout(function () { showGift(day); }, already || reduce ? 0 : 750);
+    setTimeout(function () { showGift(day); }, reduce ? 0 : 750);
   }
 
   function showGift(day) {
@@ -286,7 +295,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var stage = document.querySelector('.stage');
   stage.addEventListener('pointermove', function (e) {
-    if (reduceMotion.matches || e.pointerType !== 'mouse') return;
+    if (reduceMotion.matches || e.pointerType !== 'mouse' || scale > 1) return;
     var r = stage.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width - .5;
     var y = (e.clientY - r.top) / r.height - .5;
@@ -297,4 +306,74 @@
     star.style.setProperty('--ry', '0deg');
     star.style.setProperty('--rx', '0deg');
   });
+
+  // ---------- zoom: mouse wheel / trackpad pinch over the star, drag to move around ----------
+  var zoomEl = document.getElementById('zoom');
+  var levelEl = document.getElementById('zoom-level');
+  var btnIn = document.getElementById('zoom-in'), btnOut = document.getElementById('zoom-out'), btnReset = document.getElementById('zoom-reset');
+  var MIN = 1, MAX = 4, scale = 1, tx = 0, ty = 0;
+
+  function clampPan() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    tx = Math.min(0, Math.max(w - w * scale, tx));
+    ty = Math.min(0, Math.max(h - h * scale, ty));
+  }
+  function apply(animate) {
+    clampPan();
+    zoomEl.classList.toggle('is-animating', !!animate && !reduceMotion.matches);
+    zoomEl.style.setProperty('--s', scale);
+    zoomEl.style.setProperty('--tx', tx + 'px');
+    zoomEl.style.setProperty('--ty', ty + 'px');
+    stage.classList.toggle('is-zoomed', scale > 1);
+    levelEl.textContent = Math.round(scale * 100) + '%';
+    btnOut.disabled = btnReset.disabled = scale <= MIN;
+    btnIn.disabled = scale >= MAX;
+    if (scale > 1) { star.style.setProperty('--ry', '0deg'); star.style.setProperty('--rx', '0deg'); }
+  }
+  // zoom so the point (px, py) inside the stage stays under the cursor
+  function zoomTo(next, px, py, animate) {
+    next = Math.min(MAX, Math.max(MIN, next));
+    tx = px - (px - tx) * (next / scale);
+    ty = py - (py - ty) * (next / scale);
+    scale = next;
+    apply(animate);
+  }
+  stage.addEventListener('wheel', function (e) {
+    var zoomingOut = e.deltaY > 0;
+    // at normal size, scrolling down still scrolls the page
+    if (zoomingOut && scale <= MIN && !e.ctrlKey) return;
+    e.preventDefault();
+    var r = stage.getBoundingClientRect();
+    var step = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025));
+    zoomTo(scale * step, e.clientX - r.left, e.clientY - r.top, false);
+  }, { passive: false });
+
+  function centre() { return [stage.clientWidth / 2, stage.clientHeight / 2]; }
+  btnIn.addEventListener('click', function () { var c = centre(); zoomTo(scale * 1.5, c[0], c[1], true); });
+  btnOut.addEventListener('click', function () { var c = centre(); zoomTo(scale / 1.5, c[0], c[1], true); });
+  btnReset.addEventListener('click', function () { scale = 1; tx = ty = 0; apply(true); });
+
+  // drag to pan while zoomed in; a drag doesn't count as a click on a door
+  var drag = null, dragged = false;
+  stage.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, id: e.pointerId };
+    dragged = false;
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) { dragged = true; stage.setPointerCapture(e.pointerId); stage.classList.add('is-panning'); }
+    tx = drag.tx + dx; ty = drag.ty + dy;
+    apply(false);
+  });
+  function endDrag() { drag = null; stage.classList.remove('is-panning'); }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', function (e) {
+    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+  }, true);
+  window.addEventListener('resize', function () { apply(false); });
+  apply(false);
 })();

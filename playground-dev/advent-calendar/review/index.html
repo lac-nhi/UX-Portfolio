@@ -28,6 +28,50 @@
 
     <article class="pg-entry">
       <header>
+        <h2>Round 5 · Zoom, and doors that close</h2>
+        <time datetime="2026-12-08">Dec 8, 2026</time>
+      </header>
+      <h3>Your feedback</h3>
+      <ul>
+        <li>"Make it so I can zoom in and out with my mouse."</li>
+        <li>"I want the door to close after clicking it again. So I click it open and click it close."</li>
+      </ul>
+      <h3>What changed</h3>
+      <ul>
+        <li><strong>Zoom with the mouse:</strong>
+          <ul>
+            <li>Scroll up over the star to zoom in, toward the cursor, up to 400%. Scroll down to zoom back out.</li>
+            <li>At normal size, scrolling down still scrolls the page, so the star never traps the scroll.</li>
+            <li>Trackpad pinch works too.</li>
+            <li>While zoomed in, drag to move around. A drag never opens a door by accident.</li>
+            <li>Everything is drawn as vector shapes, so it stays sharp at any zoom.</li>
+          </ul>
+        </li>
+        <li><strong>Zoom buttons:</strong> − / + / Reset buttons with a percentage readout sit under the star, for keyboard users and anyone without a scroll wheel. They're 44px tap targets.</li>
+        <li><strong>Click to open, click to close:</strong>
+          <ul>
+            <li>Clicking a closed door swings it open and shows the gift card.</li>
+            <li>Clicking an open door swings it shut, and the "opened" count goes down.</li>
+            <li>Screen readers announce each door as open or closed, and the action that a click will take.</li>
+          </ul>
+        </li>
+        <li><strong>Hint text:</strong> updated to "Tap a door to open it, tap again to close it. Scroll over the star to zoom."</li>
+        <li><strong>Focus ring:</strong> the keyboard focus ring now outlines just the door, not the compartment behind it.</li>
+      </ul>
+      <div class="pg-shots">
+        <figure><img src="shots/round5-zoom.jpg" alt="Calendar zoomed to 400 percent on doors 9 and 12, with zoom buttons below"><figcaption>Zoomed to 400%</figcaption></figure>
+      </div>
+      <div class="pg-feedback">
+        <h3>Needs your input</h3>
+        <ul>
+          <li><strong>Zoom with a plain scroll, or only with a modifier key?</strong> Right now a plain scroll zooms. Some sites only zoom with Ctrl/⌘ + scroll so the page scrolls normally.</li>
+          <li><strong>Gift card on reopen.</strong> Should the card show every time a door opens, as now, or only the first time?</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="pg-entry">
+      <header>
         <h2>Round 4 · Festive, symmetrical, readable</h2>
         <time datetime="2026-12-08">Dec 8, 2026</time>
       </header>

@@ -17,10 +17,11 @@
     <header class="advent-intro">
       <p class="advent-eyebrow">Advent 2026</p>
       <h1>Twenty-five days of <em>little joys</em></h1>
-      <p class="advent-hint">Tap a door to open it.</p>
+      <p class="advent-hint">Tap a door to open it, tap again to close it. Scroll over the star to zoom.</p>
     </header>
 
-    <div class="stage">
+    <div class="stage" id="stage">
+      <div class="zoom" id="zoom">
       <div class="star" id="star">
         <svg class="star-body" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
           <defs>
@@ -114,6 +115,14 @@
 
         <!-- doors are added by advent.js -->
       </div>
+      </div>
+    </div>
+
+    <div class="zoom-controls" role="group" aria-label="Zoom">
+      <button type="button" class="zoom-btn" id="zoom-out" aria-label="Zoom out">&minus;</button>
+      <output class="zoom-level" id="zoom-level" aria-live="polite">100%</output>
+      <button type="button" class="zoom-btn" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" class="zoom-reset" id="zoom-reset">Reset</button>
     </div>
 
     <div class="advent-controls">

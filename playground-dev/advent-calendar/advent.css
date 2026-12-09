@@ -61,7 +61,6 @@ body {
 /* ---------- the star ---------- */
 .stage {
   width: min(100vw - .5rem, 52rem);   /* on phones the star uses almost the full screen width */
-  perspective: 1600px;
 }
 .star {
   position: relative;
@@ -160,8 +159,30 @@ body {
 .door.is-open .cav-gift { opacity: 1; transform: scale(1); }
 
 .door:focus-visible { outline: none; }
-.door:focus-visible .face,
-.door:focus-visible .cav { stroke: var(--plum); stroke-width: .7; }
+/* keyboard focus ring: on the door face when closed, on the compartment when open */
+.door:not(.is-open):focus-visible .face,
+.door.is-open:focus-visible .cav { stroke: var(--plum); stroke-width: .5; }
+
+/* ---------- zoom ---------- */
+.stage { position: relative; touch-action: pan-y pinch-zoom; }
+.stage.is-zoomed { overflow: hidden; border-radius: 24px; cursor: grab; touch-action: none; }
+.stage.is-panning { cursor: grabbing; }
+.zoom { perspective: 1600px; transform-origin: 0 0; transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1)); }
+.zoom.is-animating { transition: transform .25s ease-out; }
+.zoom-controls {
+  display: flex; align-items: center; gap: .5rem; margin-top: 1rem;
+}
+.zoom-btn, .zoom-reset {
+  font: inherit; font-weight: 600; color: var(--plum);
+  background: #fff; border: 0; border-radius: 999px; cursor: pointer;
+  min-width: 44px; min-height: 44px; box-shadow: 0 0 0 1.5px #a9a9b8;
+}
+.zoom-btn { font-size: 1.4rem; line-height: 1; }
+.zoom-reset { padding: 0 1rem; }
+.zoom-btn:hover, .zoom-reset:hover { box-shadow: 0 0 0 2px var(--plum); }
+.zoom-btn:focus-visible, .zoom-reset:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.zoom-btn:disabled, .zoom-reset:disabled { color: #6b6280; box-shadow: 0 0 0 1.5px #d4d0dc; cursor: default; }
+.zoom-level { min-width: 3.5rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* ---------- controls ---------- */
 .advent-controls {
