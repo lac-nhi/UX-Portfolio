@@ -528,7 +528,8 @@ a {
 .project-card-1 .project-card-topbox--gg-thumb,
 .project-card-2 .project-card-topbox--gg-thumb,
 .project-card-4 .project-card-topbox--gg-thumb,
-.project-card-5 .project-card-topbox--gg-thumb {
+.project-card-5 .project-card-topbox--gg-thumb,
+.project-card-6 .project-card-topbox--gg-thumb {
   position: relative;
   display: flex;
   align-items: center;
@@ -543,7 +544,8 @@ a {
 .project-card-1 .project-card-gg-hero-img,
 .project-card-2 .project-card-gg-hero-img,
 .project-card-4 .project-card-gg-hero-img,
-.project-card-5 .project-card-gg-hero-img {
+.project-card-5 .project-card-gg-hero-img,
+.project-card-6 .project-card-gg-hero-img {
   display: block;
   width: 100%;
   height: auto;
@@ -578,14 +580,16 @@ a {
   .project-card-1 .project-card-topbox--gg-thumb,
   .project-card-2 .project-card-topbox--gg-thumb,
   .project-card-4 .project-card-topbox--gg-thumb,
-  .project-card-5 .project-card-topbox--gg-thumb {
+  .project-card-5 .project-card-topbox--gg-thumb,
+  .project-card-6 .project-card-topbox--gg-thumb {
     min-height: clamp(15rem, 78vw, 24rem);
     padding: 0.65rem 0.75rem;
   }
 
   .project-card-1 .project-card-gg-hero-img,
   .project-card-4 .project-card-gg-hero-img,
-  .project-card-5 .project-card-gg-hero-img {
+  .project-card-5 .project-card-gg-hero-img,
+  .project-card-6 .project-card-gg-hero-img {
     max-height: min(22rem, 70vw);
   }
 
@@ -626,7 +630,9 @@ a {
 .project-card-4 a:hover .project-card-thumb-overlay,
 .project-card-4 a:focus-visible .project-card-thumb-overlay,
 .project-card-5 a:hover .project-card-thumb-overlay,
-.project-card-5 a:focus-visible .project-card-thumb-overlay {
+.project-card-6 a:hover .project-card-thumb-overlay,
+.project-card-5 a:focus-visible .project-card-thumb-overlay,
+.project-card-6 a:focus-visible .project-card-thumb-overlay {
   opacity: 1;
 }
 
@@ -7205,4 +7211,801 @@ svg {
     padding-left: var(--case-pad);
     padding-right: var(--case-pad);
   }
+}
+
+/* ==========================================================================
+   Emerging Futures Studio (EFS-UDI) — reuses the Memory Garden case study
+   layout, re-coloured with the UDI palette: navy #272f42, ASU blue, ASU gold
+   ========================================================================== */
+.case-study--efs {
+  --efs-navy: #272f42;
+  --efs-blue: #00a3e0;
+  /* Darker ASU blue for text: 6.9:1 on white, AA on the pale blue tint */
+  --efs-ink: #00628a;
+  --efs-gold: #ffc627;
+  --efs-tint: #dff3fb;
+}
+
+/* Hero: laptop and iPhone mockup of the follow-up site */
+.case-study-hero-image--efs {
+  border-radius: 0;
+}
+
+.case-study-hero-image--efs img {
+  max-width: 64rem;
+}
+
+/* Colour overrides for shared Memory Garden components */
+.case-study--efs .case-study-mg-glance-band,
+.case-study--efs .case-study-mg-research-card--insight,
+.case-study--efs .case-study-mg-a11y {
+  background: var(--efs-tint);
+}
+
+.case-study--efs .case-study-mg-research-card--stat {
+  background: var(--efs-gold);
+}
+
+.case-study--efs .case-study-section .case-study-mg-kicker,
+.case-study--efs .case-study-section .case-study-mg-person-role,
+.case-study--efs .case-study-section .case-study-mg-decision-label,
+.case-study--efs .case-study-mg-question-text em,
+.case-study--efs .case-study-mg-closing-heading em {
+  color: var(--efs-ink);
+}
+
+.case-study--efs .case-study-mg-a11y-num {
+  background: var(--efs-navy);
+}
+
+.case-study--efs .case-study-section .case-study-mg-decision.case-study-mg-role--now {
+  border-color: var(--efs-ink);
+  box-shadow: inset 0 0 0 1px var(--efs-ink);
+}
+
+/* The problem: heading + intro, then a 2x2 brief grid with the challenge card in navy */
+.case-study--efs .case-study-section--mg-challenge > h2,
+.case-study--efs .case-study-mg-iteration > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111;
+}
+
+.case-study-section .efs-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section .efs-brief {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .efs-brief-card {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.case-study-section .efs-brief-card--dark {
+  border-color: var(--efs-navy);
+  background: var(--efs-navy);
+}
+
+.case-study-section .efs-brief-title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .efs-brief-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-section .efs-brief-card--dark .efs-brief-title,
+.case-study-section .efs-brief-card--dark .efs-brief-text {
+  color: #fff;
+}
+
+/* Shared card grid outside the Solution section */
+.case-study-section .efs-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 36em) {
+  .case-study-section .efs-cards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .case-study-section .efs-cards--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study-mg-solution .efs-cards {
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+/* Each future card carries its accent as a top rule, like the microsite */
+.case-study-section .efs-future {
+  border-top: 6px solid var(--efs-future, var(--efs-navy));
+}
+
+.efs-future--growth { --efs-future: #c0674a; }
+.efs-future--collapse { --efs-future: #d6457a; }
+.efs-future--constraint { --efs-future: #7a7f87; }
+.efs-future--transformation { --efs-future: #2bb3c0; }
+
+.case-study--efs .case-study-section .efs-future .case-study-mg-decision-label {
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #111;
+}
+
+/* Define: 14 → 6 → 4 funnel */
+.case-study-section .efs-funnel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section .efs-funnel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.efs-funnel-step {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border-radius: 1.5rem;
+  background: var(--efs-tint);
+}
+
+.efs-funnel-step--final {
+  background: var(--efs-navy);
+}
+
+.case-study-section .efs-funnel-num {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.case-study-section .efs-funnel-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study-section .efs-funnel-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
+  line-height: 1.5;
+  color: #111;
+  text-wrap: pretty;
+}
+
+.case-study-section .efs-funnel-step--final .efs-funnel-num,
+.case-study-section .efs-funnel-step--final .efs-funnel-title,
+.case-study-section .efs-funnel-step--final .efs-funnel-text {
+  color: #fff;
+}
+
+.case-study-section .efs-funnel-step--final .efs-funnel-num {
+  color: var(--efs-gold);
+}
+
+/* Screenshots and print pieces: bordered, rounded, click to zoom */
+.case-study-section .efs-figure {
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+  min-width: 0;
+}
+
+.efs-shot {
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.efs-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Long page screenshots show the top of the page; the lightbox shows the rest */
+.efs-shot--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.efs-shot--tall img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.case-study-section .efs-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #303030;
+}
+
+.efs-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 clamp(1rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 48em) {
+  .efs-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Job ads: four letter-size pages */
+.case-study-section .efs-jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64em) {
+  .case-study-section .efs-jobs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .efs-jobs li {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study-section .efs-jobs .efs-shot {
+  box-shadow: 0 6px 18px rgba(39, 47, 66, 0.12);
+}
+
+/* Studio photos */
+.case-study-section .efs-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 36em) {
+  .case-study-section .efs-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .efs-photos li {
+  margin: 0;
+  min-width: 0;
+}
+
+.efs-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.case-study-section .efs-credit {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #303030;
+}
+
+/* How I ran it: six-step timeline */
+.case-study-section .efs-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 36em) {
+  .case-study-section .efs-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .case-study-section .efs-timeline {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .efs-timeline-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 4px solid var(--efs-blue);
+  border-radius: 0.875rem;
+  background: #fff;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #303030;
+}
+
+.case-study-section .efs-timeline-step strong {
+  font-size: 1rem;
+  color: #111;
+}
+
+.efs-timeline-when {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--efs-ink);
+}
+
+.case-study-section .efs-timeline-step--event {
+  border-color: transparent;
+  border-top-color: var(--efs-gold);
+  background: var(--efs-navy);
+  color: #fff;
+}
+
+.case-study-section .efs-timeline-step--event strong,
+.efs-timeline-step--event .efs-timeline-when {
+  color: #fff;
+}
+
+/* Closing: wide studio photo */
+.efs-closing-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2000 / 1127;
+  object-fit: cover;
+}
+
+/* EFS: four accessibility tiles sit in an even grid */
+@media (min-width: 64em) {
+  .case-study--efs .case-study-section .case-study-mg-a11y-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* EFS: At a glance band — four equal columns with one consistent gap, so the
+   headings start at even intervals no matter how long each list is */
+@media (min-width: 48em) {
+  .case-study--efs .case-study-mg-glance-details {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: stretch;
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+.case-study--efs .case-study-mg-glance-details .case-study-overview-list li,
+.case-study--efs .case-study-mg-glance-details p {
+  text-wrap: balance;
+}
+
+/* EFS: Who it's for — four audience cards */
+.case-study-section .efs-audience {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study-section .efs-audience {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .efs-audience .efs-brief-title {
+  margin: 0;
+}
+
+/* EFS: solution overview — three cards in a row */
+@media (min-width: 48em) {
+  .case-study-section .efs-brief--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Print kit: one row per asset */
+.case-study--efs .efs-kit-row {
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+}
+
+.case-study--efs .efs-kit-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.85rem;
+}
+
+.case-study--efs .efs-kit-title {
+  font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  color: var(--efs-navy);
+}
+
+.case-study--efs .efs-kit-meta {
+  font-size: 0.9rem;
+  color: rgba(39, 47, 66, 0.65);
+}
+
+.case-study--efs .efs-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study--efs .efs-kit-grid--6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 48em) {
+  .case-study--efs .efs-kit-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .case-study--efs .efs-kit-grid--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.case-study--efs .efs-kit-grid li {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study--efs .efs-kit-grid .efs-shot {
+  box-shadow: 0 6px 18px rgba(39, 47, 66, 0.12);
+}
+
+.case-study--efs .efs-kit-row .efs-credit {
+  margin-top: 0.75rem;
+}
+
+/* Four worlds: poster cards */
+.case-study--efs .efs-worlds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64em) {
+  .case-study--efs .efs-worlds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study--efs .efs-world {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 1.5rem;
+}
+
+.case-study--efs .efs-world-art {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--efs-navy);
+  cursor: zoom-in;
+}
+
+.case-study--efs .efs-world-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-study--efs .efs-world-body {
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  border-top: 4px solid var(--efs-future);
+}
+
+.case-study--efs .efs-world-body .efs-brief-title {
+  margin: 0 0 0.4rem;
+}
+
+.case-study--efs .efs-world-body .efs-brief-text {
+  margin: 0;
+}
+
+/* Studio microsite walkthrough: 16:10 recording */
+.case-study--efs .efs-walkthrough {
+  aspect-ratio: 16 / 10;
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+  background: var(--efs-navy);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Two days in Tempe: gold panel with steps and studio photos */
+.case-study--efs .efs-studio {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-radius: 1.5rem;
+  background: var(--efs-gold);
+}
+
+.case-study--efs .case-study-section .efs-studio .case-study-mg-kicker {
+  color: var(--efs-navy);
+}
+
+.case-study--efs .efs-studio .case-study-mg-flow-heading {
+  margin-top: 0;
+}
+
+.case-study--efs .efs-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64em) {
+  .case-study--efs .efs-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study--efs .efs-step {
+  margin: 0;
+  border: 0;
+}
+
+.case-study--efs .efs-step-title {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.06rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #111;
+}
+
+.case-study--efs .efs-studio-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 0.9rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study--efs .efs-studio-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study--efs .efs-studio-photos li {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study--efs .efs-studio-photos .efs-shot {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.case-study--efs .efs-studio .efs-credit {
+  margin-top: 0.9rem;
+  color: var(--efs-navy);
+}
+
+/* Eyebrow above a phase pill */
+.case-study--efs .case-study-section .efs-eyebrow {
+  display: block;
+  margin: 0 0 0.75rem;
+}
+
+/* Iteration: design system */
+.case-study--efs .efs-ds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 64em) {
+  .case-study--efs .efs-ds {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+.case-study--efs .efs-ds-type {
+  margin: 0;
+}
+
+.case-study--efs .efs-ds-type img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem;
+}
+
+.case-study--efs .efs-ds-type figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #303030;
+}
+
+.case-study--efs .efs-ds-type figcaption strong {
+  display: block;
+  font-size: clamp(1.1rem, 1.6vw, 1.2rem);
+  color: #111;
+}
+
+.case-study--efs .efs-palette {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.case-study--efs .efs-palette-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin: 0 0 0.65rem;
+  font-size: clamp(1rem, 1.4vw, 1.06rem);
+  font-weight: 700;
+  color: #111;
+}
+
+.case-study--efs .efs-palette-title span {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(39, 47, 66, 0.65);
+}
+
+.case-study--efs .efs-swatches {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study--efs .efs-swatches--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-study--efs .efs-swatches--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-study--efs .efs-swatches--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (min-width: 30em) {
+  .case-study--efs .efs-swatches--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.case-study--efs .efs-swatch {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.case-study--efs .efs-swatch-chip {
+  display: block;
+  height: 3.25rem;
+  margin-bottom: 0.5rem;
+  border-radius: 999px;
+}
+
+.case-study--efs .efs-swatch-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+}
+
+.case-study--efs .efs-swatch-hex {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgba(39, 47, 66, 0.7);
+}
+
+/* Iteration: moodboards */
+.case-study--efs .efs-moods {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .case-study--efs .efs-moods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study--efs .efs-moods li {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study--efs .efs-moods .efs-shot img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.case-study--efs .efs-mood-label {
+  margin: 0.65rem 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.06rem);
+  font-weight: 700;
+  color: #111;
+}
+
+/* Iteration section spacing: standard section gap above, heading right under the pill */
+.case-study--efs .case-study-section.case-study-mg-iteration {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study--efs .case-study-section.case-study-mg-iteration > .case-study-phase-label + .case-study-mg-kicker.case-study-mg-flow-kicker {
+  margin-top: 0;
 }

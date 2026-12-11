@@ -7,3 +7,6 @@
 
 # Private experiments: never committed or published
 playground-dev/
+
+# EFS-UDI source doc (contains private UDI contacts and feedback)
+efs-udi/*.md
