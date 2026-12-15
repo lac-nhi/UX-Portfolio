@@ -7653,8 +7653,11 @@ svg {
   }
 }
 
+/* No numbers on audience cards, so the title leads at a larger size */
 .case-study-section .efs-audience .efs-brief-title {
   margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.25;
 }
 
 /* EFS: solution overview — three cards in a row */
@@ -8310,10 +8313,6 @@ body:has(.case-study--memory-garden) .case-study-back-to-top {
     padding-block: 1rem;
   }
 
-  .case-study--efs .case-study-section .efs-audience .case-study-mg-choice-num {
-    flex: 0 0 3rem;
-    margin: 0;
-  }
 }
 
 /* Tablets: three reflection cards in a row leave ~20-character lines, so stack them
@@ -8378,4 +8377,12 @@ body:has(.case-study--memory-garden) .case-study-back-to-top {
   .case-study--memory-garden .case-study-section.case-study-mg-reflection > .case-study-mg-takeaways {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Who it's for: titles centred in their cards, both ways */
+.case-study--efs .case-study-section .efs-audience .efs-brief-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
