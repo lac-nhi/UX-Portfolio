@@ -220,6 +220,14 @@ a {
   border-radius: 1px;
 }
 
+/* Desktop shows the full nav, so the menu button is phone/tablet only.
+   (Must come after the base .nav-toggle rule above to take effect.) */
+@media (min-width: 48em) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
 /* --- Site footer (same categories as header nav + back to top) --- */
 .site-footer {
   max-width: var(--container-max);
@@ -1837,9 +1845,11 @@ section.case-study-overview-banner.case-study-overview-banner--memory-garden {
   margin-bottom: 0.65rem;
 }
 
+/* No numbers on insight cards, so the title leads at a larger size */
 .case-study-section .case-study-mg-research-card--insight .case-study-mg-research-title {
   margin-bottom: 0.75rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+  line-height: 1.25;
 }
 
 .case-study-section .case-study-mg-research-card--insight .case-study-mg-research-text {
@@ -2300,15 +2310,6 @@ section.case-study-overview-banner.case-study-overview-banner--memory-garden {
   background: transparent;
 }
 
-/* Clips that aren't playing step back so the eye follows the one that is */
-.case-study-mg-flow-video {
-  opacity: 0.55;
-  transition: opacity 0.35s ease;
-}
-
-.case-study-mg-flow-screen.is-active .case-study-mg-flow-video {
-  opacity: 1;
-}
 
 /* Video on top; the pause/play button and caption share the row beneath it */
 /* Phone on top; the pause/play button and caption always share the row beneath it.
@@ -7221,7 +7222,7 @@ svg {
   --efs-navy: #272f42;
   --efs-blue: #00a3e0;
   /* Darker ASU blue for text: 6.9:1 on white, AA on the pale blue tint */
-  --efs-ink: #00628a;
+  --efs-ink: #005a7f;
   --efs-gold: #ffc627;
   --efs-tint: #dff3fb;
 }
@@ -7265,7 +7266,8 @@ svg {
 
 /* The problem: heading + intro, then a 2x2 brief grid with the challenge card in navy */
 .case-study--efs .case-study-section--mg-challenge > h2,
-.case-study--efs .case-study-mg-iteration > h2 {
+.case-study--efs .case-study-mg-iteration > h2,
+.case-study--efs .case-study-mg-outcome > h2 {
   margin: 0 0 1rem;
   font-size: clamp(1.5rem, 3.2vw, 1.9rem);
   font-weight: 700;
@@ -7683,7 +7685,7 @@ svg {
 
 .case-study--efs .efs-kit-meta {
   font-size: 0.9rem;
-  color: rgba(39, 47, 66, 0.65);
+  color: #505868;
 }
 
 .case-study--efs .efs-kit-grid {
@@ -7922,23 +7924,21 @@ svg {
 .case-study--efs .efs-palette-title span {
   font-size: 0.875rem;
   font-weight: 400;
-  color: rgba(39, 47, 66, 0.65);
+  color: #505868;
 }
 
+/* Every group shares one grid so all swatches are the same size */
 .case-study--efs .efs-swatches {
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.case-study--efs .efs-swatches--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.case-study--efs .efs-swatches--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.case-study--efs .efs-swatches--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
 @media (min-width: 30em) {
-  .case-study--efs .efs-swatches--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case-study--efs .efs-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .case-study--efs .efs-swatch {
@@ -7950,9 +7950,9 @@ svg {
 
 .case-study--efs .efs-swatch-chip {
   display: block;
-  height: 3.25rem;
+  aspect-ratio: 1 / 1;
   margin-bottom: 0.5rem;
-  border-radius: 999px;
+  border-radius: 0.75rem;
 }
 
 .case-study--efs .efs-swatch-name {
@@ -7965,7 +7965,7 @@ svg {
 .case-study--efs .efs-swatch-hex {
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: rgba(39, 47, 66, 0.7);
+  color: #505868;
 }
 
 /* Iteration: moodboards */
@@ -8008,4 +8008,374 @@ svg {
 
 .case-study--efs .case-study-section.case-study-mg-iteration > .case-study-phase-label + .case-study-mg-kicker.case-study-mg-flow-kicker {
   margin-top: 0;
+}
+
+/* EFS readability: no text below 14px, and every size follows the user's font setting */
+.case-study--efs .case-study-phase-label,
+.case-study--efs .case-study-section .case-study-mg-kicker,
+.case-study--efs .case-study-section .case-study-mg-decision-label,
+.case-study--efs .efs-swatch-hex {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 48em) {
+  .case-study--efs .case-study-phase-label {
+    font-size: 0.875rem;
+  }
+}
+
+/* EFS: lift secondary grey text to AAA contrast (7:1) */
+.case-study--efs .case-study-back,
+.case-study--efs .case-study-meta,
+body:has(.case-study--efs) .case-study-back-to-top,
+.case-study--efs .case-study-back-to-top {
+  color: #555;
+}
+
+/* Memory Garden readability: no text below 14px, sizes follow the user's font setting,
+   secondary grey at AAA contrast (7:1) */
+.case-study--memory-garden .case-study-phase-label,
+.case-study--memory-garden .case-study-section .case-study-mg-kicker,
+.case-study--memory-garden .case-study-mg-kicker,
+.case-study--memory-garden .case-study-mg-question-label,
+.case-study--memory-garden .case-study-mg-person-role,
+.case-study--memory-garden .case-study-section .case-study-mg-decision-label,
+.case-study--memory-garden .case-study-mg-voice-quote-label,
+.case-study--memory-garden .case-study-mg-flow-lane-title,
+.case-study--memory-garden .case-study-mg-flow-badge,
+.case-study--memory-garden .case-study-mg-a11y-num {
+  font-size: 0.875rem;
+}
+
+.case-study--memory-garden .case-study-mg-flow-badge {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.case-study--memory-garden .case-study-mg-a11y-num {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (min-width: 48em) {
+  .case-study--memory-garden .case-study-phase-label {
+    font-size: 0.875rem;
+  }
+
+  .case-study--memory-garden .case-study-section .case-study-mg-flow-step {
+    font-size: 0.875rem;
+  }
+}
+
+.case-study--memory-garden .case-study-back,
+.case-study--memory-garden .case-study-meta,
+body:has(.case-study--memory-garden) .case-study-back-to-top {
+  color: #555;
+}
+
+.case-study--memory-garden .case-study-mg-landed-list span {
+  font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
+}
+
+.case-study--memory-garden .case-study-section .case-study-mg-wake figcaption {
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
+}
+
+/* Phones: 14px flower labels need more room, so the five flowers sit 3 + 2 */
+@media (max-width: 29.99em) {
+  .case-study--memory-garden .case-study-mg-landed {
+    height: auto;
+  }
+
+  .case-study--memory-garden .case-study-section .case-study-mg-landed-list {
+    position: relative;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 1.25rem;
+    padding: 1.5rem 0.75rem 1.25rem;
+  }
+
+  .case-study--memory-garden .case-study-section .case-study-mg-landed-list li {
+    grid-column: span 2;
+  }
+
+  .case-study--memory-garden .case-study-section .case-study-mg-landed-list li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .case-study--memory-garden .case-study-mg-landed-list img {
+    height: 6rem;
+  }
+}
+
+/* Iteration: before / after drafts */
+.case-study--efs .efs-iter-row {
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+}
+
+.case-study--efs .efs-iter-row:last-child {
+  margin-bottom: 0;
+}
+
+.case-study--efs .efs-iter-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+@media (min-width: 48em) {
+  .case-study--efs .efs-iter-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-study--efs .efs-iter-shot {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study--efs .efs-iter-shot .efs-shot {
+  box-shadow: 0 6px 18px rgba(39, 47, 66, 0.12);
+}
+
+.case-study--efs .efs-iter-shot figcaption {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #111;
+}
+
+.case-study--efs .efs-iter-shot figcaption strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--efs-ink);
+}
+
+.case-study--efs .efs-iter-row .efs-credit {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 48em) {
+  /* Equal-height cards so Before and After captions line up */
+  .case-study--efs .efs-iter-pair {
+    align-items: stretch;
+  }
+
+  .case-study--efs .efs-iter-shot {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .case-study--efs .efs-iter-shot .efs-shot {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.case-study--efs .efs-iter-note {
+  max-width: none;
+  margin: 1.25rem 0 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--efs-gold);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #111;
+}
+
+/* Outcome: stat cards and recognition panel */
+.case-study--efs .case-study-section.case-study-mg-outcome {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study-section .efs-outcome {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64em) {
+  .case-study-section .efs-outcome {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study-section .efs-outcome-num {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--efs-ink);
+}
+
+.case-study-section .efs-outcome .efs-brief-title {
+  margin: 0 0 0.4rem;
+}
+
+.case-study-section .efs-outcome .efs-brief-text {
+  margin: 0;
+}
+
+.case-study--efs .efs-recognition {
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 1.5rem;
+  background: var(--efs-gold);
+}
+
+.case-study--efs .efs-recognition .case-study-mg-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--efs-navy);
+}
+
+.case-study--efs .efs-recognition-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.5;
+  color: #111;
+}
+
+/* Closing group photo */
+.case-study--efs .case-study-section.efs-closing {
+  margin-top: var(--mg-section-gap);
+}
+
+.case-study--efs .efs-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+@media (min-width: 48em) {
+  .case-study--efs .efs-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study--efs .efs-gallery-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-study--efs .efs-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.5rem;
+}
+
+/* EFS responsive fixes */
+
+/* Phones: two-up grids squeeze body text to ~10 characters a line and push long words
+   ("Transformation", "Philanthropy") past their cards, so stack them */
+@media (max-width: 29.99em) {
+  .case-study--efs .efs-worlds,
+  .case-study--efs .efs-steps,
+  .case-study--efs .case-study-section .efs-outcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Swatches: two per row, chips shortened so the palette stays compact */
+  .case-study--efs .efs-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study--efs .efs-swatch-chip {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Smallest phones: the overview band and audience cards can't fit two columns */
+@media (max-width: 23.99em) {
+  .case-study--efs .case-study-mg-glance-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .case-study--efs .case-study-section .efs-audience {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .case-study--efs .case-study-section .efs-audience .efs-brief-card {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .case-study--efs .case-study-section .efs-audience .case-study-mg-choice-num {
+    flex: 0 0 3rem;
+    margin: 0;
+  }
+}
+
+/* Tablets: three reflection cards in a row leave ~20-character lines, so stack them
+   until there is room for three comfortable columns */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .case-study--efs .case-study-section.case-study-mg-reflection > .case-study-mg-takeaways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Memory Garden responsive fixes */
+
+/* Designing Bud: in the 2- and 3-column grids the "Simplified" drawing shrank to under
+   40px wide next to full-size neighbours; give it a size closer to the other stages */
+@media (max-width: 63.99em) {
+  .case-study--memory-garden .case-study-mg-evo-step:nth-child(4) .case-study-mg-evo-art img {
+    height: calc(var(--evo-max) * 0.8);
+  }
+}
+
+@media (min-width: 48em) and (max-width: 63.99em) {
+  /* Flow 4: the voice note squeezed into a phone-width column ran to ~14 characters a
+     line; keep the three phones the same size as the other flows, centred, with the
+     note full width beneath them */
+  .case-study--memory-garden .case-study-mg-flow-screens--with-quote {
+    grid-template-columns: repeat(3, calc((100% - 3 * clamp(1rem, 2.5vw, 2rem)) / 4));
+    justify-content: center;
+  }
+
+  .case-study--memory-garden .case-study-mg-voice-quote {
+    grid-column: 1 / -1;
+  }
+
+  /* First flow: the two lanes sat one under the other in a narrow column, leaving half
+     the card empty; put them side by side until the desktop row layout takes over */
+  .case-study--memory-garden .case-study-mg-flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .case-study--memory-garden .case-study-mg-flow > .case-study-mg-flow-lane-title:nth-of-type(1) { grid-area: 1 / 1; }
+  .case-study--memory-garden .case-study-mg-flow > .case-study-mg-flow-steps:nth-of-type(1) { grid-area: 2 / 1; }
+  .case-study--memory-garden .case-study-mg-flow > .case-study-mg-flow-lane-title:nth-of-type(2) { grid-area: 1 / 2; }
+  .case-study--memory-garden .case-study-mg-flow > .case-study-mg-flow-steps:nth-of-type(2) { grid-area: 2 / 2; }
+
+  .case-study--memory-garden .case-study-mg-flow > .case-study-mg-flow-legend {
+    grid-column: 1 / -1;
+  }
+
+  .case-study--memory-garden .case-study-section .case-study-mg-flow-steps + .case-study-mg-flow-lane-title {
+    margin-top: 0;
+  }
+
+  /* Flower labels: mixed one- and two-line labels ran into each other ("Special moments
+     Food and traditions"); wrap them all to two balanced lines */
+  .case-study--memory-garden .case-study-mg-landed-list span {
+    max-width: 7.5em;
+  }
+
+  /* Reflection: three cards in a row leave ~20-character lines; stack them */
+  .case-study--memory-garden .case-study-section.case-study-mg-reflection > .case-study-mg-takeaways {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

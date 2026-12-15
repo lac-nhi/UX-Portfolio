@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=89">
+  <link rel="stylesheet" href="../styles.css?v=117">
 </head>
 <body id="top">
   <header class="site-header">
@@ -31,7 +31,7 @@
   </header>
 
   <main class="case-study-main">
-    <article class="case-study">
+    <article class="case-study case-study--memory-garden">
       <a href="../index.html#projects" class="case-study-back reveal-hidden">← Back to projects</a>
 
       <div class="case-study-hero-image case-study-hero-image--memory-garden reveal-hidden">
@@ -152,17 +152,14 @@
             <p class="case-study-mg-research-source"><a href="https://doi.org/10.1371/journal.pone.0291620" target="_blank" rel="noopener noreferrer">Subramaniam et al., 2023 &middot; Systematic review of reviews<span class="case-study-mg-research-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </div>
           <div class="case-study-mg-research-card case-study-mg-research-card--insight">
-            <p class="case-study-mg-research-num">01</p>
             <h3 class="case-study-mg-research-title">Stories connect</h3>
             <p class="case-study-mg-research-text">Shared storytelling can improve communication and strengthen family connections.</p>
           </div>
           <div class="case-study-mg-research-card case-study-mg-research-card--insight">
-            <p class="case-study-mg-research-num">02</p>
             <h3 class="case-study-mg-research-title">Cues beat recall</h3>
             <p class="case-study-mg-research-text">Photos, music, and familiar voices can help trigger memories.</p>
           </div>
           <div class="case-study-mg-research-card case-study-mg-research-card--insight">
-            <p class="case-study-mg-research-num">03</p>
             <h3 class="case-study-mg-research-title">Recent memories fade first</h3>
             <p class="case-study-mg-research-text">Recent memories are often harder to recall than older ones in Alzheimer&rsquo;s.</p>
           </div>
@@ -682,7 +679,7 @@
 
       <section class="case-study-section case-study-mg-closing" aria-labelledby="mg-closing-heading">
         <figure class="case-study-mg-closing-art reveal-hidden">
-          <video class="case-study-mg-closing-video" src="../assets/memory-garden-closing.mp4" poster="../assets/memory-garden-closing.jpg" width="1920" height="946" autoplay loop muted playsinline preload="metadata" aria-describedby="mg-closing-desc"></video>
+          <video class="case-study-mg-closing-video" src="../assets/memory-garden-closing.mp4?v=2" poster="../assets/memory-garden-closing.jpg" width="1920" height="946" autoplay loop muted playsinline preload="metadata" aria-describedby="mg-closing-desc"></video>
           <button type="button" class="case-study-mg-walkthrough-toggle case-study-mg-closing-toggle" aria-label="Pause garden animation" data-state="playing">
             <svg class="case-study-mg-walkthrough-icon case-study-mg-walkthrough-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg class="case-study-mg-walkthrough-icon case-study-mg-walkthrough-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
@@ -954,26 +951,33 @@
   </script>
   <script>
     (function () {
+      /* Hero loop: always plays. Some devices block autoplay (e.g. iPhone Low Power Mode or
+         data saver), which leaves only the poster showing, so retry when the video is ready,
+         on the visitor's first tap, click or key press, and when they come back to the tab. */
       var video = document.querySelector('.case-study-mg-hero-video');
-      if (!video || !window.matchMedia) return;
-      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      function sync() {
-        if (mq.matches) {
-          video.pause();
-          video.removeAttribute('autoplay');
-        } else if (video.paused) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () {});
-        }
+      if (!video) return;
+      function tryPlay() {
+        if (!video.paused) return;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
       }
-      sync();
-      if (mq.addEventListener) mq.addEventListener('change', sync);
+      var gestures = ['pointerdown', 'touchend', 'keydown'];
+      function onGesture() {
+        tryPlay();
+        gestures.forEach(function (t) { document.removeEventListener(t, onGesture); });
+      }
+      gestures.forEach(function (t) { document.addEventListener(t, onGesture, { passive: true }); });
+      video.addEventListener('canplay', tryPlay);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) tryPlay();
+      });
+      tryPlay();
     })();
   </script>
   <script>
     (function () {
       var video = document.querySelector('.case-study-mg-walkthrough-video');
-      var btn = document.querySelector('.case-study-mg-walkthrough-toggle');
+      var btn = video && video.parentElement.querySelector('.case-study-mg-walkthrough-toggle');
       if (!video || !btn) return;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function render() {
@@ -1050,7 +1054,16 @@
         }
       }
 
+      // Play the recordings a little slower than real time so each step is easier to follow
+      var SPEED = 0.85;
+      function setSpeed(v) { v.defaultPlaybackRate = SPEED; v.playbackRate = SPEED; }
+
       items.forEach(function (it, i) {
+        setSpeed(it.video);
+        it.video.addEventListener('loadedmetadata', function () { setSpeed(it.video); });
+        it.video.addEventListener('playing', function () {
+          if (it.video.playbackRate !== SPEED) setSpeed(it.video);
+        });
         it.video.loop = false;
         it.video.pause();
         if (it.video.readyState >= 1) restAtEnd(it, i);
