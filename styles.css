@@ -8386,3 +8386,20 @@ body:has(.case-study--memory-garden) .case-study-back-to-top {
   justify-content: center;
   text-align: center;
 }
+
+/* EFS: "View Website" button in the project's navy */
+.case-study-view-site--efs {
+  color: #fff;
+  background: var(--efs-navy, #272f42);
+}
+
+.case-study-view-site--efs:hover,
+.case-study-view-site--efs:focus-visible {
+  color: #fff;
+  background: #3a4560;
+}
+
+.case-study-view-site--efs:focus-visible {
+  outline: 2px solid var(--efs-navy, #272f42);
+  outline-offset: 3px;
+}

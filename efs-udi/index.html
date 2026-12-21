@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=119">
+  <link rel="stylesheet" href="../styles.css?v=120">
 </head>
 <body id="top">
   <header class="site-header">
@@ -42,6 +42,7 @@
         <h1 class="case-study-title reveal-hidden">Emerging Futures Studio</h1>
         <p class="case-study-meta reveal-hidden">ASU University Design Institute · Product Designer &amp; Project Manager · Web Design &amp; Development</p>
         <p class="case-study-lead reveal-hidden">Two websites and a print kit that put university and industry leaders inside four possible futures, then saved the ideas they created.</p>
+        <a href="https://asu-university-design-institute.github.io/EFS-Post-Studio/" class="case-study-view-site case-study-view-site--efs reveal-hidden" target="_blank" rel="noopener noreferrer">View Website<span class="visually-hidden"> (opens in a new tab)</span></a>
       </header>
 
       <section class="case-study-overview-banner case-study-overview-banner--memory-garden" aria-labelledby="overview-banner-heading">
@@ -762,7 +763,8 @@
         document.querySelector('.case-study-hero-image'),
         document.querySelector('.case-study-title'),
         document.querySelector('.case-study-meta'),
-        document.querySelector('.case-study-lead')
+        document.querySelector('.case-study-lead'),
+        document.querySelector('.case-study-view-site')
       ];
       observeOnce(document.querySelector('.case-study-back'), function () {
         introEls.forEach(function (el, i) {
