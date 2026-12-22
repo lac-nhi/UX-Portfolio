@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=121">
+  <link rel="stylesheet" href="../styles.css?v=123">
 </head>
 <body id="top">
   <header class="site-header">
@@ -36,9 +36,11 @@
 
       <div class="case-study-hero-image case-study-hero-image--memory-garden reveal-hidden">
         <img
-          class="case-study-mg-hero-mascot"
-          src="../assets/memory-garden-mascot.png"
-          alt="Bud, the Memory Garden sprout mascot, waving"
+          class="case-study-mg-hero-phone case-study-mg-hero-phone--left"
+          src="../assets/memory-garden-hero-night.webp"
+          alt="Memory Garden at night: Bud waits in an empty garden, ready to plant the first memory of the day"
+          width="716"
+          height="1472"
           loading="eager"
           decoding="async"
         />
@@ -53,6 +55,15 @@
           preload="auto"
           aria-label="Memory Garden app walkthrough: planting a memory and adding a song"
         ></video>
+        <img
+          class="case-study-mg-hero-phone case-study-mg-hero-phone--right"
+          src="../assets/memory-garden-hero-memory.webp"
+          alt="A planted memory: a photo of Comet in his bee costume, with a note and a song"
+          width="716"
+          height="1472"
+          loading="eager"
+          decoding="async"
+        />
       </div>
 
       <header class="case-study-header">
@@ -62,52 +73,43 @@
         <a href="#solution" class="case-study-view-site case-study-view-site--memory-garden reveal-hidden">View Prototype</a>
       </header>
 
-      <section class="case-study-overview-banner case-study-overview-banner--memory-garden" aria-labelledby="overview-banner-heading">
-        <div class="case-study-overview-banner-content">
-          <span class="case-study-phase-label reveal-hidden" aria-hidden="true">At a glance</span>
-          <div class="case-study-mg-glance-summary">
-            <div class="case-study-overview-cell case-study-overview-cell--overview reveal-hidden">
-              <h2 id="overview-banner-heading" class="case-study-overview-title">Overview</h2>
-              <p>Early-onset dementia changes how people hold on to their own stories, often in the middle of careers, parenting and friendships. Most tools built for it are clinical: <strong>reminders, checklists and quizzes</strong> that measure what has been lost.</p>
-              <p>We focused on the people around the person, too. In Memory Garden, Anna <strong>writes, speaks or snaps a photo,</strong> and Bud, a small sprout companion, grows it into a flower. Her daughter and husband can plant memories in her garden as well, and every morning Bud brings yesterday back as a bouquet.</p>
-            </div>
-            <div class="case-study-overview-cell case-study-overview-cell--solution reveal-hidden">
-              <h3 class="case-study-overview-title">Solution</h3>
-              <p>A shared garden where every memory becomes a flower, planted by Anna and the people who love her.</p>
-            </div>
+      <section class="case-study-mg-summary" aria-label="Project summary">
+        <dl class="case-study-mg-summary-meta">
+          <div class="case-study-mg-summary-reveal reveal-hidden">
+            <dt>Role</dt>
+            <dd>Product Design</dd>
+            <dd>User Research</dd>
+            <dd>Prototyping</dd>
           </div>
-        </div>
-        <div class="case-study-mg-glance-band">
-          <div class="case-study-overview-banner-content case-study-mg-glance-details">
-            <div class="case-study-overview-cell case-study-overview-cell--role reveal-hidden">
-              <h3 class="case-study-overview-title">Role</h3>
-              <ul class="case-study-overview-list">
-                <li>Product Design</li>
-                <li>User Research</li>
-                <li>Prototyping</li>
-              </ul>
-            </div>
-            <div class="case-study-overview-cell case-study-overview-cell--team reveal-hidden">
-              <h3 class="case-study-overview-title">Team</h3>
-              <ul class="case-study-overview-list">
-                <li>Lac Nhi Nguyen</li>
-                <li>Emma Breck</li>
-                <li>Tarun Suresh</li>
-              </ul>
-            </div>
-            <div class="case-study-overview-cell case-study-overview-cell--tools reveal-hidden">
-              <h3 class="case-study-overview-title">Tools</h3>
-              <ul class="case-study-overview-list">
-                <li>Figma</li>
-                <li>FigJam</li>
-                <li>Claude</li>
-                <li>VS Code</li>
-              </ul>
-            </div>
-            <div class="case-study-overview-cell case-study-overview-cell--duration reveal-hidden">
-              <h3 class="case-study-overview-title">Timeline</h3>
-              <p>October 2026 &mdash; 1 week sprint</p>
-            </div>
+          <div class="case-study-mg-summary-reveal reveal-hidden">
+            <dt>Team</dt>
+            <dd>Lac Nhi Nguyen</dd>
+            <dd>Emma Breck</dd>
+            <dd>Tarun Suresh</dd>
+          </div>
+          <div class="case-study-mg-summary-reveal reveal-hidden">
+            <dt>Tools</dt>
+            <dd>Figma, FigJam</dd>
+            <dd>Claude, VS Code</dd>
+          </div>
+          <div class="case-study-mg-summary-reveal reveal-hidden">
+            <dt>Timeline</dt>
+            <dd>October 2026</dd>
+            <dd>1-week sprint</dd>
+          </div>
+        </dl>
+        <div class="case-study-mg-summary-rows">
+          <div class="case-study-mg-summary-row case-study-mg-summary-reveal reveal-hidden">
+            <h2 class="case-study-mg-summary-row-title">Problem</h2>
+            <p>Most tools for early-onset dementia are clinical: <strong>reminders, checklists and quizzes</strong> that measure what has been lost.</p>
+          </div>
+          <div class="case-study-mg-summary-row case-study-mg-summary-reveal reveal-hidden">
+            <h2 class="case-study-mg-summary-row-title">Solution</h2>
+            <p>Anna <strong>writes, speaks or snaps a photo</strong>, and Bud grows it into a flower. Family can plant memories too, and each morning Bud brings yesterday back as a bouquet.</p>
+          </div>
+          <div class="case-study-mg-summary-row case-study-mg-summary-reveal reveal-hidden">
+            <h2 class="case-study-mg-summary-row-title">Outcome</h2>
+            <p>A four-flow prototype and showcase film for the 2026 SVSD Design Competition, reviewed by a Neuro ICU nurse.</p>
           </div>
         </div>
       </section>
@@ -880,11 +882,11 @@
         });
       });
 
-      var overviewBanner = document.querySelector('.case-study-overview-banner');
+      var overviewBanner = document.querySelector('.case-study-overview-banner, .case-study-mg-summary');
       observeOnce(overviewBanner, function () {
         if (!overviewBanner) return;
         var pill = overviewBanner.querySelector('.case-study-phase-label');
-        var cells = overviewBanner.querySelectorAll('.case-study-overview-cell');
+        var cells = overviewBanner.querySelectorAll('.case-study-overview-cell, .case-study-mg-summary-reveal');
         var offset = 0;
         if (pill) {
           revealAt(pill, 0);
